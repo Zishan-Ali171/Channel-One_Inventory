@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load inv %}
+{% block title %}{{ doc.display_no }} · {{ APP_TITLE }}{% endblock %}
+{% block heading %}{{ doc.get_doc_type_display }} · {{ doc.display_no }}{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <div class="inline-form">
+    {% if editable %}
+      <a class="btn pri" href="{% url 'inventory:review' doc.pk %}">{% if next_step == 'submit' %}Review &amp; submit for approval{% else %}Review &amp; post{% endif %}</a>
+      <form method="post" action="{% url 'inventory:cancel' doc.pk %}" class="inline" data-confirm="Cancel this draft? It stays on record as cancelled.">{% csrf_token %}<button class="btn">Cancel draft</button></form>
+    {% endif %}
+    <a class="btn" href="{% url 'inventory:print' doc.pk %}">Print slip</a>
+    <a class="btn" href="{% url 'inventory:documents' %}">All documents</a>
+  </div>
+</div>
+
+<div class="panel">{% include "inventory/_doc_header.html" %}
+  {% if editable %}
+  <details class="edit-header"><summary>Edit header</summary>
+    <form method="post" action="{% url 'inventory:header' doc.pk %}" novalidate class="grid-form">
+      {% csrf_token %}
+      {% include "partials/form_fields.html" with form=header_form %}
+      <div><button class="btn pri">Save header</button></div>
+    </form>
+  </details>
+  {% endif %}
+</div>
+
+{% if can_decide %}
+<div class="panel narrow">
+  <h3>Approval</h3>
+  <p>Created by {{ doc.created_by.full_name }}, submitted {{ doc.submitted_at|date:"d-m-Y H:i" }}. Approving posts the document immediately.</p>
+  <form method="post" action="{% url 'inventory:approve' doc.pk %}" data-confirm="Approve and post this document?">{% csrf_token %}
+    <div class="field"><label for="id_comment_ok">Comment (optional)</label><textarea id="id_comment_ok" name="comment" rows="2"></textarea></div>
+    <button class="btn pri">Approve &amp; post</button></form>
+  <form method="post" action="{% url 'inventory:reject' doc.pk %}">{% csrf_token %}
+    <div class="field req"><label for="id_comment_no">Reason for rejection</label><textarea id="id_comment_no" name="comment" rows="2" required></textarea></div>
+    <button class="btn dan">Reject</button></form>
+</div>
+{% endif %}
+
+<div class="panel" id="lines-panel">
+  <h3>Lines</h3>
+  {% include "inventory/_lines_table.html" %}
+</div>
+
+{% if editable %}
+  {% if doc.doc_type == 'RET' %}
+  <div class="panel">
+    <h3>What came back?</h3>
+    {% if not doc.holder %}<p class="muted">Choose the holder in the header first.</p>
+    {% elif holdings %}
+    <form method="post" action="{% url 'inventory:line_returns' doc.pk %}">{% csrf_token %}
+      <table class="grid">
+        <thead><tr><th></th><th>Item</th><th>Serial</th><th>Now</th><th class="num">Held</th><th class="num">Returned</th><th>Return to</th></tr></thead>
+        <tbody>
+        {% for h in holdings %}
+          <tr><td><input type="checkbox" name="pick" value="{{ h.kind }}:{{ h.id }}"></td>
+            <td>{{ h.item.name }}</td><td>{% if h.unit %}{{ h.unit.unit_label }} {{ h.unit.serial_no }}{% endif %}</td>
+            <td>{{ h.status|status }}{% if h.location %} {{ h.location }}{% endif %}</td><td class="num">{{ h.qty }}</td>
+            <td class="num">{% if h.unit %}1{% else %}<input type="number" name="qty_{{ h.kind }}:{{ h.id }}" value="{{ h.qty }}" min="1" max="{{ h.qty }}" class="qty">{% endif %}</td>
+            <td><select name="to_{{ h.kind }}:{{ h.id }}">{% for v, l in return_targets %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <p><button class="btn pri">Add ticked items</button></p>
+    </form>
+    {% else %}<p class="muted">{{ doc.holder.name }} holds nothing at the moment.</p>{% endif %}
+  </div>
+  {% else %}
+  <div class="panel" data-line-entry data-options-url="{% url 'inventory:api_options' %}?doc={{ doc.pk }}" data-search-url="{% url 'inventory:api_search' %}">
+    <h3>Add a line</h3>
+    {% if doc.doc_type == 'ISS' and not doc.issue_kind or doc.doc_type == 'INC' and not doc.incident_kind %}
+      <p class="msg warning">Complete the header first (kind of issue / incident).</p>
+    {% endif %}
+    <form method="post" action="{% url 'inventory:line_add' doc.pk %}" class="line-form" autocomplete="off">{% csrf_token %}
+      <div class="field search-field"><label for="line-search">Scan or type item code, serial, asset tag or name</label>
+        <input type="search" id="line-search" data-search autofocus>
+        <ul class="results" data-results hidden></ul>
+        <small class="muted" data-picked></small>
+      </div>
+      <input type="hidden" name="ref" data-ref>
+      <div class="row">
+        <div class="field"><label>From</label><select name="source" data-source></select></div>
+        <div class="field"><label>To</label><select name="to_status" data-target>{% for v, l in targets %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+        <div class="field qty-field"><label>Qty</label><input type="number" name="qty" value="1" min="1" data-qty></div>
+      </div>
+      <div class="row" data-serial-fields hidden>
+        <div class="field"><label>New serial no.</label><input name="new_serial" data-serial></div>
+        <div class="field"><label>Unit label (e.g. Card 13)</label><input name="new_label"></div>
+        <div class="field"><label>Asset tag (QR)</label><input name="new_asset_tag"></div>
+      </div>
+      <div class="row">
+        {% if show_costs and doc.doc_type == 'GRN' %}<div class="field"><label>Unit cost (BDT)</label><input type="number" step="0.01" min="0" name="unit_cost"></div>{% endif %}
+        <div class="field grow"><label>Remarks</label><input name="remarks" maxlength="250"></div>
+      </div>
+      <button class="btn pri" data-add disabled>Add line (Enter)</button>
+    </form>
+    <details><summary>Paste rows from Excel</summary>
+      <form method="post" action="{% url 'inventory:line_paste' doc.pk %}">{% csrf_token %}
+        {% include "partials/form_fields.html" with form=paste_form %}
+        <button class="btn">Add pasted rows</button></form>
+    </details>
+  </div>
+  {% endif %}
+{% endif %}
+
+<div class="panel" id="attachments">
+  <h3>Attachments</h3>
+  <ul class="plain">{% for a in attachments %}<li><a href="{% url 'inventory:attachment' a.pk %}">{{ a.original_name }}</a> <span class="muted small">{{ a.size|filesizeformat }} · {{ a.uploaded_by.username }} · {{ a.uploaded_at|date:"d-m-Y H:i" }}</span></li>{% empty %}<li class="muted">None.</li>{% endfor %}</ul>
+  {% if can_attach %}
+  <form method="post" action="{% url 'inventory:attach' doc.pk %}" enctype="multipart/form-data" class="inline-form">{% csrf_token %}
+    <input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" required> <button class="btn">Attach</button>
+    <span class="muted small">PDF, JPG or PNG, up to 10 MB.</span></form>
+  {% endif %}
+</div>
+
+{% if decisions %}
+<div class="panel"><h3>Approval history</h3>
+  <ul class="plain">{% for d in decisions %}<li>{{ d.decided_at|date:"d-m-Y H:i" }} · {{ d.decided_by.full_name }} · <b>{{ d.get_decision_display }}</b>{% if d.comment %} – {{ d.comment }}{% endif %}</li>{% endfor %}</ul></div>
+{% endif %}
+
+{% if can_reverse %}
+<div class="panel narrow">
+  <h3>Correct a mistake</h3>
+  <p class="muted small">Posted documents are never edited (BR-04). A reversal creates the exact opposite document, which you then post.</p>
+  <form method="post" action="{% url 'inventory:reverse' doc.pk %}" data-confirm="Create a reversal of {{ doc.doc_no }}?">{% csrf_token %}
+    {% include "partials/form_fields.html" with form=reason_form %}
+    <button class="btn dan">Create reversal</button></form>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% load inv %}
+<table class="grid">
+  <thead><tr><th>Posted</th><th>Document</th>{% if show_item %}<th>Item</th>{% endif %}<th>Serial</th><th>Status</th><th>Holder</th><th>Location</th><th class="num">Change</th></tr></thead>
+  <tbody>
+  {% for e in entries %}
+    <tr><td>{{ e.posted_at|date:"d-m-Y H:i" }}</td><td><a href="{% url 'inventory:document' e.document_id %}">{{ e.document.doc_no }}</a></td>
+      {% if show_item %}<td>{{ e.item.name }}</td>{% endif %}
+      <td>{% if e.unit %}<a href="{% url 'inventory:unit' e.unit_id %}">{{ e.unit.serial_no }}</a>{% endif %}</td>
+      <td>{{ e.status|status }}</td><td>{{ e.holder.name|default:"" }}</td><td>{{ e.location|default:"" }}</td>
+      <td class="num {% if e.qty_delta > 0 %}plus{% else %}minus{% endif %}">{{ e.qty_delta|signed }}</td></tr>
+  {% empty %}<tr><td colspan="8" class="muted">No movements yet.</td></tr>{% endfor %}
+  </tbody>
+</table>

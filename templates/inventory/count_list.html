@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block heading %}Stock counts{% endblock %}
+{% block content %}
+{% if can_operate %}
+<div class="panel narrow">
+  <h3>Start a count</h3>
+  <p class="muted small">Takes a snapshot of what the system expects in the store (In Hand, Stock, Damage) for one category. Print the sheet, count, then enter the figures.</p>
+  <form method="post" action="{% url 'inventory:count_open' %}" class="inline-form">{% csrf_token %}
+    <select name="category" required>{% for c in categories %}<option value="{{ c.pk }}">{{ c }}</option>{% endfor %}</select>
+    <button class="btn pri">Start count</button></form>
+</div>
+{% endif %}
+<table class="grid">
+  <thead><tr><th>#</th><th>Category</th><th>State</th><th>Started</th><th>Adjustment</th><th>Missing incident</th></tr></thead>
+  <tbody>
+  {% for c in counts %}
+    <tr><td><a href="{% url 'inventory:count' c.pk %}">Count #{{ c.pk }}</a></td><td>{{ c.category }}</td><td>{{ c.get_state_display }}</td>
+      <td>{{ c.created_by.username }} · {{ c.created_at|date:"d-m-Y H:i" }}</td>
+      <td>{% if c.adjustment %}<a href="{% url 'inventory:document' c.adjustment.pk %}">{{ c.adjustment.display_no }}</a>{% endif %}</td>
+      <td>{% if c.incident %}<a href="{% url 'inventory:document' c.incident.pk %}">{{ c.incident.display_no }}</a>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="6" class="muted">No counts yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load inv %}
+{% block title %}Daily Summary · {{ APP_TITLE }}{% endblock %}
+{% block heading %}Daily Summary – Technical Store{% endblock %}
+{% block content %}
+<div class="toolbar no-print">
+  <form method="get" class="inline-form">
+    <label class="small">As of <input type="datetime-local" name="at" value="{{ at_text }}"></label>
+    <select name="category"><option value="">All categories</option>
+      {% for c in categories %}<option value="{{ c.code }}" {% if category and category.pk == c.pk %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    <button class="btn">Show</button>
+    {% if at or category %}<a class="btn" href="{% url 'inventory:summary' %}">Now</a>{% endif %}
+  </form>
+  <div class="inline-form">
+    <input type="search" placeholder="Filter rows…" data-grid-filter="summary">
+    <button type="button" class="btn" data-print>Print</button>
+  </div>
+</div>
+<p class="print-only"><b>{{ ORG_NAME }}</b> · Daily Summary – Technical Store</p>
+<p class="muted small">{% if at %}Position as of <b>{{ at|date:"d-m-Y H:i" }}</b> (calculated from the ledger).{% else %}Current position, {{ now|date:"d-m-Y H:i" }}.{% endif %}
+  In Hand is calculated, never typed. Rows in <span class="low-swatch">orange</span> are below their minimum stock.</p>
+<table class="grid summary" id="summary" data-sortable>
+  <thead><tr><th>SL</th><th>Description</th><th class="num">Total Qty</th>
+    {% for c in columns %}<th class="num">{{ c }}{% if forloop.counter == 3 %}{% endif %}</th>{% if forloop.counter == 3 %}<th>Out Station Location</th>{% endif %}{% endfor %}
+    <th>Remarks</th></tr></thead>
+  {% for g in groups %}
+  <tbody>
+    <tr class="cat"><td colspan="{{ columns|length|add:4 }}">{{ g.category }}</td></tr>
+    {% for r in g.rows %}
+    <tr class="{% if r.low %}low{% endif %}" data-row>
+      <td>{{ forloop.counter }}</td>
+      <td><a href="{% url 'inventory:item' r.item.pk %}">{{ r.item.name }}</a> <span class="muted small">{{ r.item.item_code }}</span></td>
+      <td class="num"><b>{{ r.total }}</b></td>
+      {% for v in r.cols %}<td class="num{% if forloop.last %} inhand{% endif %}">{{ v|zero_dash }}</td>{% if forloop.counter == 3 %}<td class="small">{{ r.out_locations }}</td>{% endif %}{% endfor %}
+      <td class="small">{{ r.item.remarks|truncatechars:60 }}</td>
+    </tr>
+    {% endfor %}
+    <tr class="subtotal"><td></td><td>Subtotal</td><td class="num">{{ g.total }}</td>
+      {% for v in g.totals %}<td class="num">{{ v|zero_dash }}</td>{% if forloop.counter == 3 %}<td></td>{% endif %}{% endfor %}<td></td></tr>
+  </tbody>
+  {% empty %}
+  <tbody><tr><td colspan="13" class="muted">No items yet. Add items under Items &amp; Units, then receive stock.</td></tr></tbody>
+  {% endfor %}
+</table>
+{% endblock %}

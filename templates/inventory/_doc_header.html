@@ -1,0 +1,24 @@
+<dl class="facts">
+  <div><dt>Type</dt><dd>{{ doc.get_doc_type_display }}{% if doc.issue_kind %} · {{ doc.get_issue_kind_display }}{% endif %}</dd></div>
+  <div><dt>Status</dt><dd><span class="pill {% if doc.status == 'POSTED' %}g{% elif doc.status == 'SUBMITTED' %}a{% elif doc.status == 'DRAFT' %}b{% else %}x{% endif %}">{{ doc.get_status_display }}</span></dd></div>
+  <div><dt>Date</dt><dd>{{ doc.doc_date|date:"d-m-Y" }}</dd></div>
+  {% if doc.holder %}<div><dt>Holder</dt><dd><a href="{% url 'inventory:person' doc.holder.pk %}">{{ doc.holder }}</a></dd></div>{% endif %}
+  {% if doc.department %}<div><dt>Department</dt><dd>{{ doc.department }}</dd></div>{% endif %}
+  {% if doc.destination %}<div><dt>Destination</dt><dd>{{ doc.destination }}</dd></div>{% endif %}
+  {% if doc.expected_return_at %}<div><dt>Expected return</dt><dd>{{ doc.expected_return_at|date:"d-m-Y H:i" }}</dd></div>{% endif %}
+  {% if doc.vendor %}<div><dt>Vendor</dt><dd>{{ doc.vendor }}</dd></div>{% endif %}
+  {% if doc.reference_no %}<div><dt>Challan / invoice</dt><dd>{{ doc.reference_no }}</dd></div>{% endif %}
+  {% if show_costs and doc.amount is not None %}<div><dt>Amount</dt><dd>{{ doc.amount }} BDT</dd></div>{% endif %}
+  {% if doc.technician %}<div><dt>Technician</dt><dd>{{ doc.technician }}</dd></div>{% endif %}
+  {% if doc.incident_kind %}<div><dt>Incident</dt><dd>{{ doc.get_incident_kind_display }} on {{ doc.occurred_on|date:"d-m-Y" }}{% if doc.incident_place %} at {{ doc.incident_place }}{% endif %}</dd></div>{% endif %}
+  {% if doc.reporter_name or doc.videographer_name %}<div><dt>Reporter / videographer</dt><dd>{{ doc.reporter_name }} / {{ doc.videographer_name }}</dd></div>{% endif %}
+  {% if doc.reason_code %}<div><dt>Reason category</dt><dd>{{ doc.get_reason_code_display }}</dd></div>{% endif %}
+  {% if doc.reason_text %}<div class="wide"><dt>Reason</dt><dd>{{ doc.reason_text }}</dd></div>{% endif %}
+  {% if doc.purpose %}<div class="wide"><dt>{% if doc.doc_type == 'MNO' %}Problem{% elif doc.doc_type == 'MNI' %}Outcome{% elif doc.doc_type == 'INC' %}What happened{% else %}Purpose{% endif %}</dt><dd>{{ doc.purpose }}</dd></div>{% endif %}
+  {% if doc.remarks %}<div class="wide"><dt>Remarks</dt><dd>{{ doc.remarks }}</dd></div>{% endif %}
+  {% if doc.reverses %}<div><dt>Reverses</dt><dd><a href="{% url 'inventory:document' doc.reverses.pk %}">{{ doc.reverses.doc_no }}</a></dd></div>{% endif %}
+  {% if reversal %}<div><dt>Reversed by</dt><dd><a href="{% url 'inventory:document' reversal.pk %}">{{ reversal.display_no }}</a> ({{ reversal.get_status_display }})</dd></div>{% endif %}
+  <div><dt>Created</dt><dd>{{ doc.created_by.full_name }} · {{ doc.created_at|date:"d-m-Y H:i" }}</dd></div>
+  {% if doc.posted_at %}<div><dt>Posted</dt><dd>{{ doc.posted_by.full_name }} · {{ doc.posted_at|date:"d-m-Y H:i" }}</dd></div>{% endif %}
+  {% if doc.rejection_reason %}<div class="wide"><dt>Rejected</dt><dd>{{ doc.rejection_reason }}</dd></div>{% endif %}
+</dl>

@@ -30,6 +30,9 @@ INSTALLED_APPS = [
     "apps.core",
     "apps.audit",
     "apps.accounts",
+    "apps.masterdata",
+    "apps.inventory",
+    "apps.approvals",
 ]
 
 MIDDLEWARE = [
@@ -158,7 +161,17 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # --- Application ----------------------------------------------------------
 ORG_NAME = env("ORG_NAME", default="ONE Entertainment Limited")
-APP_TITLE = env("APP_TITLE", default="Channel One – Technical Store")
+APP_TITLE = env("APP_TITLE", default="Channel One - Technical Store")
+
+# --- Inventory ---------------------------------------------------------------
+# BR-16: documents dated more than this many days back need a Super Admin.
+BACKDATE_MAX_DAYS = env.int("BACKDATE_MAX_DAYS", default=7)
+# Document attachments live outside static/media and are served only through a
+# permission-checked view. Keep this folder out of the web server's reach.
+PRIVATE_MEDIA_ROOT = Path(env("PRIVATE_MEDIA_ROOT", default=str(BASE_DIR / "private_media")))
+ATTACHMENT_MAX_BYTES = env.int("ATTACHMENT_MAX_MB", default=10) * 1024 * 1024
+# Category code whose units are shown on the Memory Card board.
+MEMORY_CARD_CATEGORY = env("MEMORY_CARD_CATEGORY", default="G")
 
 LOGGING = {
     "version": 1,

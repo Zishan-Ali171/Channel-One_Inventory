@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block heading %}Waiting for approval{% endblock %}
+{% block content %}
+<table class="grid">
+  <thead><tr><th>Document</th><th>Type</th><th>Created by</th><th>Submitted</th><th>Reason</th></tr></thead>
+  <tbody>
+  {% for d in docs %}
+    <tr><td><a href="{% url 'inventory:document' d.pk %}">{{ d.display_no }}</a></td><td>{{ d.get_doc_type_display }}</td>
+      <td>{{ d.created_by.full_name }}{% if d.created_by_id == user.pk %} <span class="muted small">(yours – another approver must decide)</span>{% endif %}</td>
+      <td>{{ d.submitted_at|date:"d-m-Y H:i" }}</td><td class="wrap">{{ d.reason_text|default:d.purpose|truncatechars:100 }}</td></tr>
+  {% empty %}<tr><td colspan="5" class="muted">Nothing is waiting.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

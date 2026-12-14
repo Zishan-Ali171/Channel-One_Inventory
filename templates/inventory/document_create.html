@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block heading %}New {{ doc_type.label }}{% endblock %}
+{% block content %}
+<div class="panel narrow">
+  <form method="post" novalidate data-issue-form>
+    {% csrf_token %}
+    <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+    {% include "partials/form_fields.html" %}
+    <button type="submit" class="btn pri">Continue to lines</button>
+    <a class="btn" href="{% url 'inventory:documents' %}">Cancel</a>
+  </form>
+  <p class="muted small">This creates a draft. Nothing changes in stock until you review and post it.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block heading %}{% if title %}{{ title }}{% elif obj %}Edit · {{ obj }}{% else %}New · {{ k.title }}{% endif %}{% endblock %}
+{% block content %}
+<div class="panel narrow">
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn pri">Save</button>
+    <a class="btn" href="{% if k %}{% url 'masterdata:list' k.key %}{% else %}{% url 'inventory:unit' obj.pk %}{% endif %}">Cancel</a>
+  </form>
+  {% if k and not obj and 'manage_masterdata' not in caps %}<p class="muted small">You are proposing a new record. It can be used once a Super Administrator activates it.</p>{% endif %}
+</div>
+{% endblock %}

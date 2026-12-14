@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load inv %}
+{% block heading %}{{ item.item_code }} · {{ item.name }}{% endblock %}
+{% block content %}
+<div class="toolbar"><div class="inline-form">
+  {% if 'manage_masterdata' in caps %}<a class="btn" href="{% url 'masterdata:edit' 'items' item.pk %}">Edit item</a>{% endif %}
+  <a class="btn" href="{% url 'masterdata:list' 'items' %}">All items</a></div></div>
+<div class="panel">
+  <dl class="facts">
+    <div><dt>Category</dt><dd>{{ item.category }}</dd></div>
+    <div><dt>Brand / model</dt><dd>{{ item.brand }} {{ item.model }}</dd></div>
+    <div><dt>Tracking</dt><dd>{{ item.get_tracking_display }}</dd></div>
+    <div><dt>Unit</dt><dd>{{ item.uom }}</dd></div>
+    <div><dt>Min / max stock</dt><dd>{{ item.min_stock }} / {{ item.max_stock|default:"–" }}</dd></div>
+    <div><dt>Status</dt><dd>{% if item.is_active %}Active{% else %}Inactive{% if item.proposed_by %} (proposed by {{ item.proposed_by.username }}){% endif %}{% endif %}</dd></div>
+    {% if item.remarks %}<div class="wide"><dt>Remarks</dt><dd>{{ item.remarks }}</dd></div>{% endif %}
+  </dl>
+</div>
+<div class="panel"><h3>Where it is now</h3>
+  <table class="grid"><thead><tr><th>Status</th><th>Holder</th><th>Location</th><th class="num">Qty</th></tr></thead><tbody>
+  {% for p in positions %}<tr><td>{{ p.status|status }}</td><td>{% if p.holder %}<a href="{% url 'inventory:person' p.holder.pk %}">{{ p.holder.name }}</a>{% endif %}</td><td>{{ p.location|default:"" }}</td><td class="num">{{ p.qty }}</td></tr>
+  {% empty %}<tr><td colspan="4" class="muted">No stock.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% if item.is_serial %}
+<div class="panel"><h3>Units</h3>
+  <table class="grid" data-sortable><thead><tr><th>Label</th><th>Serial</th><th>Asset tag</th><th>Status</th><th>Holder</th><th>Since</th><th>Warranty until</th></tr></thead><tbody>
+  {% for u in units %}<tr><td>{{ u.unit_label }}</td><td><a href="{% url 'inventory:unit' u.pk %}">{{ u.serial_no }}</a></td><td>{{ u.asset_tag|default:"" }}</td>
+    <td>{{ u.status|status }}</td><td>{{ u.holder.name|default:"" }}{% if u.location %} ({{ u.location }}){% endif %}</td><td>{{ u.status_since|date:"d-m-Y H:i" }}</td><td>{{ u.warranty_until|date:"d-m-Y" }}</td></tr>
+  {% empty %}<tr><td colspan="7" class="muted">No units received yet.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endif %}
+<div class="panel"><h3>Movement history</h3>
+  {% include "inventory/_ledger_table.html" with entries=history show_item=False %}
+</div>
+{% endblock %}

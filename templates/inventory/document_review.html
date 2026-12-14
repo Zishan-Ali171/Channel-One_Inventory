@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load inv %}
+{% block heading %}Review · {{ doc.get_doc_type_display }} · {{ doc.display_no }}{% endblock %}
+{% block content %}
+<div class="panel">{% include "inventory/_doc_header.html" %}</div>
+{% if problem %}<div class="msg error"><b>Cannot {{ next_step }} yet:</b> {{ problem }}</div>{% endif %}
+<div class="panel">
+  <h3>What will change</h3>
+  <ul class="moves">
+  {% for ln in lines %}
+    <li><b>{{ ln.qty }} × {{ ln.item.name }}</b>{% if ln.unit %} (S/N {{ ln.unit.serial_no }}){% elif ln.new_serial %} (new S/N {{ ln.new_serial }}){% endif %}:
+      {% line_move ln "from" %} → <b>{% line_move ln "to" %}</b></li>
+  {% empty %}<li class="muted">No lines.</li>{% endfor %}
+  </ul>
+</div>
+<div class="toolbar">
+  <div class="inline-form">
+  {% if not problem %}
+    {% if next_step == 'submit' %}
+      <form method="post" action="{% url 'inventory:submit' doc.pk %}" data-once>{% csrf_token %}<button class="btn pri">Submit for approval</button></form>
+      <span class="muted small">This document type needs AGM approval. Stock changes when it is approved.</span>
+    {% else %}
+      <form method="post" action="{% url 'inventory:post' doc.pk %}" data-once>{% csrf_token %}<button class="btn pri">Post now</button></form>
+      <span class="muted small">Posting is final. Mistakes are corrected with a reversal.</span>
+    {% endif %}
+  {% endif %}
+  <a class="btn" href="{% url 'inventory:document' doc.pk %}">Back to edit</a>
+  </div>
+</div>
+{% endblock %}

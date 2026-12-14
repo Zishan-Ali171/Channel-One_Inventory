@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load inv %}
+{% block heading %}{{ unit.item.name }} · S/N {{ unit.serial_no }}{% endblock %}
+{% block content %}
+<div class="toolbar"><div class="inline-form">
+  {% if 'manage_masterdata' in caps %}<a class="btn" href="{% url 'masterdata:unit_edit' unit.pk %}">Edit details</a>{% endif %}
+  <a class="btn" href="{% url 'inventory:item' unit.item.pk %}">Item page</a></div></div>
+<div class="panel">
+  <dl class="facts">
+    <div><dt>Status</dt><dd>{{ unit.status|status }}</dd></div>
+    <div><dt>Holder</dt><dd>{% if unit.holder %}<a href="{% url 'inventory:person' unit.holder.pk %}">{{ unit.holder }}</a>{% else %}–{% endif %}</dd></div>
+    {% if unit.location %}<div><dt>Location</dt><dd>{{ unit.location }}</dd></div>{% endif %}
+    <div><dt>Since</dt><dd>{{ unit.status_since|date:"d-m-Y H:i" }}</dd></div>
+    <div><dt>Label</dt><dd>{{ unit.unit_label|default:"–" }}</dd></div>
+    <div><dt>Asset tag</dt><dd>{{ unit.asset_tag|default:"–" }}</dd></div>
+    <div><dt>Warranty until</dt><dd>{{ unit.warranty_until|date:"d-m-Y"|default:"–" }}</dd></div>
+    {% if unit.remarks %}<div class="wide"><dt>Remarks</dt><dd>{{ unit.remarks }}</dd></div>{% endif %}
+  </dl>
+  <p class="muted small">Status, holder and location change only through documents.</p>
+</div>
+<div class="panel"><h3>History</h3>{% include "inventory/_ledger_table.html" with entries=history show_item=False %}</div>
+{% endblock %}

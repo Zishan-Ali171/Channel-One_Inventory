@@ -11,7 +11,7 @@ extend-exclude = ["*/migrations/*"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "DJ", "S"]
-ignore = ["S101", "S105", "S106"]  # asserts in tests; literal "password" names in forms/tests
+ignore = ["S101", "S105", "S106", "DJ008"]  # asserts in tests; literal "password" names; internal ledger models need no __str__
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S"]

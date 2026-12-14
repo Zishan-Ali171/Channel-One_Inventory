@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load inv %}
+{% block heading %}{{ person.name }}{% endblock %}
+{% block content %}
+<div class="toolbar no-print"><div class="inline-form">
+  {% if 'operate_inventory' in caps and holdings %}<a class="btn pri" href="{% url 'inventory:create' 'RET' %}?holder={{ person.pk }}">Return items</a>{% endif %}
+  {% if 'operate_inventory' in caps and person.can_receive_items %}<a class="btn" href="{% url 'inventory:create' 'ISS' %}?holder={{ person.pk }}">Issue to {{ person.name }}</a>{% endif %}
+  {% if 'manage_masterdata' in caps %}<a class="btn" href="{% url 'masterdata:edit' 'people' person.pk %}">Edit</a>{% endif %}
+  <button type="button" class="btn" data-print>Print Exit Clearance</button>
+</div></div>
+<div class="panel">
+  <p class="print-only"><b>{{ ORG_NAME }}</b> · Technical Store · Exit Clearance</p>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>{{ person.get_type_display }}</dd></div>
+    {% if person.employee_id %}<div><dt>Employee ID</dt><dd>{{ person.employee_id }}</dd></div>{% endif %}
+    <div><dt>Designation</dt><dd>{{ person.designation|default:"–" }}</dd></div>
+    <div><dt>Department</dt><dd>{{ person.department|default:"–" }}</dd></div>
+    {% if person.district %}<div><dt>District</dt><dd>{{ person.district }}</dd></div>{% endif %}
+    <div><dt>Phone</dt><dd>{{ person.phone|default:"–" }}</dd></div>
+    <div><dt>Employment</dt><dd>{{ person.get_employment_status_display }}{% if person.left_on %} ({{ person.left_on|date:"d-m-Y" }}){% endif %}</dd></div>
+  </dl>
+</div>
+<div class="panel">
+  <h3>Exit Clearance – holding now {% if cleared %}<span class="pill g">Clear: holds nothing</span>{% else %}<span class="pill a">{{ holdings|length }} line(s) outstanding</span>{% endif %}</h3>
+  <table class="grid"><thead><tr><th>Item</th><th>Serial</th><th>Status</th><th>Location</th><th class="num">Qty</th><th>Since</th></tr></thead><tbody>
+  {% for h in holdings %}<tr><td>{{ h.item.name }}</td><td>{% if h.unit %}<a href="{% url 'inventory:unit' h.unit.pk %}">{{ h.unit.unit_label }} {{ h.unit.serial_no }}</a>{% endif %}</td>
+    <td>{{ h.status|status }}</td><td>{{ h.location|default:"" }}</td><td class="num">{{ h.qty }}</td><td>{{ h.since|date:"d-m-Y H:i" }}</td></tr>
+  {% empty %}<tr><td colspan="6" class="muted">Nothing held.</td></tr>{% endfor %}</tbody></table>
+  <div class="signatures print-only"><div>Store</div><div>{{ person.name }}</div><div>HR / Admin</div></div>
+  <p class="muted small print-only">Printed {{ printed_at|date:"d-m-Y H:i" }} by {{ user.full_name }}.</p>
+</div>
+{% if 'manage_masterdata' in caps and person.employment_status == 'ACTIVE' %}
+<div class="panel narrow no-print">
+  <h3>Mark as left</h3>
+  <p class="muted small">Not allowed while the person holds items (BR-17), unless you override with a reason.</p>
+  <form method="post" action="{% url 'masterdata:person_left' person.pk %}" data-confirm="Mark {{ person.name }} as left?">{% csrf_token %}
+    {% if not cleared %}<div class="field check"><label><input type="checkbox" name="override" value="1"> Override: mark as left although items are outstanding</label></div>{% endif %}
+    <div class="field"><label for="id_reason">Reason</label><textarea id="id_reason" name="reason" rows="2"></textarea></div>
+    <button class="btn dan">Mark as left</button></form>
+</div>
+{% endif %}
+<div class="panel no-print"><h3>History</h3>
+  {% include "inventory/_ledger_table.html" with entries=history show_item=True %}</div>
+{% endblock %}

@@ -5,8 +5,22 @@ A secure, web-based replacement for the Excel workbooks used by the Channel One
 issue and return, correspondents, out-station, maintenance, memory cards,
 audit and reports.
 
-> **Status:** Phase 3, *Foundation*. Sign-in security, users and roles, and the
-> tamper-evident audit log are built. Inventory screens come in Phase 4.
+> **Status:** Phase 4, *Core Inventory*, built and awaiting approval. Reports,
+> Excel import and backups come in Phases 5–6.
+
+## What is in Phase 4
+
+| Area | What it does |
+|---|---|
+| Master data | Items (automatic codes such as `CAM-0001`), serial units, people (staff, district correspondents, external), vendors, departments, the 64 districts and categories A–I as in the Excel sheet. Managers can *propose* new items, people and vendors; the Super Admin activates them. |
+| Documents | Receipt, Issue (Permanent / Temporary / Correspondent / Out Station), Return, Status change, Maintenance out/in, Missing/Damaged incident, Recovery, Write-off, Adjustment, Opening balance. Each document is created as a draft, then reviewed, then posted. |
+| Ledger | Every movement is written to an append-only stock ledger that the database itself refuses to change or delete. Stock can never go below zero, and two people cannot issue the same last unit at the same time. |
+| Corrections | A posted document is never edited. A *reversal* creates the exact opposite document. |
+| Approvals | Write-offs and adjustments need AGM approval. Nobody can approve their own document. |
+| Daily Summary | The Excel "Daily Summary" layout, calculated live from the ledger. It can show the position at any past date and time, highlights items below minimum stock, and prints. |
+| Holders / Exit Clearance | Everything a person holds, with a printable clearance sheet. A person cannot be marked as left while they still hold items unless a reason is given. |
+| Memory cards | One-click issue and return board. |
+| Other | Overdue returns, stock counts (differences become adjustment/incident drafts), private attachments (PDF/JPG/PNG, checked by content), `manage.py reconcile_stock`. |
 
 ## What is in Phase 3
 

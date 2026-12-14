@@ -8,8 +8,9 @@ from apps.audit.services import record
 
 @login_required
 def dashboard(request):
-    """Placeholder dashboard. Inventory tiles arrive in Phase 4."""
-    return render(request, "core/dashboard.html")
+    from apps.inventory.queries import dashboard_figures
+
+    return render(request, "core/dashboard.html", {"fig": dashboard_figures()})
 
 
 @require_GET

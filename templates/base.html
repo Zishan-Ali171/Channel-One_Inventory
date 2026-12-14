@@ -15,19 +15,27 @@
     <div class="brand">Channel One<small>Technical Store</small></div>
     {% url 'core:dashboard' as u_dash %}
     <a href="{{ u_dash }}" class="{% if request.path == u_dash %}on{% endif %}">Dashboard</a>
-    <span class="nav-soon" title="Phase 4">Stock (Daily Summary)</span>
+    {% if 'view_inventory' in caps %}
+    <a href="{% url 'inventory:summary' %}" class="{% if '/inventory/stock' in request.path %}on{% endif %}">Stock (Daily Summary)</a>
     <div class="grp">Transactions</div>
-    <span class="nav-soon" title="Phase 4">Issue · Return · Receive</span>
-    <span class="nav-soon" title="Phase 4">Maintenance · Incidents</span>
-    <span class="nav-soon" title="Phase 4">Memory Cards</span>
+    <a href="{% url 'inventory:documents' %}" class="{% if '/inventory/documents' in request.path %}on{% endif %}">Documents</a>
+    <a href="{% url 'inventory:cards' %}" class="{% if '/inventory/cards' in request.path %}on{% endif %}">Memory Cards</a>
+    <a href="{% url 'inventory:overdue' %}" class="{% if '/inventory/overdue' in request.path %}on{% endif %}">Overdue returns</a>
+    <a href="{% url 'inventory:counts' %}" class="{% if '/inventory/counts' in request.path %}on{% endif %}">Stock counts</a>
+    {% if 'approve' in caps %}<a href="{% url 'inventory:approvals' %}" class="{% if '/inventory/approvals' in request.path %}on{% endif %}">Approvals</a>{% endif %}
     <div class="grp">Records</div>
-    <span class="nav-soon" title="Phase 4">Items &amp; Units</span>
-    <span class="nav-soon" title="Phase 4">Holders / Exit</span>
+    <a href="{% url 'masterdata:list' 'items' %}" class="{% if '/data/items' in request.path or '/inventory/items' in request.path or '/inventory/units' in request.path %}on{% endif %}">Items &amp; Units</a>
+    <a href="{% url 'masterdata:list' 'people' %}" class="{% if '/data/people' in request.path or '/inventory/holders' in request.path %}on{% endif %}">Holders / Exit</a>
+    <a href="{% url 'masterdata:list' 'vendors' %}" class="{% if '/data/vendors' in request.path %}on{% endif %}">Vendors</a>
+    {% endif %}
     <span class="nav-soon" title="Phase 6">Reports</span>
     <a href="{% url 'audit:list' %}" class="{% if '/audit/' in request.path %}on{% endif %}">Audit log</a>
     {% if 'manage_users' in caps %}
     <div class="grp">Admin</div>
     <a href="{% url 'accounts:user_list' %}" class="{% if '/accounts/users' in request.path %}on{% endif %}">Users</a>
+    <a href="{% url 'masterdata:list' 'departments' %}" class="{% if '/data/departments' in request.path %}on{% endif %}">Departments</a>
+    <a href="{% url 'masterdata:list' 'locations' %}" class="{% if '/data/locations' in request.path %}on{% endif %}">Districts &amp; locations</a>
+    <a href="{% url 'masterdata:list' 'categories' %}" class="{% if '/data/categories' in request.path %}on{% endif %}">Categories</a>
     {% endif %}
   </nav>
   <div class="main">

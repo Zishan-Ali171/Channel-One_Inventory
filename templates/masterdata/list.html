@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block heading %}{{ k.title }}{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <form method="get" class="inline-form">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search">
+    {% if has_active %}<select name="status">
+      <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+      <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive / proposed</option>
+      <option value="all" {% if status == 'all' %}selected{% endif %}>All</option></select>{% endif %}
+    <button class="btn">Filter</button>
+  </form>
+  {% if can_add and k.key != 'categories' %}<a class="btn pri" href="{% url 'masterdata:create' k.key %}">+ {% if can_edit %}New{% else %}Propose{% endif %}</a>{% endif %}
+</div>
+<table class="grid" data-sortable>
+  <thead><tr>{% for h, a in k.columns %}<th>{{ h }}</th>{% endfor %}{% if has_active %}<th>Active</th>{% endif %}<th></th></tr></thead>
+  <tbody>
+  {% for obj, cells in rows %}
+    <tr>{% for c in cells %}<td>{% if forloop.first and k.key == 'items' %}<a href="{% url 'inventory:item' obj.pk %}">{{ c }}</a>{% elif forloop.first and k.key == 'people' %}<a href="{% url 'inventory:person' obj.pk %}">{{ c }}</a>{% else %}{{ c|default_if_none:"" }}{% endif %}</td>{% endfor %}
+      {% if has_active %}<td>{% if obj.is_active %}<span class="pill g">Active</span>{% else %}<span class="pill x">{% if obj.proposed_by %}Proposed{% else %}Inactive{% endif %}</span>{% endif %}</td>{% endif %}
+      <td>{% if can_edit %}<a href="{% url 'masterdata:edit' k.key obj.pk %}">Edit</a>
+        {% if has_active %}<form method="post" action="{% url 'masterdata:toggle' k.key obj.pk %}" class="inline" data-confirm="{% if obj.is_active %}Deactivate{% else %}Activate{% endif %} {{ obj }}?">{% csrf_token %}<button class="link">{% if obj.is_active %}Deactivate{% else %}Activate{% endif %}</button></form>{% endif %}{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="9" class="muted">Nothing here yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% include "partials/pager.html" %}
+{% endblock %}

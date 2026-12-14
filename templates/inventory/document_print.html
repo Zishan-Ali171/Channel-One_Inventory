@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load inv %}
+{% block title %}{{ doc.display_no }}{% endblock %}
+{% block body_class %}printable{% endblock %}
+{% block shell %}
+<div class="slip">
+  <div class="toolbar no-print"><button type="button" class="btn pri" data-print>Print</button> <a class="btn" href="{% url 'inventory:document' doc.pk %}">Back</a></div>
+  <header class="slip-head">
+    <div><b>{{ ORG_NAME }}</b><br>Technical Store</div>
+    <div class="right"><b>{{ doc.get_doc_type_display }}</b><br>{{ doc.display_no }}</div>
+  </header>
+  {% if doc.status != 'POSTED' %}<p class="msg warning">Not posted – {{ doc.get_status_display }}. This slip is not a record of a completed movement.</p>{% endif %}
+  {% include "inventory/_doc_header.html" %}
+  {% include "inventory/_lines_table.html" with editable=False %}
+  <div class="signatures">
+    <div>Issued / received by (store)</div>
+    <div>{% if doc.holder %}{{ doc.holder.name }}{% else %}Receiver{% endif %}</div>
+    <div>{% if doc.doc_type == 'WOF' or doc.doc_type == 'ADJ' %}Approved by (AGM){% else %}Checked by{% endif %}</div>
+  </div>
+  <p class="muted small">Printed {{ printed_at|date:"d-m-Y H:i" }} by {{ user.full_name }}.</p>
+</div>
+{% endblock %}

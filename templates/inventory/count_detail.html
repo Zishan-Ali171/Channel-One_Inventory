@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load inv %}
+{% block heading %}Stock count #{{ count.pk }} · {{ count.category }}{% endblock %}
+{% block content %}
+<div class="toolbar no-print"><div class="inline-form"><button type="button" class="btn" data-print>Print count sheet</button>
+  <a class="btn" href="{% url 'inventory:counts' %}">All counts</a></div></div>
+<p class="print-only"><b>{{ ORG_NAME }}</b> · Stock count #{{ count.pk }} · {{ count.category }} · {{ printed_at|date:"d-m-Y H:i" }}</p>
+<p class="muted small">{{ count.get_state_display }}. Started by {{ count.created_by.full_name }} on {{ count.created_at|date:"d-m-Y H:i" }}.
+  For serialized items enter 1 if the unit was found, 0 if not. Closing the count creates an Adjustment draft for quantity differences and a Missing incident draft for units not found.</p>
+<form method="post">{% csrf_token %}
+<table class="grid">
+  <thead><tr><th>Item</th><th>Serial</th><th>Status</th><th class="num">Expected</th><th class="num">Counted</th><th class="num">Difference</th></tr></thead>
+  <tbody>
+  {% for ln in lines %}
+    <tr><td>{{ ln.item.name }}</td><td>{% if ln.unit %}{{ ln.unit.unit_label }} {{ ln.unit.serial_no }}{% endif %}</td><td>{{ ln.status|status }}</td>
+      <td class="num">{{ ln.expected }}</td>
+      <td class="num">{% if can_edit %}<input type="number" min="0" {% if ln.unit %}max="1"{% endif %} name="c_{{ ln.pk }}" value="{{ ln.counted|default_if_none:'' }}" class="qty">{% else %}{{ ln.counted|default_if_none:"" }}{% endif %}</td>
+      <td class="num {% if ln.difference %}{% if ln.difference > 0 %}plus{% else %}minus{% endif %}{% endif %}">{{ ln.difference|default_if_none:""|signed }}</td></tr>
+  {% empty %}<tr><td colspan="6" class="muted">Nothing expected in the store for this category.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% if can_edit %}<p class="no-print"><button class="btn">Save counts</button>
+  <button class="btn pri" name="close" value="1" data-confirm-click="Close the count and create the documents for the differences?">Close count</button></p>{% endif %}
+</form>
+{% if count.adjustment %}<p>Adjustment: <a href="{% url 'inventory:document' count.adjustment.pk %}">{{ count.adjustment.display_no }}</a></p>{% endif %}
+{% if count.incident %}<p>Missing incident: <a href="{% url 'inventory:document' count.incident.pk %}">{{ count.incident.display_no }}</a></p>{% endif %}
+{% endblock %}

@@ -2,16 +2,38 @@
 {% block heading %}Dashboard{% endblock %}
 {% block content %}
 <div class="cards">
-  <div class="card"><b>—</b><span>Item types</span></div>
-  <div class="card"><b>—</b><span>Total quantity</span></div>
-  <div class="card"><b>—</b><span>In Hand (in use)</span></div>
-  <div class="card"><b>—</b><span>Below minimum</span></div>
-  <div class="card"><b>—</b><span>Overdue returns</span></div>
-  <div class="card"><b>—</b><span>Pending approvals</span></div>
+  <a class="card" href="{% url 'masterdata:list' 'items' %}"><b>{{ fig.item_types }}</b><span>Item types</span></a>
+  <a class="card" href="{% url 'inventory:summary' %}"><b>{{ fig.total_qty }}</b><span>Total quantity</span></a>
+  <a class="card" href="{% url 'inventory:summary' %}"><b>{{ fig.in_hand }}</b><span>In Hand (in use)</span></a>
+  <a class="card{% if fig.low_stock %} warn{% endif %}" href="{% url 'inventory:summary' %}"><b>{{ fig.low_stock }}</b><span>Below minimum</span></a>
+  <a class="card{% if fig.overdue %} warn{% endif %}" href="{% url 'inventory:overdue' %}"><b>{{ fig.overdue }}</b><span>Overdue returns</span></a>
+  <a class="card{% if fig.pending_approvals %} warn{% endif %}" href="{% if 'approve' in caps %}{% url 'inventory:approvals' %}{% else %}{% url 'inventory:documents' %}?status=SUBMITTED{% endif %}"><b>{{ fig.pending_approvals }}</b><span>Pending approvals</span></a>
 </div>
+{% if 'operate_inventory' in caps %}
 <div class="panel">
-  <h3>Welcome, {{ user.full_name }}</h3>
-  <p>This is the Phase 3 foundation: secure sign-in, user management and the audit log.
-     Inventory screens (stock, issue, return, memory cards…) arrive in Phase 4.</p>
+  <h3>New document</h3>
+  <div class="quick">
+    <a class="btn pri" href="{% url 'inventory:create' 'ISS' %}">Issue</a>
+    <a class="btn pri" href="{% url 'inventory:create' 'RET' %}">Return</a>
+    <a class="btn" href="{% url 'inventory:create' 'GRN' %}">Receive</a>
+    <a class="btn" href="{% url 'inventory:create' 'MOV' %}">Status change</a>
+    <a class="btn" href="{% url 'inventory:create' 'MNO' %}">Maintenance out</a>
+    <a class="btn" href="{% url 'inventory:create' 'MNI' %}">Maintenance in</a>
+    <a class="btn" href="{% url 'inventory:create' 'INC' %}">Missing / damaged</a>
+    <a class="btn" href="{% url 'inventory:cards' %}">Memory cards</a>
+  </div>
+</div>
+{% endif %}
+<div class="panel">
+  <h3>Recent documents <span class="muted small">({{ fig.today_docs }} posted today)</span></h3>
+  <table class="grid">
+    <thead><tr><th>No.</th><th>Type</th><th>Holder</th><th>Posted</th></tr></thead>
+    <tbody>
+    {% for d in fig.recent %}
+      <tr><td><a href="{% url 'inventory:document' d.pk %}">{{ d.doc_no }}</a></td><td>{{ d.get_doc_type_display }}</td>
+        <td>{{ d.holder.name|default:"" }}</td><td>{{ d.posted_at|date:"d-m-Y H:i" }}</td></tr>
+    {% empty %}<tr><td colspan="4" class="muted">No documents posted yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
 </div>
 {% endblock %}

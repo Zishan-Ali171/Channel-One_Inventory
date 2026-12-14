@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load inv %}
+{% block heading %}Overdue returns{% endblock %}
+{% block content %}
+<p class="muted small">Temporary and Out Station issues past their expected return that are still not (fully) back.</p>
+<table class="grid">
+  <thead><tr><th>Issue</th><th>Holder</th><th>Kind</th><th>Destination</th><th>Expected back</th><th>Late by</th><th>Outstanding</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td><a href="{% url 'inventory:document' r.doc.pk %}">{{ r.doc.doc_no }}</a></td>
+      <td><a href="{% url 'inventory:person' r.doc.holder.pk %}">{{ r.doc.holder.name }}</a> <span class="muted small">{{ r.doc.holder.phone }}</span></td>
+      <td>{{ r.doc.get_issue_kind_display }}</td><td>{{ r.doc.destination|default:"" }}</td>
+      <td>{{ r.doc.expected_return_at|date:"d-m-Y H:i" }}</td><td>{{ r.late_by|timesince_text }}</td>
+      <td class="wrap">{% for ln, q in r.lines %}{{ q }} × {{ ln.item.name }}{% if ln.unit %} ({{ ln.unit.unit_label|default:ln.unit.serial_no }}){% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}</td>
+      <td>{% if 'operate_inventory' in caps %}<a class="btn" href="{% url 'inventory:create' 'RET' %}?holder={{ r.doc.holder.pk }}">Return</a>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="8" class="muted">Nothing is overdue.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

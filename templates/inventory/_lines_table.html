@@ -1,0 +1,19 @@
+{% load inv %}
+<table class="grid" id="lines">
+  <thead><tr><th>#</th><th>Item</th><th>Serial / unit</th><th class="num">Qty</th><th>From</th><th>To</th>{% if show_costs %}<th class="num">Unit cost</th>{% endif %}<th>Remarks</th>{% if editable %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for ln in lines %}
+    <tr>
+      <td>{{ ln.line_no }}</td>
+      <td><a href="{% url 'inventory:item' ln.item.pk %}">{{ ln.item.name }}</a> <span class="muted small">{{ ln.item.item_code }}</span></td>
+      <td>{% if ln.unit %}<a href="{% url 'inventory:unit' ln.unit.pk %}">{{ ln.unit.unit_label|default:"" }} {{ ln.unit.serial_no }}</a>{% elif ln.new_serial %}new: {{ ln.new_label }} {{ ln.new_serial }}{% if ln.new_asset_tag %} · tag {{ ln.new_asset_tag }}{% endif %}{% endif %}</td>
+      <td class="num">{{ ln.qty }}</td>
+      <td>{% line_move ln "from" %}</td>
+      <td>{% line_move ln "to" %}</td>
+      {% if show_costs %}<td class="num">{{ ln.unit_cost|default:"" }}</td>{% endif %}
+      <td class="wrap">{{ ln.remarks }}</td>
+      {% if editable %}<td><form method="post" action="{% url 'inventory:line_remove' doc.pk ln.pk %}">{% csrf_token %}<button class="link">Remove</button></form></td>{% endif %}
+    </tr>
+  {% empty %}<tr><td colspan="9" class="muted">No lines yet.</td></tr>{% endfor %}
+  </tbody>
+</table>

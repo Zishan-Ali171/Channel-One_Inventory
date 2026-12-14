@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load inv %}
+{% block heading %}Memory Card board{% endblock %}
+{% block content %}
+<div class="toolbar"><div class="inline-form">
+  <input type="search" placeholder="Filter cards…" data-grid-filter="cards">
+  <button type="button" class="btn" data-print>Print</button></div></div>
+<p class="muted small">Every memory card with its current status. Issuing here creates and posts a Temporary Issue; returning creates and posts a Return.</p>
+<table class="grid" id="cards" data-sortable>
+  <thead><tr><th>Card</th><th>Type / size</th><th>Serial</th><th>Status</th><th>Holder</th><th>Since</th>{% if can_operate %}<th class="no-print">Action</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for c in cards %}
+    <tr data-row><td><a href="{% url 'inventory:unit' c.pk %}">{{ c.unit_label|default:"–" }}</a></td><td>{{ c.item.name }}</td><td>{{ c.serial_no }}</td>
+      <td>{{ c.status|status }}</td><td>{% if c.holder %}<a href="{% url 'inventory:person' c.holder.pk %}">{{ c.holder.name }}</a>{% endif %}</td>
+      <td>{{ c.status_since|date:"d-m-Y H:i" }}</td>
+      {% if can_operate %}<td class="no-print">
+        {% if c.status == 'IN_HAND' or c.status == 'STOCK' %}
+          <form method="post" action="{% url 'inventory:card_issue' c.pk %}" class="inline-form">{% csrf_token %}
+            <select name="holder" required><option value="">Issue to…</option>{% for p in people %}<option value="{{ p.pk }}">{{ p.name }}</option>{% endfor %}</select>
+            <input type="datetime-local" name="expected_return_at" value="{{ default_return }}" required title="Expected back">
+            <button class="btn pri">Issue</button></form>
+        {% elif c.status == 'ISSUED' %}
+          <form method="post" action="{% url 'inventory:card_return' c.pk %}" class="inline-form">{% csrf_token %}
+            <select name="to_status"><option value="IN_HAND">Back – In Hand</option><option value="STOCK">Back – Stock</option><option value="DAMAGED">Back – Damaged</option></select>
+            <button class="btn">Return</button></form>
+        {% endif %}
+      </td>{% endif %}</tr>
+  {% empty %}<tr><td colspan="7" class="muted">No memory cards yet. Add a serialized item in category G (Memory Card) and receive the cards with their numbers.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}
