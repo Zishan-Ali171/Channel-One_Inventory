@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in · {{ APP_TITLE }}{% endblock %}
+{% block shell %}
+<div class="center-card">
+  <div class="brand-lg">Channel One<small>{{ ORG_NAME }} · Technical Store</small></div>
+  {% include "partials/messages.html" %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="btn pri wide">Sign in</button>
+  </form>
+  <p class="muted small">Forgot your password? Ask the Super Administrator to set a temporary one.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+# Uses the tools already installed in the project's virtual environment
+# (requirements/dev.txt), so no hook code is downloaded from the internet.
+# Install once with:  .venv\Scripts\pre-commit install
+# Commit from a terminal where the venv is active (.venv\Scripts\Activate.ps1),
+# so that ruff and detect-secrets are found.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (lint)
+        entry: ruff check --fix --force-exclude
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff (format)
+        entry: ruff format --force-exclude
+        language: system
+        types: [python]
+      - id: detect-secrets
+        name: detect-secrets
+        entry: detect-secrets-hook --baseline .secrets.baseline
+        language: system
+        exclude: ^\.secrets\.baseline$
+      - id: block-real-data
+        name: block spreadsheets and dumps
+        entry: Real data files (xlsx/xls/dump) must not be committed
+        language: fail
+        files: \.(xlsx|xls|xlsm|dump|backup)$
+        exclude: ^tests/fixtures/

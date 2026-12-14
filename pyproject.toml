@@ -1,0 +1,28 @@
+[project]
+name = "channel-one-store"
+version = "0.1.0"
+description = "Channel One Technical Store & Inventory Management System"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S"]
+ignore = ["S101", "S105", "S106"]  # asserts in tests; literal "password" names in forms/tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"config/settings/*" = ["F405"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.coverage.run]
+source = ["apps"]
+omit = ["*/migrations/*"]

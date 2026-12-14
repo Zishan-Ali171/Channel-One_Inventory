@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="cards">
+  <div class="card"><b>—</b><span>Item types</span></div>
+  <div class="card"><b>—</b><span>Total quantity</span></div>
+  <div class="card"><b>—</b><span>In Hand (in use)</span></div>
+  <div class="card"><b>—</b><span>Below minimum</span></div>
+  <div class="card"><b>—</b><span>Overdue returns</span></div>
+  <div class="card"><b>—</b><span>Pending approvals</span></div>
+</div>
+<div class="panel">
+  <h3>Welcome, {{ user.full_name }}</h3>
+  <p>This is the Phase 3 foundation: secure sign-in, user management and the audit log.
+     Inventory screens (stock, issue, return, memory cards…) arrive in Phase 4.</p>
+</div>
+{% endblock %}

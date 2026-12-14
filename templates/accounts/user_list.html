@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block heading %}Users{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <form method="get" class="inline-form">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search name or username">
+    <select name="status">
+      <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+      <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option>
+      <option value="all" {% if status == 'all' %}selected{% endif %}>All</option>
+    </select>
+    <button class="btn">Filter</button>
+  </form>
+  <a class="btn pri" href="{% url 'accounts:user_create' %}">+ New user</a>
+</div>
+<table class="grid">
+  <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Extra permissions</th><th>Status</th><th>Last sign-in</th><th></th></tr></thead>
+  <tbody>
+  {% for u in page %}
+    <tr>
+      <td>{{ u.full_name }}</td><td>{{ u.username }}</td><td>{{ u.get_role_display }}</td>
+      <td>{% if u.perm_approver %}<span class="pill a">Approver</span> {% endif %}{% if u.perm_view_costs %}<span class="pill b">Costs</span> {% endif %}{% if u.perm_import %}<span class="pill b">Import</span> {% endif %}{% if u.perm_request_reversal %}<span class="pill b">Reversal</span>{% endif %}</td>
+      <td>{% if u.is_active %}<span class="pill g">Active</span>{% else %}<span class="pill x">Inactive</span>{% endif %}{% if u.must_change_password %} <span class="muted small">must change password</span>{% endif %}</td>
+      <td>{% if u.last_login %}{{ u.last_login|date:"d-m-Y H:i" }}{% else %}never{% endif %}</td>
+      <td><a href="{% url 'accounts:user_edit' u.pk %}">Edit</a> · <a href="{% url 'accounts:user_set_password' u.pk %}">Set password</a></td>
+    </tr>
+  {% empty %}<tr><td colspan="7" class="muted">No users found.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% include "partials/pager.html" %}
+{% endblock %}

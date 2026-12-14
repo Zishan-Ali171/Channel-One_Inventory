@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block heading %}Audit log{% endblock %}
+{% block content %}
+{% if own_only %}<div class="msg info">You are seeing your own actions only.</div>{% endif %}
+<div class="toolbar">
+  <form method="get" class="inline-form">
+    {% if not own_only %}<input type="search" name="user" value="{{ filters.user }}" placeholder="Username">{% endif %}
+    <input type="search" name="action" value="{{ filters.action }}" placeholder="Action (e.g. LOGIN)">
+    <label class="small">From <input type="date" name="from" value="{{ filters.from }}"></label>
+    <label class="small">To <input type="date" name="to" value="{{ filters.to }}"></label>
+    <button class="btn">Filter</button>
+  </form>
+</div>
+<table class="grid">
+  <thead><tr><th>#</th><th>Time (Dhaka)</th><th>User</th><th>Role</th><th>Action</th><th>Record</th><th>Change</th><th>Reason</th><th>IP</th></tr></thead>
+  <tbody>
+  {% for e in page %}
+    <tr class="{% if not e.success %}fail{% endif %}">
+      <td>{{ e.id }}</td><td>{{ e.occurred_at|date:"d-m-Y H:i:s" }}</td><td>{{ e.username|default:"—" }}</td><td>{{ e.role }}</td>
+      <td>{{ e.action }}</td><td>{{ e.object_type }} {{ e.object_repr }}</td>
+      <td class="wrap">{% if e.before %}<span class="muted">{{ e.before }}</span> → {% endif %}{% if e.after %}{{ e.after }}{% endif %}</td>
+      <td class="wrap">{{ e.reason }}</td><td>{{ e.ip|default:"" }}</td>
+    </tr>
+  {% empty %}<tr><td colspan="9" class="muted">No entries.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% include "partials/pager.html" %}
+{% endblock %}

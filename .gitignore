@@ -1,0 +1,41 @@
+# Secrets and local configuration – NEVER commit
+.env
+.env.*
+!.env.example
+.dev-users.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Django runtime output
+staticfiles/
+media/
+*.log
+
+# Backups and data exports – kept outside the repo, but just in case
+backups/
+*.dump
+*.backup
+*.sql.gz
+
+# Real business data must never enter the repository
+data/real/
+*.xlsx
+*.xls
+*.xlsm
+!tests/fixtures/**/*.xlsx
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

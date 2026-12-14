@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Account locked · {{ APP_TITLE }}{% endblock %}
+{% block shell %}
+<div class="center-card">
+  <h1>Account temporarily locked</h1>
+  <p>Too many incorrect sign-in attempts were made for this username. Please wait
+     {% if cooloff_timedelta %}{{ cooloff_timedelta }}{% else %}a few minutes{% endif %}
+     and try again, or ask the Super Administrator for help.</p>
+  <p><a class="btn" href="{% url 'accounts:login' %}">Back to sign in</a></p>
+</div>
+{% endblock %}

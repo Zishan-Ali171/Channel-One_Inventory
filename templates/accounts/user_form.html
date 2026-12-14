@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block heading %}{% if creating %}New user{% else %}Edit user · {{ target.username }}{% endif %}{% endblock %}
+{% block content %}
+<div class="panel narrow">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_fields.html" with form=form %}
+    {% if creating %}
+      <h3>Temporary password</h3>
+      <p class="muted small">Give it to the person privately. They must change it at first sign-in.</p>
+      {% include "partials/form_fields.html" with form=pw_form %}
+    {% endif %}
+    <p class="muted small">Extra permissions: <b>Approver</b> – Management only (the AGM).
+      <b>Costs</b> – Store Manager or Management. <b>Import</b>, <b>Reversal</b> – Store Manager only.</p>
+    <button type="submit" class="btn pri">{% if creating %}Create user{% else %}Save changes{% endif %}</button>
+    <a class="btn" href="{% url 'accounts:user_list' %}">Cancel</a>
+  </form>
+</div>
+{% if not creating %}
+<div class="panel narrow">
+  <h3>{% if target.is_active %}Deactivate{% else %}Reactivate{% endif %} account</h3>
+  <p class="muted small">Accounts are never deleted, so their history stays intact. A deactivated user cannot sign in.</p>
+  <form method="post" action="{% url 'accounts:user_toggle_active' target.pk %}" data-confirm="{% if target.is_active %}Deactivate{% else %}Reactivate{% endif %} {{ target.username }}?">
+    {% csrf_token %}
+    <div class="field req"><label for="id_reason">Reason</label><textarea name="reason" id="id_reason" rows="2" maxlength="500" required></textarea></div>
+    <button type="submit" class="btn {% if target.is_active %}dan{% else %}pri{% endif %}">{% if target.is_active %}Deactivate{% else %}Reactivate{% endif %}</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

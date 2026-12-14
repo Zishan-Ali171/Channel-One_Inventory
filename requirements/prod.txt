@@ -1,0 +1,3 @@
+-r base.txt
+# The production app server (Gunicorn on Linux or Waitress on Windows) is
+# added in Phase 8, once the office server OS is confirmed.

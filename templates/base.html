@@ -1,0 +1,51 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ APP_TITLE }}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body class="{% block body_class %}app{% endblock %}"
+      {% if user.is_authenticated %}data-idle-minutes="{{ SESSION_IDLE_MINUTES }}" data-ping-url="{% url 'core:session_ping' %}" data-login-url="{% url 'accounts:login' %}"{% endif %}>
+{% block shell %}
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand">Channel One<small>Technical Store</small></div>
+    {% url 'core:dashboard' as u_dash %}
+    <a href="{{ u_dash }}" class="{% if request.path == u_dash %}on{% endif %}">Dashboard</a>
+    <span class="nav-soon" title="Phase 4">Stock (Daily Summary)</span>
+    <div class="grp">Transactions</div>
+    <span class="nav-soon" title="Phase 4">Issue · Return · Receive</span>
+    <span class="nav-soon" title="Phase 4">Maintenance · Incidents</span>
+    <span class="nav-soon" title="Phase 4">Memory Cards</span>
+    <div class="grp">Records</div>
+    <span class="nav-soon" title="Phase 4">Items &amp; Units</span>
+    <span class="nav-soon" title="Phase 4">Holders / Exit</span>
+    <span class="nav-soon" title="Phase 6">Reports</span>
+    <a href="{% url 'audit:list' %}" class="{% if '/audit/' in request.path %}on{% endif %}">Audit log</a>
+    {% if 'manage_users' in caps %}
+    <div class="grp">Admin</div>
+    <a href="{% url 'accounts:user_list' %}" class="{% if '/accounts/users' in request.path %}on{% endif %}">Users</a>
+    {% endif %}
+  </nav>
+  <div class="main">
+    <header class="topbar">
+      <h1>{% block heading %}{% endblock %}</h1>
+      <div class="who">
+        {{ user.full_name }} · <span class="muted">{{ user.get_role_display }}</span>
+        <a href="{% url 'accounts:password_change' %}">Change password</a>
+        <form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button class="link">Sign out</button></form>
+      </div>
+    </header>
+    {% include "partials/messages.html" %}
+    <main>{% block content %}{% endblock %}</main>
+  </div>
+</div>
+<div id="idle-warning" class="idle-warning" hidden>
+  You will be signed out soon because of inactivity. <button type="button" id="idle-stay" class="btn pri">Stay signed in</button>
+</div>
+{% endblock %}
+</body>
+</html>
