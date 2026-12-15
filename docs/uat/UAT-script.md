@@ -79,15 +79,15 @@ wrong: check those too, not just the message on screen.
 | Step | Expected | Result |
 |---|---|---|
 | *Holders / Exit* → the person → *Exit clearance*; print | Everything they hold, with serials | |
-| Try *Mark as left* while they still hold items | Refused | |
-| *+ Return* everything; then *Mark as left* | Accepted; they can no longer receive issues | |
+| Super Admin: try *Mark as left* while they still hold items | Refused | |
+| *+ Return* everything; then the Super Admin marks them *left* | Accepted; they can no longer receive issues | |
 
 ### 8. Correct a mistaken issue
 
 | Step | Expected | Result |
 |---|---|---|
 | Issue a tripod to the wrong person; post | Posted | |
-| Open it; *Correct a mistake* with a reason (Super Admin, or a manager with the reversal right) | A reversal REV-… is created and posted; stock back as before | |
+| Open it; *Correct a mistake* with a reason (Super Admin, or a manager with the reversal right) | A reversal draft is created; *Review & post* it; stock back as before | |
 | Issue it to the right person | Correct holder | |
 | *Audit log*: search the document number | Shows issue, reversal and new issue, with who and when | |
 
@@ -103,7 +103,7 @@ wrong: check those too, not just the message on screen.
 | Step | Expected | Result |
 |---|---|---|
 | Enter a wrong password 5 times | Account locked for 15 minutes | |
-| Super Admin: *Users* → the user → set a temporary password | User must change it at next sign-in | |
+| Super Admin: *Users* → the user → set a temporary password | The lock is lifted; the user signs in and must change the password | |
 | *User activity* report | Shows the failed sign-ins | |
 
 ### 11. Reports

@@ -338,3 +338,54 @@ def test_serialized_item_offers_its_units(mgr):
     assert [u["ref"] for u in documents.line_options(ret, cam)["units"]] == [f"unit:{unit1.pk}"]
     qty_item = make_item()
     assert documents.line_options(iss, qty_item)["units"] == []
+
+
+# --- UAT round 1 findings (15 Dec 2026) -------------------------------------------------------------
+
+
+def test_admin_password_reset_lifts_the_lockout(client, make_user, settings):
+    target = make_user(username="p7_locked")
+    admin = make_user(Role.SUPER_ADMIN, username="p7_admin")
+    url = reverse("accounts:login")
+    for _ in range(settings.AXES_FAILURE_LIMIT):
+        client.post(url, {"username": "p7_locked", "password": WRONG_PASSWORD})
+    assert client.post(url, {"username": "p7_locked", "password": PASSWORD}).status_code == 429
+    admin_client = type(client)()
+    admin_client.force_login(admin)
+    temp = "Temporary-" + PASSWORD
+    admin_client.post(reverse("accounts:user_set_password", args=[target.pk]), {"password1": temp, "password2": temp})
+    assert client.post(url, {"username": "p7_locked", "password": temp}).status_code == 302
+    entry = AuditLog.objects.filter(action="USER_PASSWORD_RESET", object_id=str(target.pk)).latest("id")
+    assert entry.after["failed_attempts_cleared"] >= 1
+
+
+def test_maintenance_report_includes_items_returned_faulty(mgr):
+    from apps.reports.registry import rpt11
+
+    mic, holder = make_item(name="Field mic"), make_person(name="Field team")
+    receive(mgr, mic, n=2)
+    posting.post(issue(mgr, mic, holder, n=2).pk, mgr)
+    ret = documents.create_draft(DocType.RET, mgr, holder=holder)
+    pos = StockPosition.objects.get(item=mic, holder=holder)
+    documents.add_returns(ret, mgr, [("pos", pos.pk, 1, S.IN_HAND)])
+    documents.add_returns(ret, mgr, [("pos", pos.pk, 1, S.IN_MAINTENANCE)])
+    posting.post(ret.pk, mgr)
+    rows = [r for r in rpt11({}) if r["item"] == "Field mic"]
+    assert len(rows) == 1 and rows[0]["problem"] == "Came back faulty from Field team"
+
+
+def test_maintenance_report_matches_quantity_returns_first_in_first_out(mgr):
+    from apps.reports.registry import rpt11
+
+    mic = make_item(name="Qty mic")
+    receive(mgr, mic, n=3)
+    for _ in range(2):
+        mno = documents.create_draft(DocType.MNO, mgr, technician="Workshop", purpose="No sound")
+        documents.add_line(mno, mgr, item=mic, source="IN_HAND||", to_status=S.IN_MAINTENANCE, qty=1)
+        posting.post(mno.pk, mgr)
+    mni = documents.create_draft(DocType.MNI, mgr, technician="Workshop", purpose="Fixed")
+    documents.add_line(mni, mgr, item=mic, source="IN_MAINTENANCE||", to_status=S.IN_HAND, qty=1)
+    posting.post(mni.pk, mgr)
+    rows = [r for r in rpt11({}) if r["item"] == "Qty mic"]
+    assert [bool(r["returned_on"]) for r in rows] == [True, False]
+    assert [r["doc_no"] for r in rpt11({"mnt_state": "open"}) if r["item"] == "Qty mic"] == [rows[1]["doc_no"]]

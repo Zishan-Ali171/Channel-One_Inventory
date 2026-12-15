@@ -100,7 +100,9 @@ def write_outputs(result, out_dir: Path):
                     "",
                     "",
                     r["sl"],
-                    "Already in the catalogue" if existing else f"From {latest['ref']} row {r['row']}",
+                    # Item remarks show on every Daily Summary, so no import note here (UAT finding);
+                    # the import batch already records the source file.
+                    "Already in the catalogue" if existing else "",
                 ]
             )
             code = existing.item_code if existing else ""

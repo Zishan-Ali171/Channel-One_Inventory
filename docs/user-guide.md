@@ -7,8 +7,9 @@ the left of every screen.
 
 **Nothing changes in stock until you post.** Every movement is a *document*:
 you create a draft, add lines, check *Review & post*, and press **Post now**. A posted
-document is never edited. If it was wrong, open it and use **Correct a mistake**:
-the system creates the exact opposite document (a *reversal*), and both stay on record.
+document is never edited. If it was wrong, open it and use **Correct a mistake**
+(Super Admin, or a manager given that right): the system prepares the exact opposite
+document (a *reversal*) for you to review and post, and both stay on record.
 
 ## Signing in
 
@@ -97,7 +98,8 @@ approves or rejects (a rejection always has a reason).
 ### Someone leaves the company
 
 *Holders / Exit* → the person → *Exit clearance* (print and sign). Return everything,
-then *Mark as left*. The system refuses while they still hold anything.
+then ask the Super Admin to *Mark as left*. The system refuses while they still hold
+anything (the Super Admin can override with a reason).
 
 ### Overdue returns
 
@@ -118,8 +120,9 @@ approve a document you created.
 
 ## For the Super Admin
 
-* *Users*: create accounts, set roles and rights, set a temporary password,
-  deactivate (with a reason). Accounts are never deleted.
+* *Users*: create accounts, set roles and rights, set a temporary password (this
+  also unlocks a locked-out user), deactivate (with a reason). Accounts are never deleted.
+* *Holders / Exit*: activate people and vendors proposed by Store Managers; *Mark as left*.
 * *Approval rules*: which document types need AGM approval.
 * *Import from Excel*: templates with preview before saving (docs/migration.md).
 * *Audit log* and *User activity*: who did what, including after-hours activity.

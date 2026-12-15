@@ -1,3 +1,4 @@
+from axes.utils import reset as axes_reset
 from django.contrib import messages
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth import views as auth_views
@@ -130,6 +131,9 @@ def user_set_password(request, pk):
             user.set_password(form.cleaned_data["password1"])
             user.must_change_password = True
             user.save(update_fields=["password", "must_change_password"])
+            # A reset is how a locked-out user gets back in (UAT 10): lift the lockout too,
+            # otherwise the new password would only work after the cool-off period.
+            lock_cleared = axes_reset(username=user.username)
             record(
                 action="USER_PASSWORD_RESET",
                 module="accounts",
@@ -137,8 +141,12 @@ def user_set_password(request, pk):
                 object_type="user",
                 object_id=user.pk,
                 object_repr=user.username,
+                after={"failed_attempts_cleared": lock_cleared},
             )
-        messages.success(request, f"Temporary password set for “{user.username}”. They must change it at next sign-in.")
+        note = " Their sign-in lock was lifted." if lock_cleared else ""
+        messages.success(
+            request, f"Temporary password set for “{user.username}”. They must change it at next sign-in.{note}"
+        )
         return redirect("accounts:user_list")
     return render(request, "accounts/user_set_password.html", {"form": form, "target": user})
 

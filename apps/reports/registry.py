@@ -255,14 +255,50 @@ def rpt05(params):
     return [r for _ln, r in _line_rows([DocType.RET], params, extra)]
 
 
+MNT_IN_TYPES = [DocType.MNO, DocType.RET, DocType.MOV, DocType.OPN]
+
+
+def _qty_maintenance_returns(item_ids):
+    """For items counted by quantity there is no unit to follow, so match what came back
+    (Maintenance in) to what was sent, first in first out per item: {sent line pk: back line}."""
+    if not item_ids:
+        return {}
+    base = DocumentLine.objects.filter(item_id__in=item_ids, unit__isnull=True, document__status=DocStatus.POSTED)
+    sent = base.filter(document__doc_type__in=MNT_IN_TYPES, to_status=S.IN_MAINTENANCE)
+    came = base.filter(document__doc_type=DocType.MNI, from_status=S.IN_MAINTENANCE)
+    events = sorted(
+        [(ln.document.posted_at, 0, ln) for ln in sent.select_related("document")]
+        + [(ln.document.posted_at, 1, ln) for ln in came.select_related("document")],
+        key=lambda e: (e[0], e[1], e[2].pk),
+    )
+    waiting, matched = {}, {}
+    for _, kind, ln in events:
+        queue = waiting.setdefault(ln.item_id, [])
+        if kind == 0:
+            queue.append([ln, ln.qty])
+            continue
+        left = ln.qty
+        while left and queue:
+            take = min(left, queue[0][1])
+            queue[0][1] -= take
+            left -= take
+            if queue[0][1] == 0:
+                matched[queue.pop(0)[0].pk] = ln
+    return matched
+
+
 def rpt11(params):
     """Maintenance: each unit/qty sent out, with when (and how) it came back."""
     extra = Q()
     if params.get("technician"):
         extra &= Q(document__technician__icontains=params["technician"])
+    # Anything that went into maintenance: a Maintenance-out document, but also a Return
+    # where the item came back faulty, a Status change, or the opening balance (UAT finding).
+    extra &= Q(to_status=S.IN_MAINTENANCE)
+    found = list(_line_rows(MNT_IN_TYPES, params, extra))
+    qty_back = _qty_maintenance_returns({ln.item_id for ln, _ in found if not ln.unit_id})
     rows = []
-    for ln, r in _line_rows([DocType.MNO], params, extra):
-        back = None
+    for ln, r in found:
         if ln.unit_id:
             back = (
                 DocumentLine.objects.filter(
@@ -275,15 +311,19 @@ def rpt11(params):
                 .order_by("document__posted_at")
                 .first()
             )
+        else:
+            back = qty_back.get(ln.pk)
         r.update(
             technician=ln.document.technician,
-            problem=ln.document.purpose,
+            problem=ln.remarks
+            or ln.document.purpose
+            or (f"Came back faulty from {ln.from_holder.name}" if ln.from_holder_id else ""),
             returned_on=back.document.doc_date if back else None,
             outcome=(f"{back.document.doc_no}: {status_label(back.to_status)}" if back else ""),
             now=status_label(ln.unit.status) if ln.unit_id else "",
         )
         state = params.get("mnt_state")
-        if state == "open" and (back or not ln.unit_id):
+        if state == "open" and back:
             continue
         if state == "back" and not back:
             continue

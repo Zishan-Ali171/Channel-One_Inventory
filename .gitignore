@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 .dev-users.txt
+.uat-users.txt
 
 # Python
 __pycache__/

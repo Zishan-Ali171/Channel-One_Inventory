@@ -15,7 +15,7 @@
 | Write off | **+ Write-off** | **Submit for approval** → AGM |
 | Move In Hand ⇄ Stock | **+ Status change** | |
 | Who is late? | **Overdue returns** | Phone numbers shown |
-| Someone resigns | Holders / Exit → person | Exit clearance · return all · Mark as left |
+| Someone resigns | Holders / Exit → person | Exit clearance · return all · Super Admin marks as left |
 | Find an item or serial | Search box on any line entry, or Items & Units | |
 | A report in Excel | **Reports** → report → filters → Export to Excel | |
 
@@ -25,4 +25,4 @@ District correspondent · Out Station = team outside Dhaka (set district and ret
 **Status words:** In Hand = in use / ready · Stock = kept aside, not in use · Issue · Correspondent ·
 Out Station · MNT/Servicing · Missing (= lost) · Damage.
 
-**Locked out?** Wait 15 minutes or ask the Super Admin. **Never share your password.**
+**Locked out?** Wait 15 minutes, or ask the Super Admin for a temporary password (it unlocks you). **Never share your password.**
