@@ -9,6 +9,8 @@ audit and reports.
 > after fixes, [results](docs/uat/UAT-results-round1.md)). The UAT copy is reachable on the office
 > network over HTTPS from one office PC ([how](docs/office-network.md)); real use starts after the store
 > team's UAT, sign-off and the cut-over in [docs/go-live.md](docs/go-live.md).
+>
+> **Taking over this project?** Start with [docs/HANDOVER.md](docs/HANDOVER.md) and [AGENTS.md](AGENTS.md).
 
 ## What is in Phase 8
 
