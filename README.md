@@ -5,8 +5,17 @@ A secure, web-based replacement for the Excel workbooks used by the Channel One
 issue and return, correspondents, out-station, maintenance, memory cards,
 audit and reports.
 
-> **Status:** Phase 7, *Testing & UAT*, prepared and awaiting approval. UAT itself is run by
-> the store team and the AGM; deployment preparation is Phase 8.
+> **Status:** Phase 8, *Deployment preparation*, done and awaiting approval. Nothing has been
+> installed on the office server: production installation needs the UAT sign-off and written approval.
+
+## What is in Phase 8
+
+| Area | What it does |
+|---|---|
+| Server | Windows Server: Waitress (the app, a Windows service under its own account) behind Caddy (HTTPS with an internal certificate, static files). The app and PostgreSQL listen on the server only; the firewall opens 80/443 to the office LAN only. |
+| Files | `deploy/windows/`: Caddyfile, WinSW service files, `install-tasks.ps1` (02:00 backup, 03:00 checks), `update.ps1` (backup → keep old code → migrate → check → start), `offsite-copy.ps1` (weekly, checksum-verified). `setup-db.ps1 -Production` creates the production database and `.env`. |
+| Checks | Production refuses a weak `SECRET_KEY` or `ALLOWED_HOSTS=*`; `check --deploy` is clean; the audit log records the real PC address behind the proxy (tested through Waitress). |
+| Guides | [Install on Windows Server](docs/install-windows.md) and [go-live checklist, cut-over and rollback](docs/go-live.md). |
 
 ## What is in Phase 7
 

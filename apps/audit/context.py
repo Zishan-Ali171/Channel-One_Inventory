@@ -6,15 +6,22 @@ _request_meta: ContextVar[dict | None] = ContextVar("audit_request_meta", defaul
 
 
 def client_ip(request) -> str | None:
-    # Behind the production reverse proxy the real client address arrives in
-    # X-Forwarded-For; only trust it when the proxy is configured to set it.
+    """The user's address as written to the audit log.
+
+    In production the app sits behind Caddy on the same server, so REMOTE_ADDR is
+    the proxy (127.0.0.1) and the real address is the one the proxy appended to
+    X-Forwarded-For. The header is believed only when TRUST_X_FORWARDED_FOR is on
+    AND the request really came from a trusted proxy; then the right-most entry is
+    used, because anything to its left was sent by the browser and can be faked.
+    """
     from django.conf import settings
 
-    if getattr(settings, "TRUST_X_FORWARDED_FOR", False):
-        forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    remote = request.META.get("REMOTE_ADDR") or None
+    if getattr(settings, "TRUST_X_FORWARDED_FOR", False) and remote in getattr(settings, "TRUSTED_PROXIES", ()):
+        forwarded = [p.strip() for p in request.META.get("HTTP_X_FORWARDED_FOR", "").split(",") if p.strip()]
         if forwarded:
-            return forwarded.split(",")[0].strip() or None
-    return request.META.get("REMOTE_ADDR") or None
+            return forwarded[-1]
+    return remote
 
 
 def set_request(request):

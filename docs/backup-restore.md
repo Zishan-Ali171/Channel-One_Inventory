@@ -29,19 +29,44 @@ The app refuses a `BACKUP_DIR` inside the project or the attachments folder.
 
 ## Nightly backup (Windows Task Scheduler)
 
-Run once, as an administrator, on the server:
+Run once, as an administrator, on the server (docs/install-windows.md, step 10):
 
 ```powershell
-schtasks /Create /TN "Channel One Store - nightly backup" /SC DAILY /ST 02:00 /RU SYSTEM /TR "\"E:\zsn\channel-one-store\.venv\Scripts\python.exe\" \"E:\zsn\channel-one-store\manage.py\" backup --scheduled"
+powershell -ExecutionPolicy Bypass -File deploy\windows\install-tasks.ps1 -AppDir E:\cstore\app -Account .\svc-cstore
 ```
 
-The dashboard warns the Super Admin if the last backup failed or is more than 26
-hours old. Old backups are removed by the retention rule (newest 14 daily, 8 weekly,
-12 monthly); the history rows stay.
+It registers the backup at 02:00 and the integrity checks at 03:00, both running as the
+service account. The dashboard warns the Super Admin if the last backup failed or is
+more than 26 hours old. Old backups are removed by the retention rule (newest 14
+daily, 8 weekly, 12 monthly); the history rows stay.
 
-**Off-site copy:** at least once a week, copy the newest backup folder to an external
-disk kept outside the building. A backup on the same disk as the server does not
-survive a disk failure, theft or fire.
+### Where to put `BACKUP_DIR`
+
+Not decided yet; choose at install time. Either works, the rule is only *not the disk
+the database is on*:
+
+| | Second disk in the server (e.g. `F:\cstore-backups`) | NAS share (e.g. `\\nas01\cstore-backups`) |
+|---|---|---|
+| Survives | the database disk failing | the whole server failing |
+| Setup | grant `svc-cstore` *Modify* on the folder | a share where only `svc-cstore` (and IT admins) can write; the server reaches it by UNC path, not a mapped drive letter (tasks do not see mapped drives) |
+| Watch out | a server theft or fire takes both | if the NAS is off at 02:00 the backup fails and the dashboard warns |
+
+### Weekly off-site copy
+
+A backup in the same building does not survive theft or fire. Once a week an IT admin
+connects the external disk (say `G:`) and runs:
+
+```powershell
+cd E:\cstore\app
+powershell -ExecutionPolicy Bypass -File deploy\windows\offsite-copy.ps1 -BackupDir F:\cstore-backups -Target G:\cstore-offsite
+```
+
+It copies the newest backup and checks the copy's checksums. Then the disk leaves the
+building (two disks alternated is better: one is always away). Keep the disk
+encrypted with BitLocker To Go: it holds staff names and the whole inventory.
+
+Once a quarter, restore the off-site copy on a test PC (below). An untested backup is
+only a hope.
 
 ## Back up now
 

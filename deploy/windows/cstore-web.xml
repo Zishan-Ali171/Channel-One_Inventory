@@ -1,0 +1,27 @@
+<!--
+  WinSW service definition for the web application (Waitress).
+  Copy to E:\cstore\services\ (see cstore-proxy.xml). Copy WinSW-x64.exe next to it as
+  cstore-web.exe, then: cstore-web.exe install
+  Set the "Log On" account to .\svc-cstore in services.msc (the password is typed
+  there; it is never stored in this file).
+-->
+<service>
+  <id>cstore-web</id>
+  <name>Channel One Store - web application</name>
+  <description>Waitress serving the Channel One Technical Store on 127.0.0.1:8001 (behind Caddy).</description>
+  <executable>E:\cstore\app\.venv\Scripts\python.exe</executable>
+  <!-- Only Caddy on this server (127.0.0.1) may tell Waitress the client address and that the request was HTTPS. -->
+  <arguments>-m waitress --listen=127.0.0.1:8001 --threads=8 --trusted-proxy=127.0.0.1 --trusted-proxy-headers="x-forwarded-for x-forwarded-proto" --clear-untrusted-proxy-headers config.wsgi:application</arguments>
+  <workingdirectory>E:\cstore\app</workingdirectory>
+  <env name="DJANGO_SETTINGS_MODULE" value="config.settings.prod"/>
+  <startmode>Automatic</startmode>
+  <depend>postgresql-x64-17</depend>
+  <onfailure action="restart" delay="10 sec"/>
+  <onfailure action="restart" delay="30 sec"/>
+  <resetfailure>1 hour</resetfailure>
+  <logpath>E:\cstore\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>10</keepFiles>
+  </log>
+</service>

@@ -169,12 +169,17 @@ DATETIME_FORMAT = "d-m-Y H:i"
 # --- Static files ---------------------------------------------------------
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = Path(env("STATIC_ROOT", default=str(BASE_DIR / "staticfiles")))
+
+# Client address for the audit log: see apps/audit/context.py. Off unless a reverse proxy
+# on this server sets X-Forwarded-For (production .env).
+TRUST_X_FORWARDED_FOR = env.bool("TRUST_X_FORWARDED_FOR", default=False)
+TRUSTED_PROXIES = env.list("TRUSTED_PROXIES", default=["127.0.0.1", "::1"])
 
 # --- Application ----------------------------------------------------------
 ORG_NAME = env("ORG_NAME", default="ONE Entertainment Limited")
 APP_TITLE = env("APP_TITLE", default="Channel One - Technical Store")
-APP_VERSION = "0.7.0-dev"
+APP_VERSION = "0.8.0-dev"
 
 # --- Backups (FR-BAK) --------------------------------------------------------------
 # Folder outside the project and the attachments folder; ideally another disk or NAS.

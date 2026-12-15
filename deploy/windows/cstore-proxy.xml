@@ -1,0 +1,25 @@
+<!--
+  WinSW service definition for Caddy (HTTPS in front of the app).
+  Templates: copy this file, cstore-web.xml and the Caddyfile to E:\cstore\services\ and edit them
+  there (updates of the app never touch that folder). Copy WinSW-x64.exe next to this file as
+  cstore-proxy.exe, then: cstore-proxy.exe install
+-->
+<service>
+  <id>cstore-proxy</id>
+  <name>Channel One Store - HTTPS proxy (Caddy)</name>
+  <description>Caddy: HTTPS with the internal certificate, static files, forwards to the web application.</description>
+  <executable>E:\cstore\caddy\caddy.exe</executable>
+  <arguments>run --config E:\cstore\services\Caddyfile --adapter caddyfile</arguments>
+  <workingdirectory>E:\cstore\caddy</workingdirectory>
+  <!-- Caddy keeps its internal CA and certificates here. Back this folder up once after first start. -->
+  <env name="XDG_DATA_HOME" value="E:\cstore\caddy\data"/>
+  <env name="XDG_CONFIG_HOME" value="E:\cstore\caddy\config"/>
+  <startmode>Automatic</startmode>
+  <depend>cstore-web</depend>
+  <onfailure action="restart" delay="10 sec"/>
+  <logpath>E:\cstore\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>10</keepFiles>
+  </log>
+</service>

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  One-time development database setup for the Channel One Technical Store.
+  One-time database setup for the Channel One Technical Store (development PC or production server).
 
 .DESCRIPTION
   Creates two PostgreSQL roles and the development database, then writes .env:
@@ -12,14 +12,26 @@
 
   Run from the project folder:
     powershell -ExecutionPolicy Bypass -File scripts\windows\setup-db.ps1
+
+  Production server (docs/install-windows.md) - writes a production .env:
+    powershell -ExecutionPolicy Bypass -File scripts\windows\setup-db.ps1 -Production `
+      -HostName store.channelone.local -DataDir E:\cstore -BackupDir F:\cstore-backups
 #>
 param(
     [string]$PgBin = "C:\Program Files\PostgreSQL\17\bin",
-    [string]$DbName = "cstore_dev",
+    [string]$DbName = "",
     [string]$PgHost = "localhost",
-    [int]$Port = 5432
+    [int]$Port = 5432,
+    [switch]$Production,
+    [string]$HostName = "",
+    [string]$DataDir = "",
+    [string]$BackupDir = ""
 )
 $ErrorActionPreference = "Stop"
+if (-not $DbName) { $DbName = $(if ($Production) { "cstore_prod" } else { "cstore_dev" }) }
+if ($Production -and (-not $HostName -or -not $DataDir -or -not $BackupDir)) {
+    throw "-Production needs -HostName (e.g. store.channelone.local), -DataDir (e.g. E:\cstore) and -BackupDir (another disk or a NAS share)."
+}
 $root = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 $envFile = Join-Path $root ".env"
 $psql = Join-Path $PgBin "psql.exe"
@@ -78,10 +90,14 @@ finally {
     $plain = $null
 }
 
+$settingsModule = $(if ($Production) { "config.settings.prod" } else { "config.settings.dev" })
+# 127.0.0.1 stays allowed in production: Waitress listens on the loopback address only and the
+# update script checks the app there. Users reach it only through Caddy and the host name.
+$hosts = $(if ($Production) { "$HostName,127.0.0.1" } else { "localhost,127.0.0.1" })
 $envText = @"
-DJANGO_SETTINGS_MODULE=config.settings.dev
+DJANGO_SETTINGS_MODULE=$settingsModule
 SECRET_KEY=$secretKey
-ALLOWED_HOSTS=localhost,127.0.0.1
+ALLOWED_HOSTS=$hosts
 DATABASE_URL=postgres://cstore_app:$appPw@${PgHost}:$Port/$DbName
 DATABASE_OWNER_URL=postgres://cstore_owner:$ownerPw@${PgHost}:$Port/$DbName
 APP_DB_ROLE=cstore_app
@@ -92,8 +108,25 @@ LOGIN_MAX_FAILURES=5
 LOGIN_LOCKOUT_MINUTES=15
 ORG_NAME=ONE Entertainment Limited
 APP_TITLE=Channel One - Technical Store
+PG_BIN_DIR=$PgBin
+BACKUP_RETENTION_DAILY=14
+BACKUP_RETENTION_WEEKLY=8
+BACKUP_RETENTION_MONTHLY=12
 "@
+if ($Production) {
+    $envText += @"
+
+PRIVATE_MEDIA_ROOT=$DataDir\private_media
+STATIC_ROOT=$DataDir\staticfiles
+BACKUP_DIR=$BackupDir
+CSRF_TRUSTED_ORIGINS=https://$HostName
+SECURE_SSL_REDIRECT=true
+SECURE_HSTS_SECONDS=31536000
+TRUST_X_FORWARDED_FOR=false
+"@
+}
 # UTF-8 without a byte-order mark (Windows PowerShell 5.1 adds one with -Encoding utf8).
 [System.IO.File]::WriteAllText($envFile, $envText, (New-Object System.Text.UTF8Encoding($false)))
 Write-Host "Done. Database '$DbName' and roles created; settings written to .env (git-ignored)." -ForegroundColor Green
 Write-Host "Next: scripts\windows\migrate.ps1, then: .venv\Scripts\python manage.py create_superadmin"
+if ($Production) { Write-Host "Production: continue with docs/install-windows.md, step 6." }
