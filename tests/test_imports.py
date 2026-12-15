@@ -223,7 +223,7 @@ def test_unit_details_update_existing_units(client, superadmin):
     client.post(reverse("imports:confirm", args=[batch.pk]), {"mode": "valid"})
     unit = cam.units.get()
     assert (unit.unit_label, unit.asset_tag, str(unit.warranty_until)) == ("Unit-7", "TAG-9", "2027-12-31")
-    entry = AuditLog.objects.get(action="ASSETUNIT_UPDATE")
+    entry = AuditLog.objects.get(action="UNIT_UPDATE")
     assert entry.after["unit_label"] == "Unit-7"
 
 

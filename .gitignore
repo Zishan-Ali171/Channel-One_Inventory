@@ -20,7 +20,7 @@ media/
 *.log
 
 # Backups and data exports – kept outside the repo, but just in case
-backups/
+/backups/
 *.dump
 *.backup
 *.sql.gz

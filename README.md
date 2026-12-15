@@ -5,8 +5,18 @@ A secure, web-based replacement for the Excel workbooks used by the Channel One
 issue and return, correspondents, out-station, maintenance, memory cards,
 audit and reports.
 
-> **Status:** Phase 6, *Reports & Migration*, built and awaiting approval. Testing / UAT
-> is Phase 7; backups and deployment are Phase 8.
+> **Status:** Phase 7, *Testing & UAT*, prepared and awaiting approval. UAT itself is run by
+> the store team and the AGM; deployment preparation is Phase 8.
+
+## What is in Phase 7
+
+| Area | What it does |
+|---|---|
+| Backups | `manage.py backup` (nightly) and *Admin → Backups → Back up now*: database + attachments with SHA-256 manifest, written outside the project, retention 14 daily / 8 weekly / 12 monthly, dashboard alert if failed or older than 26 h. Never downloadable. |
+| Restore | `manage.py restore <backup> --into <new db>` (command line only): checks the checksums, restores into a **new** database, then verifies the audit chain, stock vs ledger and the manifest figures. Drill passed on the development PC. |
+| Tests | Test-plan gaps closed (lockout cool-off, partial and multi-target returns, In Hand ⇄ Stock, recovery, ± adjustments, randomized movements vs totals, reject reason, Dhaka midnight, every audited event, migration workbook → import → balances, backup/restore). |
+| UAT | Script for the 6 store staff and the AGM ([docs/uat/UAT-script.md](docs/uat/UAT-script.md)) and sign-off form ([docs/uat/UAT-signoff.md](docs/uat/UAT-signoff.md)). |
+| Guides | [User guide with screenshots](docs/user-guide.md) and a one-page [store desk quick reference](docs/quick-reference.md). |
 
 ## What is in Phase 6
 

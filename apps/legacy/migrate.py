@@ -52,7 +52,8 @@ def _sheet(wb, title, headers, rows, first=False):
     for c in ws[1]:
         c.font = Font(bold=True)
     for r in rows:
-        ws.append([("'" + v) if isinstance(v, str) and v[:1] in "=+-@" else v for v in r])
+        # Text that Excel would read as a formula gets a leading quote; empty cells stay empty.
+        ws.append([("'" + v) if isinstance(v, str) and v and v[0] in "=+-@" else v for v in r])
     for idx, h in enumerate(headers, start=1):
         ws.column_dimensions[ws.cell(row=1, column=idx).column_letter].width = max(12, min(60, len(str(h)) + 8))
     ws.freeze_panes = "A2"

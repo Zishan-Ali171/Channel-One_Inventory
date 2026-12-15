@@ -24,7 +24,7 @@ schtasks /Create /TN "ChannelOne Store nightly checks" /SC DAILY /ST 02:00 /RU S
 Change the path if the project lives elsewhere. To run it straight away: `schtasks /Run /TN "ChannelOne Store nightly checks"`.
 To remove it: `schtasks /Delete /TN "ChannelOne Store nightly checks" /F`.
 
-On the production server this is set up in Phase 8, together with the nightly backup
+On the production server this is set up in Phase 8, together with the nightly backup (see docs/backup-restore.md)
 (cron on Linux, Task Scheduler on Windows).
 
 ### If a check fails

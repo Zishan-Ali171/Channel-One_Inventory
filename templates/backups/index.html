@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block heading %}Backups{% endblock %}
+{% block content %}
+{% for a in alerts %}<p class="msg error">{{ a }}</p>{% endfor %}
+<div class="panel">
+  {% if folder %}
+  <p>Backups are written to <b>{{ folder }}</b>{% if disk %} ({{ disk.free_gb }} GB free of {{ disk.total_gb }} GB){% endif %}.
+    Each one holds the database and the attachments, with checksums. Kept: the newest {{ retention.0 }} daily, {{ retention.1 }} weekly and {{ retention.2 }} monthly backups.</p>
+  <form method="post" action="{% url 'backups:run' %}" data-once>{% csrf_token %}<button class="btn pri">Back up now</button>
+    <span class="muted small">Takes a few seconds to a few minutes. The nightly backup runs from the scheduled task.</span></form>
+  {% else %}<p class="msg error">{{ problem }}</p><p class="small">See docs/backup-restore.md.</p>{% endif %}
+  <p class="small muted">Backup files cannot be downloaded from this page. Restoring is done on the server's command line (docs/backup-restore.md) and always into a new database first.</p>
+</div>
+<table class="grid">
+  <thead><tr><th>Started</th><th>Kind</th><th>Result</th><th class="num">Size</th><th>Folder</th><th>By</th><th>Message</th></tr></thead>
+  <tbody>
+  {% for r in runs %}
+    <tr><td>{{ r.started_at|date:"d-m-Y H:i" }}</td><td>{{ r.get_kind_display }}</td>
+      <td>{% if r.state == 'OK' %}<span class="pill g">OK</span>{% elif r.state == 'FAILED' %}<span class="pill r">Failed</span>{% else %}<span class="pill a">Running</span>{% endif %}{% if r.pruned_at %} <span class="muted small">(removed {{ r.pruned_at|date:"d-m-Y" }})</span>{% endif %}</td>
+      <td class="num">{% if r.total_size %}{{ r.total_size|filesizeformat }}{% endif %}</td><td class="small">{{ r.folder }}</td>
+      <td>{{ r.triggered_by.username|default:"nightly task" }}</td><td class="small">{{ r.message }}</td></tr>
+  {% empty %}<tr><td colspan="7" class="muted">No backups yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

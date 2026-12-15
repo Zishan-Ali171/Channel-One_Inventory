@@ -172,6 +172,20 @@ def line_options(doc, item, unit=None):
                     "available": p.qty,
                 }
             )
+    units = []
+    if unit is None and item.is_serial:
+        # A serialized item is moved unit by unit: offer the units that can take part.
+        qs = AssetUnit.objects.filter(item=item, status__in=[s for s in from_ok if s]).select_related("holder")
+        if doc.doc_type == DocType.RET:
+            qs = qs.filter(holder=doc.holder)
+        for u in qs.order_by("unit_label", "serial_no")[:50]:
+            units.append(
+                {
+                    "ref": f"unit:{u.pk}",
+                    "label": f"{u.unit_label + ' · ' if u.unit_label else ''}S/N {u.serial_no}",
+                    "hint": status_label(u.status) + (f" – {u.holder.name}" if u.holder_id else ""),
+                }
+            )
     adds_new = None in from_ok and (unit is None)
     if adds_new:
         sources.insert(0, {"value": "", "label": "New stock (enters the books)", "available": None})
@@ -183,6 +197,7 @@ def line_options(doc, item, unit=None):
         "sources": sources,
         "targets": targets,
         "needs_serial": item.is_serial and adds_new,
+        "units": units,
     }
 
 

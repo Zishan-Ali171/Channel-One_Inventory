@@ -39,6 +39,7 @@
     <a href="{% url 'masterdata:list' 'locations' %}" class="{% if '/data/locations' in request.path %}on{% endif %}">Districts &amp; locations</a>
     <a href="{% url 'masterdata:list' 'categories' %}" class="{% if '/data/categories' in request.path %}on{% endif %}">Categories</a>
     <a href="{% url 'approvals:switches' %}" class="{% if '/approvals/switches' in request.path %}on{% endif %}">Approval rules</a>
+    <a href="{% url 'backups:index' %}" class="{% if '/backups/' in request.path %}on{% endif %}">Backups</a>
     <a href="{% url 'core:health' %}" class="{% if '/system/health' in request.path %}on{% endif %}">System health</a>
     {% endif %}
   </nav>

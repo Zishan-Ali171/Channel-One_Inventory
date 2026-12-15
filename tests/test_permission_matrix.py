@@ -107,6 +107,9 @@ MATRIX = {
     "imports:batch": ("get", "batch", ONLY_SUPER),
     "imports:confirm": ("post", "batch", ONLY_SUPER),
     "imports:discard": ("post", "batch", ONLY_SUPER),
+    # backups (no download route exists)
+    "backups:index": ("get", None, ONLY_SUPER),
+    "backups:run": ("post", None, ONLY_SUPER),
     # old Excel history (read-only)
     "legacy:history": ("get", None, SIGNED_IN),
     "legacy:record": ("get", "legacy_record", SIGNED_IN),

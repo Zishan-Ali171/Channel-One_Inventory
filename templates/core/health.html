@@ -26,7 +26,7 @@
       <div><dt>Server time</dt><dd>{{ facts.server_time|date:"d-m-Y H:i:s" }} ({{ facts.time_zone }})</dd></div>
       <div><dt>Database updates</dt><dd>{% if facts.pending_migrations %}<span class="pill r">{{ facts.pending_migrations|length }} not applied</span>{% else %}<span class="pill g">Up to date</span>{% endif %}</dd></div>
       <div><dt>Attachments disk</dt><dd>{% if facts.attachments_disk %}{{ facts.attachments_disk.free_gb }} GB free of {{ facts.attachments_disk.total_gb }} GB{% if facts.attachments_disk.free_pct < 10 %} <span class="pill r">low</span>{% endif %}{% else %}not reachable{% endif %}</dd></div>
-      <div><dt>Backups</dt><dd><span class="pill a">Not set up yet</span> <span class="muted small">(Phase 8)</span></dd></div>
+      <div><dt>Backups</dt><dd>{% if facts.backup_problem %}<span class="pill r">Not set up</span> <span class="small">{{ facts.backup_problem }}</span>{% elif facts.backup_alerts %}<span class="pill r">Attention</span> <span class="small">{{ facts.backup_alerts.0 }}</span>{% else %}<span class="pill g">OK</span> last {{ facts.backup_last_ok.started_at|date:"d-m-Y H:i" }} ({{ facts.backup_last_ok.total_size|filesizeformat }}){% endif %} <a href="{% url 'backups:index' %}">Backups</a></dd></div>
     </dl>
   </div>
   <div>

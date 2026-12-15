@@ -224,7 +224,7 @@ def confirm(batch, user, valid_only):
 
 def _audit_row(batch, user, obj, changes, proposing, row_no):
     """One audit entry per saved record, like the manual screens (module masterdata)."""
-    name = type(obj).__name__.upper()
+    name = {"AssetUnit": "UNIT"}.get(type(obj).__name__, type(obj).__name__.upper())  # same names as the screens
     if changes is None:  # created
         action = f"{name}_{'PROPOSE' if proposing else 'CREATE'}"
         before, after = None, {"via": f"import #{batch.pk} row {row_no}"}

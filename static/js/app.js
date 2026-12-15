@@ -97,7 +97,13 @@
           serialRow.hidden = !o.needs_serial;
           qty.readOnly = o.tracking === "SERIAL"; if (qty.readOnly) qty.value = 1;
           add.disabled = o.sources.length === 0 || o.targets.length === 0;
-          if (add.disabled) picked.textContent += " — nothing available for this document";
+          if (add.disabled && o.units && o.units.length) {
+            // Serialized item: let the user pick the unit (or scan its serial instead).
+            picked.textContent += " — choose the unit below, or scan its serial";
+            results = o.units; active = 0; render(); search.focus();
+            return;
+          }
+          if (add.disabled) picked.textContent += " — none of this item can be used in this document";
           (o.needs_serial ? serial : qty).focus();
         });
     }

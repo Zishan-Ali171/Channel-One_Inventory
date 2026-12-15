@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "apps.legacy",
     "apps.reports",
     "apps.imports",
+    "apps.backups",
 ]
 
 MIDDLEWARE = [
@@ -173,7 +174,17 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # --- Application ----------------------------------------------------------
 ORG_NAME = env("ORG_NAME", default="ONE Entertainment Limited")
 APP_TITLE = env("APP_TITLE", default="Channel One - Technical Store")
-APP_VERSION = "0.6.0-dev"
+APP_VERSION = "0.7.0-dev"
+
+# --- Backups (FR-BAK) --------------------------------------------------------------
+# Folder outside the project and the attachments folder; ideally another disk or NAS.
+BACKUP_DIR = env("BACKUP_DIR", default="")
+# Role used by pg_dump / pg_restore (needs to read every table): the owner role by default.
+BACKUP_DATABASE_URL = env("BACKUP_DATABASE_URL", default=env("DATABASE_OWNER_URL", default=env("DATABASE_URL")))
+PG_BIN_DIR = env("PG_BIN_DIR", default="")
+BACKUP_RETENTION_DAILY = env.int("BACKUP_RETENTION_DAILY", default=14)
+BACKUP_RETENTION_WEEKLY = env.int("BACKUP_RETENTION_WEEKLY", default=8)
+BACKUP_RETENTION_MONTHLY = env.int("BACKUP_RETENTION_MONTHLY", default=12)
 
 # --- Audit -------------------------------------------------------------------
 # The audit search's "after-hours" filter (FR-AUD-04). There is no shift system

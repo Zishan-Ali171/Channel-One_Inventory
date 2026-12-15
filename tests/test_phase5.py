@@ -27,6 +27,12 @@ from .inventory_helpers import issue, make_item, make_person, receive
 pytestmark = pytest.mark.django_db
 
 
+@pytest.fixture
+def no_backup_alerts(monkeypatch):
+    """These tests look at the nightly checks only; backup alerts have their own tests."""
+    monkeypatch.setattr("apps.backups.services.alerts", lambda: [])
+
+
 # --- Approval rules ---------------------------------------------------------------
 
 
@@ -198,7 +204,7 @@ def test_user_activity_report(client, make_user, manager):
 # --- Health checks ------------------------------------------------------------------
 
 
-def test_nightly_checks_store_results_and_audit(superadmin):
+def test_nightly_checks_store_results_and_audit(superadmin, no_backup_alerts):
     call_command("nightly_checks")
     assert {c.kind for c in SystemCheck.objects.filter(ok=True)} == {"AUDIT_CHAIN", "RECONCILE"}
     assert AuditLog.objects.filter(action="AUDIT_CHAIN_CHECK", success=True).exists()
@@ -223,7 +229,7 @@ def test_tampering_is_reported_to_super_admin(client, superadmin, manager):
     assert client.get(reverse("core:dashboard")).context["alerts"] == []
 
 
-def test_stale_and_missing_checks_are_flagged(superadmin):
+def test_stale_and_missing_checks_are_flagged(superadmin, no_backup_alerts):
     assert any("never run" in a for a in health.alerts())
     for kind in SystemCheck.Kind:
         SystemCheck.objects.create(kind=kind, ok=True, message="ok", checked_at=timezone.now() - timedelta(hours=30))

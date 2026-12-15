@@ -134,7 +134,9 @@ def alerts():
             out.append(f"The {kind.label.lower()} has not run in the last 26 hours. Is the nightly task running?")
         elif state == "never":
             out.append(f"The {kind.label.lower()} has never run. Set up the nightly task (see docs/operations.md).")
-    return out
+    from apps.backups.services import alerts as backup_alerts
+
+    return out + backup_alerts()
 
 
 def _disk(path):
@@ -148,6 +150,17 @@ def _disk(path):
         "total_gb": round(usage.total / 1024**3, 1),
         "free_pct": round(100 * usage.free / usage.total),
     }
+
+
+def _backup_facts():
+    from apps.backups import services
+
+    try:
+        services.backup_dir()
+        problem = ""
+    except services.BackupError as exc:
+        problem = str(exc)
+    return {"backup_last_ok": services.last_ok(), "backup_problem": problem, "backup_alerts": services.alerts()}
 
 
 def system_facts():
@@ -170,5 +183,6 @@ def system_facts():
         "pending_migrations": [f"{m.app_label}.{m.name}" for m, _ in pending],
         "attachments_disk": _disk(settings.PRIVATE_MEDIA_ROOT),
         "server_time": timezone.localtime(),
+        **_backup_facts(),
         "time_zone": settings.TIME_ZONE,
     }
