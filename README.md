@@ -5,8 +5,10 @@ A secure, web-based replacement for the Excel workbooks used by the Channel One
 issue and return, correspondents, out-station, maintenance, memory cards,
 audit and reports.
 
-> **Status:** Phase 8, *Deployment preparation*, done and awaiting approval. Nothing has been
-> installed on the office server: production installation needs the UAT sign-off and written approval.
+> **Status:** All 8 phases approved. UAT round 1 done on the real Excel data (all 12 scenarios pass
+> after fixes, [results](docs/uat/UAT-results-round1.md)). The UAT copy is reachable on the office
+> network over HTTPS from one office PC ([how](docs/office-network.md)); real use starts after the store
+> team's UAT, sign-off and the cut-over in [docs/go-live.md](docs/go-live.md).
 
 ## What is in Phase 8
 

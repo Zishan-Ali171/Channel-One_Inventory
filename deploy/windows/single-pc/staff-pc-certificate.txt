@@ -1,0 +1,37 @@
+CHANNEL ONE TECHNICAL STORE - opening it from an office PC
+==========================================================
+
+Address:  https://192.168.10.50
+(Runs on the store PC. That PC must be on and the store system started.)
+
+ONE-TIME SETUP ON EACH PC (so the browser trusts the address)
+---------------------------------------------------------------
+The file ChannelOne-Store-root.crt in this folder is the store system's
+certificate authority. It contains no secret.
+
+Check before installing: right-click it > Open > Details > Thumbprint must be
+    <thumbprint shown when the certificate is exported>
+(valid until <expiry date>). Do not install a file with another thumbprint.
+
+Option A - for one Windows user (no administrator needed):
+  1. Double-click ChannelOne-Store-root.crt > Install Certificate...
+  2. Store Location: Current User > Next
+  3. "Place all certificates in the following store" > Browse >
+     Trusted Root Certification Authorities > OK > Next > Finish
+  4. Windows asks "Do you want to install this certificate?" > Yes
+  5. Close and reopen Edge/Chrome, open https://192.168.10.50
+
+Option B - for every user of the PC (IT, as administrator):
+  Same as A, but Store Location: Local Machine.
+
+Option C - all office PCs at once (IT): Group Policy >
+  Computer Configuration > Policies > Windows Settings > Security Settings >
+  Public Key Policies > Trusted Root Certification Authorities > Import.
+
+Firefox uses its own list: Settings > Privacy & Security > Certificates >
+View Certificates > Authorities > Import > tick "trust this CA to identify websites".
+
+SIGNING IN
+----------
+Each person uses their own account from the Super Admin. Five wrong passwords
+lock the account for 15 minutes (or ask the Super Admin for a temporary password).

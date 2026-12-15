@@ -1,0 +1,41 @@
+# Channel One Technical Store - office network access on the store PC (UAT copy).
+# Staff open https://192.168.10.50 . Based on deploy/windows/Caddyfile of the project.
+{
+	admin off
+	# Browsers send no server name when connecting by IP address; use this one.
+	default_sni 192.168.10.50
+	# Do not try to change this PC's certificate store (needs administrator rights).
+	skip_install_trust
+	auto_https disable_redirects
+}
+
+http://192.168.10.50 {
+	redir https://{host}{uri} permanent
+}
+
+https://192.168.10.50 {
+	tls internal
+
+	encode gzip
+
+	request_body {
+		max_size 12MB
+	}
+
+	handle_path /static/* {
+		root * E:/zsn/cstore-server/staticfiles
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:8001
+	}
+
+	log {
+		output file E:/zsn/cstore-server/logs/caddy-access.log {
+			roll_size 10MiB
+			roll_keep 10
+		}
+	}
+}
