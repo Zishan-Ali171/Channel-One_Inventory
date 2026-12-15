@@ -64,6 +64,27 @@ class SessionTimeoutMiddleware:
         return self.get_response(request)
 
 
+class SecurityHeadersMiddleware:
+    """Headers Django does not add by itself.
+
+    - Permissions-Policy: switch off browser features the app never uses.
+    - Cache-Control: pages shown to a signed-in user hold staff and stock data,
+      so the browser must not keep them (shared store PCs, the Back button after
+      sign-out). Static files are not affected.
+    """
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        response.headers.setdefault("Permissions-Policy", settings.PERMISSIONS_POLICY)
+        user = getattr(request, "user", None)
+        if user is not None and user.is_authenticated and "Cache-Control" not in response.headers:
+            response.headers["Cache-Control"] = "no-store, private"
+        return response
+
+
 class ForcePasswordChangeMiddleware:
     """Users flagged `must_change_password` can only reach the change form."""
 

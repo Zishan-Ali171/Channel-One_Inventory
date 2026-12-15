@@ -47,6 +47,7 @@ MIDDLEWARE = [
     "apps.audit.middleware.AuditContextMiddleware",
     "apps.core.middleware.SessionTimeoutMiddleware",
     "apps.core.middleware.ForcePasswordChangeMiddleware",
+    "apps.core.middleware.SecurityHeadersMiddleware",
     # Must stay last: axes inspects the final response of login attempts.
     "axes.middleware.AxesMiddleware",
 ]
@@ -129,11 +130,16 @@ SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_NAME = "cstore_session"
 CSRF_COOKIE_NAME = "cstore_csrf"
+# No page script reads the CSRF cookie (forms carry the token), so hide it from JavaScript.
+CSRF_COOKIE_HTTPONLY = True
 
 # --- Security headers -----------------------------------------------------
 X_FRAME_OPTIONS = "DENY"
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
+SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
+# Browser features this app never uses are switched off (added by SecurityHeadersMiddleware).
+PERMISSIONS_POLICY = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
 CONTENT_SECURITY_POLICY = {
     "DIRECTIVES": {
         "default-src": ["'self'"],
@@ -143,6 +149,8 @@ CONTENT_SECURITY_POLICY = {
         "frame-ancestors": ["'none'"],
         "form-action": ["'self'"],
         "base-uri": ["'self'"],
+        "object-src": ["'none'"],
+        "connect-src": ["'self'"],
     }
 }
 
@@ -162,6 +170,16 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # --- Application ----------------------------------------------------------
 ORG_NAME = env("ORG_NAME", default="ONE Entertainment Limited")
 APP_TITLE = env("APP_TITLE", default="Channel One - Technical Store")
+APP_VERSION = "0.5.0-dev"
+
+# --- Audit -------------------------------------------------------------------
+# The audit search's "after-hours" filter (FR-AUD-04). There is no shift system
+# (staff may work late), so this only marks activity worth a second look; it
+# never blocks anyone. Both bounds can be changed in the filter itself.
+OFFICE_HOURS_START = env("OFFICE_HOURS_START", default="09:00")
+OFFICE_HOURS_END = env("OFFICE_HOURS_END", default="18:00")
+# Weekly days off counted as after-hours all day, e.g. "FRI,SAT". Empty = none.
+OFFICE_DAYS_OFF = env.list("OFFICE_DAYS_OFF", default=[])
 
 # --- Inventory ---------------------------------------------------------------
 # BR-16: documents dated more than this many days back need a Super Admin.

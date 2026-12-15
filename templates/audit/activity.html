@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block heading %}User activity{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <form method="get" class="inline-form">
+    <label class="small">From <input type="date" name="from" value="{{ from }}"></label>
+    <label class="small">To <input type="date" name="to" value="{{ to }}"></label>
+    <label class="small">Office hours <input type="time" name="start" value="{{ start }}" class="time"> – <input type="time" name="end" value="{{ end }}" class="time"></label>
+    <button class="btn">Show</button>
+  </form>
+  {% if 'export' in caps %}<a class="btn" href="{% url 'audit:activity' %}?{{ query }}{% if query %}&amp;{% endif %}format=xlsx">Export to Excel</a>{% endif %}
+</div>
+<p class="muted small">Counts from the audit log. "After hours" means before {{ start }} or from {{ end }} (Dhaka time){% if days_off %} and on days off{% endif %}. It only highlights activity; nobody is blocked from working late.</p>
+<table class="grid" data-sortable>
+  <thead><tr><th>User</th><th class="num">Actions</th><th class="num">Sign-ins</th><th class="num">Failed sign-ins</th><th class="num">Access refused</th>
+    <th class="num">Documents posted</th><th class="num">After hours</th><th>First</th><th>Last</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.username }}</td><td class="num">{{ r.total }}</td><td class="num">{{ r.logins }}</td>
+      <td class="num{% if r.failed_logins %} minus{% endif %}">{{ r.failed_logins }}</td><td class="num{% if r.denied %} minus{% endif %}">{{ r.denied }}</td>
+      <td class="num">{{ r.posted }}</td><td class="num">{{ r.after_hours }}</td>
+      <td>{{ r.first|date:"d-m-Y H:i" }}</td><td>{{ r.last|date:"d-m-Y H:i" }}</td>
+      <td><a href="{% url 'audit:list' %}?user={{ r.username|urlencode }}&amp;from={{ from }}&amp;to={{ to }}">Entries</a>
+        {% if r.after_hours %} · <a href="{% url 'audit:list' %}?user={{ r.username|urlencode }}&amp;from={{ from }}&amp;to={{ to }}&amp;after_hours=1&amp;start={{ start }}&amp;end={{ end }}">After hours</a>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="10" class="muted">No activity in this period.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

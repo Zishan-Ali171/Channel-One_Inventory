@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block heading %}Dashboard{% endblock %}
 {% block content %}
+{% for a in alerts %}<div class="msg error">{{ a }} <a href="{% url 'core:health' %}">System health</a></div>{% endfor %}
 <div class="cards">
   <a class="card" href="{% url 'masterdata:list' 'items' %}"><b>{{ fig.item_types }}</b><span>Item types</span></a>
   <a class="card" href="{% url 'inventory:summary' %}"><b>{{ fig.total_qty }}</b><span>Total quantity</span></a>

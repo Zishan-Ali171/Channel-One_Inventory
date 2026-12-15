@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block heading %}Audit entry #{{ e.id }}{% endblock %}
+{% block content %}
+<div class="toolbar"><a class="btn" href="{% url 'audit:list' %}">Back to the audit log</a></div>
+<div class="panel">
+  <dl class="facts">
+    <div><dt>Time (Dhaka)</dt><dd>{{ e.occurred_at|date:"d-m-Y H:i:s" }}</dd></div>
+    <div><dt>User</dt><dd>{{ e.username|default:"—" }} {% if e.role %}<span class="muted">({{ e.role }})</span>{% endif %}</dd></div>
+    <div><dt>Action</dt><dd>{{ e.action }} · {{ e.module }}</dd></div>
+    <div><dt>Outcome</dt><dd>{% if e.success %}<span class="pill g">Success</span>{% else %}<span class="pill r">Failed / refused</span>{% endif %}</dd></div>
+    <div><dt>Record</dt><dd>{{ e.object_type }} {{ e.object_id }} {{ e.object_repr }}</dd></div>
+    <div><dt>IP address</dt><dd>{{ e.ip|default:"—" }}</dd></div>
+    <div class="wide"><dt>Browser</dt><dd class="small">{{ e.user_agent|default:"—" }}</dd></div>
+    {% if e.reason %}<div class="wide"><dt>Reason</dt><dd>{{ e.reason }}</dd></div>{% endif %}
+  </dl>
+</div>
+<div class="panel two-col">
+  <div><h3>Before</h3><pre class="json">{{ e.before|default_if_none:"—"|pprint }}</pre></div>
+  <div><h3>After</h3><pre class="json">{{ e.after|default_if_none:"—"|pprint }}</pre></div>
+</div>
+<div class="panel"><h3>Integrity</h3>
+  <p class="small">Hash <code>{{ e.hash }}</code><br>Previous <code>{{ e.prev_hash }}</code></p>
+  <p class="muted small">Each entry's hash covers its content and the previous entry's hash, so a change anywhere breaks the chain from that point on. The nightly check verifies the whole chain.</p>
+</div>
+{% endblock %}

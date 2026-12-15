@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block heading %}Approval rules{% endblock %}
+{% block content %}
+<p class="muted small">When a rule is <b>on</b>, documents of that type are submitted to an Approver (AGM) and change stock only once approved.
+  Nobody can approve a document they created. Every change here needs a reason and is recorded in the audit log.
+  Turning a rule off does not post documents already waiting; an approver still decides those.</p>
+<table class="grid">
+  <thead><tr><th>Document type</th><th>Needs approval</th><th class="num">Waiting now</th><th>Last changed</th><th>Change</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td><b>{{ r.label }}</b> <span class="muted small">{{ r.code }}</span></td>
+      <td>{% if r.on %}<span class="pill a">Yes – AGM approves</span>{% else %}<span class="pill x">No – posted directly</span>{% endif %}</td>
+      <td class="num">{% if r.waiting %}<a href="{% url 'inventory:approvals' %}">{{ r.waiting }}</a>{% else %}–{% endif %}</td>
+      <td class="small">{% if r.switch and r.switch.updated_by %}{{ r.switch.updated_by.username }} · {{ r.switch.updated_at|date:"d-m-Y H:i" }}{% elif r.switch %}initial setting{% endif %}</td>
+      <td><form method="post" action="{% url 'approvals:switch_set' %}" class="inline-form" data-confirm="{% if r.on %}Stop requiring approval for {{ r.label }}?{% else %}Require AGM approval for {{ r.label }}?{% endif %}">{% csrf_token %}
+        <input type="hidden" name="doc_type" value="{{ r.code }}"><input type="hidden" name="requires_approval" value="{% if r.on %}0{% else %}1{% endif %}">
+        <input name="reason" required maxlength="300" placeholder="Reason (required)">
+        <button class="btn{% if not r.on %} pri{% endif %}">{% if r.on %}Turn off{% else %}Require approval{% endif %}</button></form></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

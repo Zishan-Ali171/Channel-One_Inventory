@@ -80,3 +80,11 @@ ul.moves li{padding:3px 0}
   .panel{border:0;padding:0} .slip{margin:0;padding:0} table.grid{font-size:11px} a{color:inherit;text-decoration:none}}
 @media (max-width:760px){.shell{grid-template-columns:1fr;grid-template-rows:auto 1fr} nav.side{display:flex;flex-wrap:wrap;align-items:center;padding:6px} nav.side .brand{border:0;margin:0;padding:4px 10px} nav.side .grp,nav.side .nav-soon{display:none} .cards{grid-template-columns:repeat(3,1fr)}}
 @media print{nav.side,.topbar .who,.toolbar,.pager,.idle-warning{display:none!important} .shell{display:block} body{background:#fff}}
+
+/* --- Phase 5 --- */
+.badge{display:inline-block;min-width:18px;padding:0 6px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:600}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+pre.json{background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:420px;overflow:auto}
+input.time{width:auto}
+.audit-filter{align-items:end}
+@media (max-width:760px){.two-col{grid-template-columns:1fr}}

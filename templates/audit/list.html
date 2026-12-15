@@ -2,24 +2,35 @@
 {% block heading %}Audit log{% endblock %}
 {% block content %}
 {% if own_only %}<div class="msg info">You are seeing your own actions only.</div>{% endif %}
-<div class="toolbar">
-  <form method="get" class="inline-form">
-    {% if not own_only %}<input type="search" name="user" value="{{ filters.user }}" placeholder="Username">{% endif %}
-    <input type="search" name="action" value="{{ filters.action }}" placeholder="Action (e.g. LOGIN)">
-    <label class="small">From <input type="date" name="from" value="{{ filters.from }}"></label>
-    <label class="small">To <input type="date" name="to" value="{{ filters.to }}"></label>
-    <button class="btn">Filter</button>
+<div class="panel">
+  <form method="get" class="grid-form audit-filter">
+    {% if not own_only %}<div class="field"><label for="f-user">User</label><input type="search" id="f-user" name="user" value="{{ filters.user }}" placeholder="Username"></div>{% endif %}
+    <div class="field"><label for="f-module">Module</label><select id="f-module" name="module"><option value="">Any</option>
+      {% for m in modules %}<option value="{{ m }}" {% if filters.module == m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="f-action">Action</label><input type="search" id="f-action" name="action" value="{{ filters.action }}" placeholder="e.g. LOGIN, DOC_POST"></div>
+    <div class="field"><label for="f-record">Record</label><input type="search" id="f-record" name="record" value="{{ filters.record }}" placeholder="Document no., serial, name, ID"></div>
+    <div class="field"><label for="f-ip">IP address</label><input type="search" id="f-ip" name="ip" value="{{ filters.ip }}" placeholder="e.g. 192.168.1."></div>
+    <div class="field"><label for="f-from">From</label><input type="date" id="f-from" name="from" value="{{ filters.from }}"></div>
+    <div class="field"><label for="f-to">To</label><input type="date" id="f-to" name="to" value="{{ filters.to }}"></div>
+    <div class="field"><label for="f-outcome">Outcome</label><select id="f-outcome" name="outcome">
+      <option value="">All</option><option value="failed" {% if filters.outcome == 'failed' %}selected{% endif %}>Failed / refused only</option></select></div>
+    <div class="field check"><label><input type="checkbox" name="after_hours" value="1" {% if filters.after_hours %}checked{% endif %}> After hours only</label>
+      <span class="small">before <input type="time" name="start" value="{{ filters.start }}" class="time"> or from <input type="time" name="end" value="{{ filters.end }}" class="time"></span></div>
+    <div class="field"><button class="btn pri">Search</button> <a class="btn" href="{% url 'audit:list' %}">Clear</a>
+      {% if can_export %}<a class="btn" href="{% url 'audit:export' %}?{{ query }}">Export to Excel</a>{% endif %}</div>
   </form>
+  <p class="muted small">{{ page.paginator.count }} entr{{ page.paginator.count|pluralize:"y,ies" }}{% if summary %} · {{ summary|join:"; " }}{% endif %}.
+    Entries can never be edited or deleted. {% if 'view_audit_all' in caps %}<a href="{% url 'audit:activity' %}">User activity report</a>{% endif %}</p>
 </div>
 <table class="grid">
   <thead><tr><th>#</th><th>Time (Dhaka)</th><th>User</th><th>Role</th><th>Action</th><th>Record</th><th>Change</th><th>Reason</th><th>IP</th></tr></thead>
   <tbody>
   {% for e in page %}
     <tr class="{% if not e.success %}fail{% endif %}">
-      <td>{{ e.id }}</td><td>{{ e.occurred_at|date:"d-m-Y H:i:s" }}</td><td>{{ e.username|default:"—" }}</td><td>{{ e.role }}</td>
+      <td><a href="{% url 'audit:entry' e.id %}">{{ e.id }}</a></td><td>{{ e.occurred_at|date:"d-m-Y H:i:s" }}</td><td>{{ e.username|default:"—" }}</td><td>{{ e.role }}</td>
       <td>{{ e.action }}</td><td>{{ e.object_type }} {{ e.object_repr }}</td>
-      <td class="wrap">{% if e.before %}<span class="muted">{{ e.before }}</span> → {% endif %}{% if e.after %}{{ e.after }}{% endif %}</td>
-      <td class="wrap">{{ e.reason }}</td><td>{{ e.ip|default:"" }}</td>
+      <td class="wrap">{% if e.before %}<span class="muted">{{ e.before|truncatechars:120 }}</span> → {% endif %}{% if e.after %}{{ e.after|truncatechars:160 }}{% endif %}</td>
+      <td class="wrap">{{ e.reason|truncatechars:120 }}</td><td>{{ e.ip|default:"" }}</td>
     </tr>
   {% empty %}<tr><td colspan="9" class="muted">No entries.</td></tr>{% endfor %}
   </tbody>

@@ -5,8 +5,21 @@ A secure, web-based replacement for the Excel workbooks used by the Channel One
 issue and return, correspondents, out-station, maintenance, memory cards,
 audit and reports.
 
-> **Status:** Phase 4, *Core Inventory*, built and awaiting approval. Reports,
-> Excel import and backups come in Phases 5–6.
+> **Status:** Phase 5, *Approvals & Audit*, built and awaiting approval. Reports,
+> Excel import and data migration come in Phase 6; backups and deployment in Phase 8.
+
+## What is in Phase 5
+
+| Area | What it does |
+|---|---|
+| Approval rules | The Super Admin chooses which document types need AGM approval (Write-off and Adjustment to start). Changes need a reason and are audited. Approvers see a count of documents waiting for them in the menu. |
+| Audit search | Search by user, module, action, record, IP, dates, failed/refused, and **after hours**. Entry detail with before/after values and the hash. Export to Excel (every export is audited). |
+| User activity | Per user: actions, sign-ins, failed sign-ins, refused access, documents posted and after-hours activity, for any period. Excel export. |
+| Nightly checks | `manage.py nightly_checks` verifies the audit hash chain and reconciles stock with the ledger. The Super Admin's dashboard warns on failure or if a check is overdue. |
+| System health | Super Admin page: check results with **Run now**, database, pending updates, disk space, version. It never shows passwords or keys. |
+| Security | Extra headers (Permissions-Policy, no-store caching for signed-in pages, stricter CSP, HttpOnly CSRF cookie), Excel formula-injection protection, and a test that opens every page as every role. |
+
+See **[docs/operations.md](docs/operations.md)** for scheduling the nightly checks.
 
 ## What is in Phase 4
 

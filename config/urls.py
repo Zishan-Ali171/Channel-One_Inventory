@@ -6,6 +6,7 @@ urlpatterns = [
     path("audit/", include("apps.audit.urls")),
     path("inventory/", include("apps.inventory.urls")),
     path("data/", include("apps.masterdata.urls")),
+    path("approvals/", include("apps.approvals.urls")),
 ]
 
 handler403 = "apps.core.views.permission_denied"
