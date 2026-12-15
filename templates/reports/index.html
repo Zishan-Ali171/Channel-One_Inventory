@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block heading %}Reports{% endblock %}
+{% block content %}
+<p class="muted small">Every report can be printed (or saved as PDF from the print window) and exported to Excel with the filters you chose.
+  {% if 'view_costs' not in caps %}Cost columns are hidden for your account.{% endif %}</p>
+<div class="report-groups">
+{% for group, items in groups.items %}
+  <div class="panel">
+    <h3>{{ group }}</h3>
+    <ul class="plain reports">
+      {% for r in items %}
+      <li><a href="{% url 'reports:report' r.code %}"><b>{{ r.code }}</b> {{ r.title }}</a><br><span class="muted small">{{ r.description }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endfor %}
+</div>
+<div class="panel"><h3>Before this system</h3><p><a href="{% url 'legacy:history' %}">Old Excel history</a> – search the old issue, receive, maintenance and lost &amp; damage registers. <a href="{% url 'legacy:snapshots' %}">Old daily sheets</a> – Daily Summary and Memory Card sheets as they were.</p></div>
+{% endblock %}

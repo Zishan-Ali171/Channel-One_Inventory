@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block heading %}Old Excel history{% endblock %}
+{% block content %}
+<p class="muted small">Rows copied from the old Excel registers ({{ total }} rows, {{ snapshots }} <a href="{% url 'legacy:snapshots' %}">old daily sheets</a>). Read-only: they never change stock balances.</p>
+<form method="get" class="inline-form">
+  <input type="search" name="q" value="{{ f.q }}" placeholder="Item, model, serial, person, challan…">
+  <select name="kind"><option value="">All registers</option>{% for v, l in kinds %}<option value="{{ v }}" {% if f.kind == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <label>From <input type="date" name="date_from" value="{{ f.date_from }}"></label>
+  <label>To <input type="date" name="date_to" value="{{ f.date_to }}"></label>
+  <label><input type="checkbox" name="problems" value="1" {% if f.problems %}checked{% endif %}> Only rows with problems</label>
+  <button class="btn pri">Search</button>
+  {% if 'export' in caps %}<a class="btn" href="?{{ qs }}{% if qs %}&amp;{% endif %}format=xlsx">Export to Excel</a>{% endif %}
+</form>
+<table class="grid">
+  <thead><tr><th>Date</th><th>Register</th><th>Item</th><th>Model</th><th>Serial</th><th class="num">Qty</th><th>Person</th><th>Location</th><th>Problems</th></tr></thead>
+  <tbody>
+  {% for r in page %}
+    <tr><td>{{ r.record_date|date:"d-m-Y"|default:r.date_text }}</td><td>{{ r.get_kind_display }}</td>
+      <td><a href="{% url 'legacy:record' r.pk %}">{{ r.item_text|default:"—" }}</a></td><td>{{ r.model_text }}</td><td>{{ r.serial_text }}</td>
+      <td class="num">{{ r.qty|default_if_none:r.qty_text }}</td><td>{{ r.person_text }}</td><td>{{ r.location_text }}</td>
+      <td class="small">{% for p in r.issues %}<span class="pill r">{{ p }}</span> {% endfor %}</td></tr>
+  {% empty %}<tr><td colspan="9" class="muted">Nothing found.{% if not total %} The old history has not been loaded yet (see docs/migration.md).{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% include "partials/pager.html" %}
+{% endblock %}

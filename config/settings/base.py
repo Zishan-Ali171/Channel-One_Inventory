@@ -33,6 +33,9 @@ INSTALLED_APPS = [
     "apps.masterdata",
     "apps.inventory",
     "apps.approvals",
+    "apps.legacy",
+    "apps.reports",
+    "apps.imports",
 ]
 
 MIDDLEWARE = [
@@ -170,7 +173,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # --- Application ----------------------------------------------------------
 ORG_NAME = env("ORG_NAME", default="ONE Entertainment Limited")
 APP_TITLE = env("APP_TITLE", default="Channel One - Technical Store")
-APP_VERSION = "0.5.0-dev"
+APP_VERSION = "0.6.0-dev"
 
 # --- Audit -------------------------------------------------------------------
 # The audit search's "after-hours" filter (FR-AUD-04). There is no shift system

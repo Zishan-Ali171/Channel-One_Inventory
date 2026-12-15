@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load reportfmt %}
+{% block title %}{{ r.code }} · {{ APP_TITLE }}{% endblock %}
+{% block heading %}{{ r.code }} · {{ r.title }}{% endblock %}
+{% block content %}
+<div class="panel no-print">
+  <form method="get" class="grid-form">
+    {% for f in r.filters %}
+      {% if f == "date_from" %}<div class="field"><label for="f-df">From</label><input type="date" id="f-df" name="date_from" value="{{ state.date_from }}"></div>
+      {% elif f == "date_to" %}<div class="field"><label for="f-dt">To</label><input type="date" id="f-dt" name="date_to" value="{{ state.date_to }}"></div>
+      {% elif f == "at" %}<div class="field"><label for="f-at">As of</label><input type="datetime-local" id="f-at" name="at" value="{{ state.at }}"></div>
+      {% elif f == "category" %}<div class="field"><label for="f-cat">Category</label><select id="f-cat" name="category"><option value="">All</option>{% for c in categories %}<option value="{{ c.code }}" {% if state.category == c.code %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+      {% elif f == "status" %}<div class="field"><label for="f-st">Status</label><select id="f-st" name="status"><option value="">All</option>{% for v, l in statuses %}<option value="{{ v }}" {% if state.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      {% elif f == "incident_status" %}<div class="field"><label for="f-is">Result</label><select id="f-is" name="incident_status"><option value="">All</option>{% for v, l in incident_results %}<option value="{{ v }}" {% if state.incident_status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      {% elif f == "issue_kind" %}<div class="field"><label for="f-ik">Kind of issue</label><select id="f-ik" name="issue_kind"><option value="">All</option>{% for v, l in issue_kinds %}<option value="{{ v }}" {% if state.issue_kind == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      {% elif f == "department" %}<div class="field"><label for="f-dep">Department</label><select id="f-dep" name="department"><option value="">All</option>{% for d in departments %}<option value="{{ d.pk }}" {% if state.department == d.pk|stringformat:"s" %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></div>
+      {% elif f == "district" %}<div class="field"><label for="f-dis">District</label><select id="f-dis" name="district"><option value="">All</option>{% for d in districts %}<option value="{{ d.pk }}" {% if state.district == d.pk|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></div>
+      {% elif f == "holder_type" %}<div class="field"><label for="f-ht">Holder type</label><select id="f-ht" name="holder_type"><option value="">All</option>{% for v, l in holder_types %}<option value="{{ v }}" {% if state.holder_type == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      {% elif f == "mnt_state" %}<div class="field"><label for="f-ms">State</label><select id="f-ms" name="mnt_state"><option value="">All</option>{% for v, l in mnt_states %}<option value="{{ v }}" {% if state.mnt_state == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      {% elif f == "months" %}<div class="field"><label for="f-mo">Months ahead</label><input type="number" id="f-mo" name="months" min="1" max="60" value="{{ state.months|default:'3' }}"></div>
+      {% else %}<div class="field"><label for="f-{{ f }}">{{ f|capfirst }}</label><input type="search" id="f-{{ f }}" name="{{ f }}" value="{{ state|get_item:f }}"></div>
+      {% endif %}
+    {% endfor %}
+    <div class="field"><button class="btn pri">Show</button>
+      <button type="button" class="btn" data-print>Print / PDF</button>
+      {% if 'export' in caps %}<a class="btn" href="{% url 'reports:report' r.code %}?{{ query }}{% if query %}&amp;{% endif %}format=xlsx">Export to Excel</a>{% endif %}
+      <a class="btn" href="{% url 'reports:index' %}">All reports</a></div>
+  </form>
+</div>
+<div class="print-only"><b>{{ ORG_NAME }}</b> · Technical Store<br><b>{{ r.code }} {{ r.title }}</b> · printed {{ printed_at|date:"d-m-Y H:i" }} by {{ user.full_name }}</div>
+<p class="muted small">{{ r.description }} {{ raw_count }} row{{ raw_count|pluralize }}{% if summary %} · {{ summary|join:"; " }}{% endif %}.
+  {% if truncated %}<b>Only the first 2000 rows are shown; the Excel export has them all.</b>{% endif %}</p>
+{% if r.extra.needs and not raw_count %}<div class="msg info">{{ r.extra.needs }}</div>{% endif %}
+<table class="grid report" data-sortable>
+  <thead><tr>{% for c in cols %}<th{% if c.num %} class="num"{% endif %}>{{ c.label }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for row in rows %}
+    {% if row.is_group %}<tr class="cat"><td colspan="{{ cols|length }}">{{ row.is_group }}</td></tr>
+    {% else %}
+    <tr>{% for c, v, raw in row %}<td class="{% if c.num %}num{% endif %}{% if raw.is_subtotal %} sub{% endif %}{% if raw.is_low %} lowc{% endif %}">
+      {% if v is None or v == "" %}{% elif c.link == "doc" and raw.doc_id %}<a href="{% url 'inventory:document' raw.doc_id %}">{{ v }}</a>
+      {% elif c.link == "item" and raw.item_id %}<a href="{% url 'inventory:item' raw.item_id %}">{{ v }}</a>
+      {% elif c.link == "unit" and raw.unit_id %}<a href="{% url 'inventory:unit' raw.unit_id %}">{{ v }}</a>
+      {% elif c.link == "person" and raw.person_id %}<a href="{% url 'inventory:person' raw.person_id %}">{{ v }}</a>
+      {% else %}{{ v|cell }}{% endif %}</td>{% endfor %}</tr>
+    {% endif %}
+  {% empty %}<tr><td colspan="{{ cols|length }}" class="muted">Nothing matches.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% if r.signoff %}
+<div class="signatures"><div>Prepared by (store)</div><div>Checked by</div><div>Approved by (AGM)</div></div>
+{% endif %}
+{% endblock %}

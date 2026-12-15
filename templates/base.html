@@ -28,7 +28,8 @@
     <a href="{% url 'masterdata:list' 'people' %}" class="{% if '/data/people' in request.path or '/inventory/holders' in request.path %}on{% endif %}">Holders / Exit</a>
     <a href="{% url 'masterdata:list' 'vendors' %}" class="{% if '/data/vendors' in request.path %}on{% endif %}">Vendors</a>
     {% endif %}
-    <span class="nav-soon" title="Phase 6">Reports</span>
+    {% if 'view_inventory' in caps %}<a href="{% url 'reports:index' %}" class="{% if '/reports/' in request.path %}on{% endif %}">Reports</a>{% endif %}
+    {% if 'import' in caps or 'manage_masterdata' in caps %}<a href="{% url 'imports:index' %}" class="{% if '/imports/' in request.path %}on{% endif %}">Import from Excel</a>{% endif %}
     <a href="{% url 'audit:list' %}" class="{% if request.path == '/audit/' or '/audit/export' in request.path %}on{% endif %}">Audit log</a>
     {% if 'view_audit_all' in caps %}<a href="{% url 'audit:activity' %}" class="{% if '/audit/activity' in request.path %}on{% endif %}">User activity</a>{% endif %}
     {% if 'manage_users' in caps %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load reportfmt %}
+{% block heading %}Old Excel record{% endblock %}
+{% block content %}
+<div class="panel"><table class="grid kv">
+{% for label, v in fields %}<tr><th>{{ label }}</th><td>{{ v|cell }}</td></tr>{% endfor %}
+<tr><th>Matched item</th><td>{% if r.matched_item %}<a href="{% url 'inventory:item' r.matched_item.pk %}">{{ r.matched_item }}</a>{% else %}—{% endif %}</td></tr>
+<tr><th>Matched person</th><td>{{ r.matched_person|default:"—" }}</td></tr>
+<tr><th>Problems</th><td>{% for p in r.issues %}<span class="pill r">{{ p }}</span> {% empty %}None{% endfor %}</td></tr>
+</table></div>
+<p><a class="btn" href="{% url 'legacy:history' %}">Back</a></p>
+{% endblock %}

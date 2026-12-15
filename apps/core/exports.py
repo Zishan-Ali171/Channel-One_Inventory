@@ -7,6 +7,7 @@ opened, or later when someone edits the cell (spreadsheet formula injection).
 """
 
 from datetime import date, datetime
+from decimal import Decimal
 from io import BytesIO
 
 from django.http import HttpResponse
@@ -28,6 +29,8 @@ def safe_cell(value):
         return timezone.localtime(value).replace(tzinfo=None) if timezone.is_aware(value) else value
     if isinstance(value, (int, float, date)) and not isinstance(value, bool):
         return value
+    if isinstance(value, Decimal):
+        return float(value)  # a number Excel can add up, not text
     return str(value)
 
 

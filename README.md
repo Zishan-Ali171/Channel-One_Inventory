@@ -5,8 +5,18 @@ A secure, web-based replacement for the Excel workbooks used by the Channel One
 issue and return, correspondents, out-station, maintenance, memory cards,
 audit and reports.
 
-> **Status:** Phase 5, *Approvals & Audit*, built and awaiting approval. Reports,
-> Excel import and data migration come in Phase 6; backups and deployment in Phase 8.
+> **Status:** Phase 6, *Reports & Migration*, built and awaiting approval. Testing / UAT
+> is Phase 7; backups and deployment are Phase 8.
+
+## What is in Phase 6
+
+| Area | What it does |
+|---|---|
+| Reports | 18 reports (*Reports* menu): Daily Summary at any date and time, stock by status, receive register, issues, returns, item ledger, low stock, holdings by holder, overdue, maintenance, missing & damaged with sign-off, adjustments, memory cards, department usage, warranty. Each has filters and **Export to Excel** (audited). Cost columns appear only for users allowed to see costs, on screen and in Excel. |
+| Import from Excel | Templates for items, people, vendors, unit details and opening balances. Upload → preview with every problem marked → confirm (all rows, or valid rows only). Nothing is saved before confirming, and rows are checked again at confirm. Opening balances become **draft** documents that are posted like any other. |
+| Excel migration | `legacy_archive` freezes the Excel folder (read-only copy + SHA-256 manifest). `legacy_load` reads it, writes an exceptions report, a catalogue and an opening-balance workbook for review (dry run), and with `--apply` keeps the old registers and daily sheets as searchable, read-only history (*Reports → Old Excel history*). Originals are never changed. |
+
+See **[docs/migration.md](docs/migration.md)** for the step-by-step migration.
 
 ## What is in Phase 5
 

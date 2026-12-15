@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block heading %}Import from Excel{% endblock %}
+{% block content %}
+<p class="muted small">1. Download the template. 2. Fill the <b>Data</b> sheet. 3. Upload it and check the preview: every problem is marked, and nothing is saved until you confirm.
+  {% if 'manage_masterdata' not in caps %}Items, people and vendors you import are saved as <b>proposals</b> for the Super Administrator to activate.{% endif %}</p>
+<div class="report-groups">
+{% for code, label, spec in kinds %}
+  <div class="panel">
+    <h3>{{ label }}</h3>
+    <p class="small muted">{% for c in spec.columns %}{{ c.header }}{% if c.required %}*{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    {% if code == 'OPENING' %}<p class="small">Creates <b>Opening balance drafts</b> (one per holder). You review and post them like any document.</p>{% endif %}
+    {% if code == 'UNITS' %}<p class="small">Updates labels, asset tags and warranty of units that are already on the books.</p>{% endif %}
+    <p><a class="btn" href="{% url 'imports:template' code %}">Download template</a></p>
+    <form method="post" action="{% url 'imports:upload' code %}" enctype="multipart/form-data" class="inline-form">{% csrf_token %}
+      <input type="file" name="file" accept=".xlsx" required> <button class="btn pri">Upload &amp; preview</button></form>
+  </div>
+{% endfor %}
+</div>
+<div class="panel"><h3>Recent imports</h3>
+<table class="grid">
+  <thead><tr><th>#</th><th>Kind</th><th>File</th><th>By</th><th>Uploaded</th><th class="num">Rows</th><th class="num">With problems</th><th>State</th></tr></thead>
+  <tbody>
+  {% for b in batches %}
+    <tr><td><a href="{% url 'imports:batch' b.pk %}">{{ b.pk }}</a></td><td>{{ b.get_kind_display }}</td><td>{{ b.file_name }}</td><td>{{ b.created_by.username }}</td>
+      <td>{{ b.created_at|date:"d-m-Y H:i" }}</td><td class="num">{{ b.rows|length }}</td><td class="num">{{ b.error_rows }}</td><td>{{ b.get_state_display }}</td></tr>
+  {% empty %}<tr><td colspan="8" class="muted">No imports yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

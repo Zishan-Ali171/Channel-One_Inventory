@@ -15,6 +15,7 @@
   <div class="inline-form">
     <input type="search" placeholder="Filter rows…" data-grid-filter="summary">
     <button type="button" class="btn" data-print>Print</button>
+    {% if 'export' in caps %}<a class="btn" href="{% url 'reports:report' 'RPT-01' %}?format=xlsx{% if at_text %}&amp;at={{ at_text }}{% endif %}{% if category %}&amp;category={{ category.code }}{% endif %}">Export to Excel</a>{% endif %}
   </div>
 </div>
 <p class="print-only"><b>{{ ORG_NAME }}</b> · Daily Summary – Technical Store</p>

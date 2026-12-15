@@ -13,8 +13,10 @@ from django.urls import URLPattern, URLResolver, get_resolver, reverse
 
 from apps.accounts.models import Role
 from apps.audit.services import record
+from apps.imports.models import ImportBatch
 from apps.inventory import attachments, counts, documents
 from apps.inventory.constants import DocType
+from apps.legacy.models import LegacyRecord, LegacySnapshot
 from apps.masterdata.models import AssetUnit, Vendor
 
 from .inventory_helpers import make_item, make_person, receive
@@ -94,6 +96,22 @@ MATRIX = {
     "masterdata:toggle": ("post", "kind_pk", ONLY_SUPER),
     "masterdata:person_left": ("post", "person", ONLY_SUPER),
     "masterdata:unit_edit": ("get", "unit", ONLY_SUPER),
+    # reports (cost columns are hidden inside the page, see test_reports)
+    "reports:index": ("get", None, SIGNED_IN),
+    "reports:report": ("get", "report_code", SIGNED_IN),
+    "reports:memory_cards": ("get", None, SIGNED_IN),
+    # imports (the test manager has no import flag; see test_imports for one that has)
+    "imports:index": ("get", None, ONLY_SUPER),
+    "imports:template": ("get", "import_kind", ONLY_SUPER),
+    "imports:upload": ("post", "import_kind", ONLY_SUPER),
+    "imports:batch": ("get", "batch", ONLY_SUPER),
+    "imports:confirm": ("post", "batch", ONLY_SUPER),
+    "imports:discard": ("post", "batch", ONLY_SUPER),
+    # old Excel history (read-only)
+    "legacy:history": ("get", None, SIGNED_IN),
+    "legacy:record": ("get", "legacy_record", SIGNED_IN),
+    "legacy:snapshots": ("get", None, SIGNED_IN),
+    "legacy:snapshot": ("get", "legacy_snapshot", SIGNED_IN),
 }
 
 
@@ -134,6 +152,11 @@ def world(make_user, settings, tmp_path):
     vendor = Vendor.objects.create(name="Matrix vendor")
     entry = record(action="TEST", module="test", user=mgr)
     spare = make_user(Role.STORE_MANAGER, username="m_spare")
+    batch = ImportBatch.objects.create(
+        kind="VENDORS", file_name="v.xlsx", sha256="0" * 64, rows=[], created_by=users[SUPER]
+    )
+    old = LegacyRecord.objects.create(kind="RECEIPT", item_text="Old cam", source_ref="f › s › row 2", raw={})
+    snap = LegacySnapshot.objects.create(kind="DAILY_SUMMARY", source_ref="f › s", data={"rows": []})
     args = {
         None: [],
         "check_kind": ["AUDIT_CHAIN"],
@@ -150,6 +173,11 @@ def world(make_user, settings, tmp_path):
         "doc_type": ["ISS"],
         "kind": ["vendors"],
         "kind_pk": ["vendors", vendor.pk],
+        "report_code": ["RPT-02"],
+        "import_kind": ["VENDORS"],
+        "batch": [batch.pk],
+        "legacy_record": [old.pk],
+        "legacy_snapshot": [snap.pk],
     }
     return users, args
 

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block heading %}{{ s.get_kind_display }} – {{ s.snapshot_date|date:"d-m-Y"|default:"no date" }}{% endblock %}
+{% block content %}
+<p class="muted small">Copied from {{ s.source_ref }}. Read-only.</p>
+{% if s.kind == 'DAILY_SUMMARY' %}
+<table class="grid report"><thead><tr><th>Cat</th><th>SL</th><th>Description</th><th class="num">Total</th><th class="num">Issue</th><th class="num">Correspondent</th><th class="num">Out Station</th><th>Location</th><th class="num">Missing</th><th class="num">MNT</th><th class="num">Stock</th><th class="num">Damage</th><th class="num">In Hand</th><th>Remarks</th></tr></thead><tbody>
+{% for r in s.data.rows %}<tr><td>{{ r.category }}</td><td>{{ r.sl }}</td><td>{{ r.description }}</td><td class="num">{{ r.total }}</td><td class="num">{{ r.issue }}</td><td class="num">{{ r.correspondent }}</td><td class="num">{{ r.out_station }}</td><td>{{ r.out_location }}</td><td class="num">{{ r.missing }}</td><td class="num">{{ r.mnt }}</td><td class="num">{{ r.stock }}</td><td class="num">{{ r.damage }}</td><td class="num">{{ r.in_hand }}</td><td>{{ r.remarks }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}
+<table class="grid"><thead><tr><th>Reporter</th><th>Card</th><th class="num">Qty</th><th>Issue date</th><th>Storage</th><th>Remarks</th></tr></thead><tbody>
+{% for r in s.data.issued %}<tr><td>{{ r.reporter }}</td><td>{{ r.card }}</td><td class="num">{{ r.qty|default_if_none:"" }}</td><td>{{ r.date }}</td><td>{{ r.storage }}</td><td>{{ r.remarks }}</td></tr>{% endfor %}
+</tbody></table>
+<table class="grid narrow-table"><tbody>{% for k, v in s.data.summary.items %}<tr><th>{{ k }}</th><td class="num">{{ v|default_if_none:"" }}</td></tr>{% endfor %}</tbody></table>
+{% endif %}
+<p><a class="btn" href="{% url 'legacy:snapshots' %}">Back</a></p>
+{% endblock %}

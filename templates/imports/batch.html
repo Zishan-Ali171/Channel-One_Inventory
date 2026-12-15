@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load reportfmt %}
+{% block heading %}{{ b.get_kind_display }} import #{{ b.pk }}{% endblock %}
+{% block content %}
+<div class="panel">
+  <p><b>{{ b.file_name }}</b> · uploaded by {{ b.created_by.full_name }} on {{ b.created_at|date:"d-m-Y H:i" }} · {{ b.get_state_display }}</p>
+  <p>{{ b.rows|length }} row{{ b.rows|length|pluralize }}: <span class="pill g">{{ b.valid_rows }} ready</span>
+    {% if b.error_rows %}<span class="pill r">{{ b.error_rows }} with problems</span>{% endif %}</p>
+  {% if b.state == 'PREVIEW' and b.created_by_id == user.pk %}
+  <div class="inline-form">
+    <form method="post" action="{% url 'imports:confirm' b.pk %}" data-once>{% csrf_token %}<input type="hidden" name="mode" value="all">
+      <button class="btn pri" {% if b.error_rows %}disabled title="Fix the problems first, or import valid rows only"{% endif %}>Import all {{ b.rows|length }} rows</button></form>
+    {% if b.error_rows and b.valid_rows %}
+    <form method="post" action="{% url 'imports:confirm' b.pk %}" data-once data-confirm="Import the {{ b.valid_rows }} valid rows and skip {{ b.error_rows }}?">{% csrf_token %}<input type="hidden" name="mode" value="valid">
+      <button class="btn">Import valid rows only ({{ b.valid_rows }})</button></form>{% endif %}
+    <form method="post" action="{% url 'imports:discard' b.pk %}">{% csrf_token %}<button class="btn">Discard</button></form>
+  </div>
+  {% endif %}
+  {% if b.result %}<p class="msg {% if b.result.ok %}success{% else %}error{% endif %}">{% if b.result.ok %}{{ b.result.imported }} imported, {{ b.result.skipped }} skipped.{% else %}{{ b.result.message }}{% endif %}
+    {% if b.kind == 'OPENING' and b.result.ok %}Drafts: {% for id in b.result.ids %}<a href="{% url 'inventory:document' id %}">#{{ id }}</a> {% endfor %}{% endif %}</p>{% endif %}
+</div>
+<table class="grid preview">
+  <thead><tr><th>Row</th>{% for c in cols %}<th>{{ c.header }}</th>{% endfor %}<th>Problems</th></tr></thead>
+  <tbody>
+  {% for r in b.rows %}
+    <tr class="{% if r.errors %}err{% endif %}"><td>{{ r.row }}</td>
+      {% for c in cols %}<td>{{ r.values|get_item:c.key|default_if_none:"" }}</td>{% endfor %}
+      <td class="errs">{% for e in r.errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% empty %}<span class="pill g">OK</span>{% endfor %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p><a class="btn" href="{% url 'imports:index' %}">Back to imports</a></p>
+{% endblock %}

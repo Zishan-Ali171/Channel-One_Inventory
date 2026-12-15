@@ -4,7 +4,8 @@
 {% block content %}
 <div class="toolbar"><div class="inline-form">
   <input type="search" placeholder="Filter cards…" data-grid-filter="cards">
-  <button type="button" class="btn" data-print>Print</button></div></div>
+  <button type="button" class="btn" data-print>Print</button>
+  <a class="btn" href="{% url 'reports:memory_cards' %}">Daily card report</a></div></div>
 <p class="muted small">Every memory card with its current status. Issuing here creates and posts a Temporary Issue; returning creates and posts a Return.</p>
 <table class="grid" id="cards" data-sortable>
   <thead><tr><th>Card</th><th>Type / size</th><th>Serial</th><th>Status</th><th>Holder</th><th>Since</th>{% if can_operate %}<th class="no-print">Action</th>{% endif %}</tr></thead>

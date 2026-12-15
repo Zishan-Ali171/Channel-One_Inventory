@@ -88,3 +88,10 @@ pre.json{background:#f8fafc;border:1px solid var(--line);border-radius:6px;paddi
 input.time{width:auto}
 .audit-filter{align-items:end}
 @media (max-width:760px){.two-col{grid-template-columns:1fr}}
+/* --- Phase 6 --- */
+.report-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+ul.reports li{padding:6px 0;border-bottom:1px solid var(--line)} ul.reports li:last-child{border-bottom:0}
+table.report td.sub{font-weight:600;background:#f8fafc} table.report td.lowc{background:#fff7ed}
+tr.sub td{background:#f8fafc}
+.center{text-align:center} table.narrow-table{max-width:360px;margin-top:14px}
+.preview td.bad{background:#fee2e2} .preview tr.err td{background:#fef2f2} .preview .errs{color:var(--red);font-size:12px}table.kv th{width:200px;text-align:left;vertical-align:top}
