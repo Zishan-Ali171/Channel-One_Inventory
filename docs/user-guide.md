@@ -1,5 +1,7 @@
 # User guide – Channel One Technical Store
 
+> **Full step-by-step manual with pictures (print it for the store desk):** [manual/Store-Manager-Manual.pdf](manual/Store-Manager-Manual.pdf)
+
 For the store team, the AGM and the Super Admin. One page per task; the menu is on
 the left of every screen.
 

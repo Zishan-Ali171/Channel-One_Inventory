@@ -119,7 +119,8 @@ Decisions already made by the project owner:
 | `docs/roles.md` | Roles and rights |
 | `docs/database.md` | Database roles and protections |
 | `docs/migration.md` | Excel archive, migration, opening balance |
-| `docs/user-guide.md`, `docs/quick-reference.md` | For store staff |
+| `docs/manual/Store-Manager-Manual.pdf` | **Printable step-by-step manual for store staff** (source: `store-manager-manual.html`, demo data only) |
+| `docs/user-guide.md`, `docs/quick-reference.md` | Short guide and one-page desk reference for store staff |
 | `docs/uat/` | UAT script, round 1 results, sign-off form |
 | `docs/install-windows.md` | Production install on Windows Server |
 | `docs/office-network.md` | Interim single-PC office access |

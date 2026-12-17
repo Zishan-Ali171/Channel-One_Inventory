@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store Manager Manual – Channel One Technical Store</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1f2937; max-width: 820px; margin: 0 auto; padding: 0 12px; }
+  h1 { font-size: 24pt; margin: 0 0 4px; color: #0f172a; }
+  h2 { font-size: 15pt; color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 3px; margin-top: 28px; break-after: avoid; }
+  h3 { font-size: 12pt; color: #1e3a8a; margin: 20px 0 6px; break-after: avoid; }
+  p, li { margin: 4px 0; }
+  ol, ul { padding-left: 22px; }
+  .cover { text-align: center; padding-top: 120px; break-after: page; }
+  .cover .sub { font-size: 13pt; color: #475569; }
+  .fill { margin: 50px auto 0; text-align: left; width: 440px; font-size: 11pt; }
+  .fill div { border-bottom: 1px solid #94a3b8; padding: 14px 0 3px; }
+  .rule { background: #eff6ff; border-left: 5px solid #2563eb; padding: 10px 14px; margin: 12px 0; }
+  .warn { background: #fff7ed; border-left: 5px solid #ea580c; padding: 10px 14px; margin: 12px 0; }
+  .tip { background: #f0fdf4; border-left: 5px solid #16a34a; padding: 8px 14px; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.8pt; break-inside: avoid; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; }
+  figure { margin: 10px 0 14px; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #cbd5e1; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  figure.half img { max-width: 78%; }
+  figcaption { font-size: 9pt; color: #64748b; margin-top: 3px; }
+  b.btn { display: inline-block; background: #2563eb; color: #fff; border-radius: 4px; padding: 0 6px; font-weight: 600; font-size: 9.5pt; }
+  b.menu { background: #1e293b; color: #fff; border-radius: 4px; padding: 0 6px; font-weight: 600; font-size: 9.5pt; }
+  .toc ol { columns: 2; column-gap: 30px; }
+  .page-break { break-before: page; }
+  .small { font-size: 9pt; color: #64748b; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>Store Manager Manual</h1>
+  <p class="sub">Channel One – ONE Entertainment Limited<br>Technical Store &amp; Inventory System</p>
+  <p class="small">Version 1.0 · December 2026 · for store staff</p>
+  <div class="fill">
+    <div><b>Web address:</b> https://</div>
+    <div><b>My username:</b></div>
+    <div><b>Super Admin (for help, passwords):</b></div>
+    <div><b>Phone:</b></div>
+  </div>
+  <p class="small" style="margin-top:60px">The pictures in this manual use invented demo names and items. Your screens look the same, with your real stock.</p>
+</section>
+
+<section class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li>Getting started</li>
+    <li>The screen at a glance</li>
+    <li>Three rules to remember</li>
+    <li>Your daily routine</li>
+    <li>Check today's stock</li>
+    <li>Issue equipment</li>
+    <li>Take equipment back (Return)</li>
+    <li>Memory cards</li>
+    <li>Receive new stock</li>
+    <li>In Hand ⇄ Stock</li>
+    <li>Maintenance (repair)</li>
+    <li>Missing, damaged, found, write-off</li>
+    <li>Overdue returns</li>
+    <li>People: holdings and exit clearance</li>
+    <li>Find an item or serial</li>
+    <li>Stock count</li>
+    <li>Reports and Excel</li>
+    <li>Mistakes and corrections</li>
+    <li>Status words</li>
+    <li>Problems and what to do</li>
+    <li>For the AGM: approvals</li>
+  </ol>
+</section>
+
+<h2>1. Getting started</h2>
+<h3>Open the system</h3>
+<ol>
+  <li>Open <b>Google Chrome</b> or <b>Microsoft Edge</b> on your office PC.</li>
+  <li>Type the web address written on the cover page (it starts with <b>https://</b>) and press Enter. Tip: add it to your bookmarks.</li>
+  <li>If the browser says the connection is <i>not private</i>, <b>stop</b> and call the Super Admin. Do not click past the warning: your PC first needs the store certificate installed (a one-time job for IT).</li>
+</ol>
+<figure class="half"><img src="images/01-sign-in.jpg" alt="Sign-in page"><figcaption>The sign-in page</figcaption></figure>
+
+<h3>Sign in</h3>
+<ol>
+  <li>Type your <b>own</b> username and password, then <b class="btn">Sign in</b>.</li>
+  <li><b>First time:</b> the system asks you to choose a new password. Choose one only you know: at least 10 characters (three words and a number is easy to remember and hard to guess).</li>
+</ol>
+<div class="warn">
+  <b>Your account is your signature.</b> Everything you do is recorded with your name and the time. Never tell anyone your password, never use someone else's account, and sign out (top right) when you leave the PC.
+</div>
+<ul>
+  <li><b>Wrong password 5 times</b> → the account is locked for 15 minutes. Wait, or ask the Super Admin for a temporary password (this also unlocks you).</li>
+  <li><b>No activity for 30 minutes</b> → you are signed out automatically. A warning appears 2 minutes before. Unfinished drafts are kept.</li>
+  <li><b>Change your password</b> any time: <i>Change password</i> at the top right.</li>
+</ul>
+
+<h2>2. The screen at a glance</h2>
+<figure><img src="images/02-dashboard.jpg" alt="Dashboard"><figcaption>The Dashboard – your start page</figcaption></figure>
+<p>The <b>menu on the left</b> is on every page:</p>
+<table>
+  <tr><th style="width:28%">Menu</th><th>What it is for</th></tr>
+  <tr><td><b class="menu">Dashboard</b></td><td>Start page: totals, warnings, quick buttons for new documents, today's documents.</td></tr>
+  <tr><td><b class="menu">Stock (Daily Summary)</b></td><td>The Daily Summary sheet, always up to date.</td></tr>
+  <tr><td><b class="menu">Documents</b></td><td>Every issue, return, receipt etc. Create new ones here.</td></tr>
+  <tr><td><b class="menu">Memory Cards</b></td><td>Issue and take back SD cards with one click.</td></tr>
+  <tr><td><b class="menu">Overdue returns</b></td><td>Who has not brought back equipment on time.</td></tr>
+  <tr><td><b class="menu">Stock counts</b></td><td>Counting the shelves and recording differences.</td></tr>
+  <tr><td><b class="menu">Items &amp; Units</b></td><td>The equipment list; find any item, serial number or memory card.</td></tr>
+  <tr><td><b class="menu">Holders / Exit</b></td><td>Staff, correspondents and others who receive equipment; what each person holds.</td></tr>
+  <tr><td><b class="menu">Vendors</b></td><td>Suppliers.</td></tr>
+  <tr><td><b class="menu">Reports</b></td><td>18 reports, print and Excel.</td></tr>
+</table>
+<p>The <b>tiles</b> at the top of the Dashboard turn <b>orange</b> when something needs attention: <i>Below minimum</i> (stock running low), <i>Overdue returns</i>, <i>Pending approvals</i>. Click a tile to see the list.</p>
+
+<h2>3. Three rules to remember</h2>
+<div class="rule">
+  <b>Rule 1 – Every movement is a document.</b> Giving out, taking back, receiving, sending for repair: each one is a document (Issue, Return, Receipt…). You never type stock numbers.<br><br>
+  <b>Rule 2 – Nothing changes until you press <b class="btn">Post now</b>.</b> A document starts as a <b>Draft</b>. You add the items, press <b class="btn">Review &amp; post</b>, check the list of changes, then <b class="btn">Post now</b>. A draft can still be edited or cancelled.<br><br>
+  <b>Rule 3 – A posted document is never changed or deleted.</b> If it was wrong, it is corrected with a new document (see chapter 18). This protects you: the history always shows exactly what happened.
+</div>
+<p>The system also protects you from common mistakes: it will not let you give out more than is in the store, issue the same serial twice, or give equipment to a person who has left.</p>
+
+<h2>4. Your daily routine</h2>
+<table>
+  <tr><th style="width:22%">When</th><th>What to do</th></tr>
+  <tr><td><b>Morning</b></td><td>Sign in → look at the Dashboard tiles. Open <b class="menu">Overdue returns</b> and call people who are late. Check <b class="menu">Stock (Daily Summary)</b>.</td></tr>
+  <tr><td><b>During the day</b></td><td>Every item that leaves the store → <b>Issue</b> (chapter 6). Every item that comes back → <b>Return</b> (chapter 7). Memory cards on the card board (chapter 8). Print the slip and get it signed.</td></tr>
+  <tr><td><b>Deliveries</b></td><td>New equipment → <b>Receipt</b> with the challan/invoice attached (chapter 9).</td></tr>
+  <tr><td><b>Evening</b></td><td>Check that every temporary issue came back (Overdue returns). Pick 10 items and compare the shelf with the Daily Summary. Sign out.</td></tr>
+</table>
+<div class="tip">Do it <b>at the moment</b> the equipment moves, not later from memory. If the system is not available, write it on paper and enter it as soon as possible.</div>
+
+<h2 class="page-break">5. Check today's stock</h2>
+<p>Menu <b class="menu">Stock (Daily Summary)</b>. It has the same columns as the old Excel Daily Summary sheet.</p>
+<figure><img src="images/03-daily-summary.jpg" alt="Daily Summary"><figcaption>Daily Summary – In Hand is calculated automatically</figcaption></figure>
+<ul>
+  <li><b>In Hand is calculated</b> from all documents; it is never typed. Total Qty = everything the company owns of that item.</li>
+  <li>Rows in <b>orange</b> are below their minimum stock.</li>
+  <li><b>See a past day:</b> choose a date and time in <i>As of</i> → <b class="btn">Show</b>. <i>Now</i> goes back to the current position.</li>
+  <li>One category only: choose it in the list (for example <i>A. ENG Camera</i>).</li>
+  <li>Find a row quickly: type in <i>Filter rows…</i>.</li>
+  <li><b class="btn">Print</b> or <b class="btn">Export to Excel</b> (gives the familiar Excel sheet).</li>
+  <li>Click an item name to see every unit and every movement of that item.</li>
+</ul>
+
+<h2 class="page-break">6. Issue equipment</h2>
+<p>Use an <b>Issue</b> whenever equipment leaves the store with someone. Start from the Dashboard button <b class="btn">Issue</b>, or <b class="menu">Documents</b> → <b class="btn">+ Issue</b>, or from a person's page → <i>Issue to …</i>.</p>
+
+<h3>Step 1 – Who and what kind</h3>
+<figure><img src="images/04-issue-form.jpg" alt="New issue form"><figcaption>New Issue: kind, person, department, expected return</figcaption></figure>
+<table>
+  <tr><th style="width:30%">Kind of issue</th><th>Use it for</th><th style="width:28%">Must fill in</th></tr>
+  <tr><td><b>Permanent</b></td><td>Equipment an employee keeps for their job until they leave.</td><td>Issued to</td></tr>
+  <tr><td><b>Temporary</b></td><td>Short loan: a shoot today, a daily card, a battery for tonight.</td><td>Issued to, <b>Expected return</b></td></tr>
+  <tr><td><b>District correspondent</b></td><td>Kit given to a district correspondent.</td><td>Issued to (a correspondent)</td></tr>
+  <tr><td><b>Out Station</b></td><td>A team working outside Dhaka.</td><td>Issued to, <b>Destination (district)</b>, <b>Expected return</b></td></tr>
+</table>
+<p>Fill in <i>Department</i> and <i>Purpose</i> (for example "Evening news shoot") – they appear on reports. Then <b class="btn">Continue to lines</b>. This creates a <b>Draft</b>; nothing has changed in stock yet.</p>
+<div class="tip">The person is not in the list? See chapter 14, <i>A new person</i>.</div>
+
+<h3>Step 2 – Add the items</h3>
+<ol>
+  <li>In <b>Add a line</b>, scan the barcode or type the <b>item code</b> (e.g. CAM-0001), the <b>serial number</b>, the asset tag or part of the name.</li>
+  <li>A list appears. For cameras, laptops and other items with serial numbers, pick the exact unit (serial). Only units that are available are listed.</li>
+</ol>
+<figure><img src="images/05-issue-search.jpg" alt="Searching an item"><figcaption>Type the item code – pick the unit with the right serial number</figcaption></figure>
+<ol start="3">
+  <li><b>From</b> shows where it comes from and how many are available (normally <i>In Hand</i>). For items counted by quantity (batteries, cables, mics) type the <b>Qty</b>.</li>
+  <li>Press <b>Enter</b> or <b class="btn">Add line (Enter)</b>. Repeat for every item.</li>
+</ol>
+<figure><img src="images/06-issue-qty.jpg" alt="Quantity"><figcaption>Quantity items: set Qty, then Add line</figcaption></figure>
+<figure><img src="images/07-issue-lines.jpg" alt="Lines added"><figcaption>The draft now has two lines. A wrong line? Click <i>Remove</i>.</figcaption></figure>
+<p class="small">Many items at once: <i>Paste rows from Excel</i> accepts rows of item code, quantity, serial. You can also attach a file (PDF, JPG or PNG, up to 10 MB) at the bottom.</p>
+
+<h3>Step 3 – Review and post</h3>
+<p>Click <b class="btn">Review &amp; post</b>. The page lists exactly what will change. Check it, then <b class="btn">Post now</b>.</p>
+<figure><img src="images/08-issue-review.jpg" alt="Review"><figcaption>Review: "What will change". Back to edit if something is wrong.</figcaption></figure>
+<figure><img src="images/09-issue-posted.jpg" alt="Posted"><figcaption>Posted: the document gets its number (ISS-2026-000001) and stock changes now</figcaption></figure>
+
+<h3>Step 4 – Print the slip and get it signed</h3>
+<p><b class="btn">Print slip</b> → <b class="btn">Print</b>. The receiver signs. Keep the paper as usual.</p>
+<figure><img src="images/10-issue-slip.jpg" alt="Slip"><figcaption>The issue slip with signature lines</figcaption></figure>
+<div class="tip">Changed your mind before posting? Open the draft → <b>Cancel draft</b>. All your drafts and documents are in <b class="menu">Documents</b>.</div>
+<figure><img src="images/11-documents.jpg" alt="Documents list"><figcaption>Documents: search by number, person or purpose; filter by type and status. Buttons for every new document at the top.</figcaption></figure>
+
+<h2 class="page-break">7. Take equipment back (Return)</h2>
+<ol>
+  <li><b class="btn">Return</b> on the Dashboard (or <b class="menu">Documents</b> → <b class="btn">+ Return</b>, or the person's page → <i>Return items</i>).</li>
+  <li>Choose who is returning (<i>Returned by</i>) → <b class="btn">Continue to lines</b>.</li>
+</ol>
+<figure class="half"><img src="images/12-return-form.jpg" alt="Return form"><figcaption>New Return</figcaption></figure>
+<ol start="3">
+  <li>Under <b>What came back?</b> the system lists <b>everything that person holds</b>. Tick what came back.</li>
+  <li>For quantities, change <i>Returned</i> if only part came back (for example 1 of 2 batteries). The rest stays with the person.</li>
+  <li>In <i>Return to</i> choose where each item goes:
+    <ul>
+      <li><b>In Hand</b> – fine, ready to use again</li>
+      <li><b>Stock</b> – fine, put aside</li>
+      <li><b>Damage</b> – broken</li>
+      <li><b>MNT/Servicing</b> – needs repair (it will appear on the Maintenance report)</li>
+    </ul></li>
+  <li><b class="btn">Add ticked items</b> → <b class="btn">Review &amp; post</b> → <b class="btn">Post now</b>.</li>
+</ol>
+<figure><img src="images/13-return-tick.jpg" alt="Return lines"><figcaption>Tick what came back and choose where it goes</figcaption></figure>
+
+<h2>8. Memory cards</h2>
+<p>Menu <b class="menu">Memory Cards</b>: every card with its status and who has it.</p>
+<figure><img src="images/14-memory-cards.jpg" alt="Memory card board"><figcaption>The card board: Card 1 is with Rafiq Ahmed; the others are In Hand</figcaption></figure>
+<ul>
+  <li><b>Give a card:</b> in its row choose the person in <i>Issue to…</i>, check the expected-back time → <b class="btn">Issue</b>. Done – a temporary issue is created and posted for you.</li>
+  <li><b>Card comes back:</b> in its row choose <i>Back – In Hand</i> (or another status) → <b>Return</b>.</li>
+  <li><i>Filter cards…</i> finds a card by number or serial. <b>Daily card report</b> replaces the Excel SD card sheet.</li>
+</ul>
+
+<h2 class="page-break">9. Receive new stock</h2>
+<ol>
+  <li><b class="btn">Receive</b> on the Dashboard (or <b class="menu">Documents</b> → <b class="btn">+ Receipt</b>).</li>
+  <li>Choose the <b>Vendor</b>, type the <b>Challan / invoice no.</b> → <b class="btn">Continue to lines</b>.</li>
+  <li>Add each item. Items with serial numbers need <b>one line per unit</b>: scan or type each serial number (the system refuses a serial that already exists).</li>
+  <li>At the bottom, <b>attach the challan or invoice</b> (scan or photo: PDF, JPG or PNG).</li>
+  <li><b class="btn">Review &amp; post</b> → <b class="btn">Post now</b>. The items are now In Hand.</li>
+</ol>
+<figure class="half"><img src="images/15-receipt.jpg" alt="Receipt"><figcaption>New Receipt</figcaption></figure>
+<p class="small">A new vendor or a completely new kind of item? You can <i>propose</i> it (<b class="menu">Vendors</b> or <b class="menu">Items &amp; Units</b>); the Super Admin activates it before it can be used.</p>
+
+<h2>10. In Hand ⇄ Stock</h2>
+<p><b>In Hand</b> = ready to use. <b>Stock</b> = kept aside, not in daily use. To move items between them: <b class="menu">Documents</b> → <b class="btn">+ Status change</b> → add the items with <i>From</i> and <i>To</i> → review and post.</p>
+
+<h2>11. Maintenance (repair)</h2>
+<ul>
+  <li><b>Sending for repair:</b> <b class="btn">Maintenance out</b> → fill in <i>Technician / service centre</i> and the <b>Problem</b> (required) → add the items → review and post. They show as <i>MNT/Servicing</i>.</li>
+  <li><b>Back from repair:</b> <b class="btn">Maintenance in</b> → add the items → choose where they go: In Hand, Stock or Damage (not repairable) → review and post.</li>
+  <li>Items returned faulty on a Return with <i>MNT/Servicing</i> also count as in maintenance.</li>
+  <li><b>Reports → RPT-11 Maintenance report</b>: what went for repair, when it came back, what is still away.</li>
+</ul>
+
+<h2 class="page-break">12. Missing, damaged, found, write-off</h2>
+<h3>Something is lost or broken</h3>
+<p><b class="btn">Missing / damaged</b> on the Dashboard (or <b class="btn">+ Incident (missing / damaged)</b>). Fill in: missing or damaged, the date it happened, place, department, reporter, videographer and <b>what happened</b>. Add the items (from the person who had them, or from the store) → review and post.</p>
+<figure class="half"><img src="images/16-incident.jpg" alt="Incident"><figcaption>New Incident</figcaption></figure>
+<h3>It was found again</h3>
+<p><b class="btn">+ Recovery</b>: add the item from <i>Missing</i> and choose where it goes now → review and post.</p>
+<h3>It is gone for good (write-off)</h3>
+<ol>
+  <li><b class="btn">+ Write-off</b> → give the <b>Reason</b> → add the items.</li>
+  <li><b class="btn">Review &amp; submit for approval</b>. The document waits for the AGM; stock does not change yet.</li>
+  <li>The AGM approves (it is posted) or rejects it (always with a reason, shown on the document).</li>
+</ol>
+<div class="warn">Write-offs and stock adjustments always need AGM approval. Nobody can approve their own document.</div>
+
+<h2>13. Overdue returns</h2>
+<p>Menu <b class="menu">Overdue returns</b>: every Temporary and Out Station issue past its expected return that is not (fully) back, with how late it is, what is still outstanding and the person's <b>phone number</b>. Call them; when the items come back, make a Return.</p>
+
+<h2 class="page-break">14. People: holdings and exit clearance</h2>
+<p>Menu <b class="menu">Holders / Exit</b> → click a name. You see the person's details, <b>everything they hold now</b>, and their full history.</p>
+<figure><img src="images/17-holder.jpg" alt="Holder page"><figcaption>A person's page: holding now, history, and buttons to return, issue or print the exit clearance</figcaption></figure>
+<h3>Someone leaves the company</h3>
+<ol>
+  <li>Open their page → <b>Print Exit Clearance</b>: the list of everything they hold, with signature lines for Store, the person and HR/Admin.</li>
+  <li>Take everything back with <b>Return items</b>.</li>
+  <li>When they hold nothing, ask the Super Admin to <b>mark them as left</b>. Nothing can be issued to them after that.</li>
+</ol>
+<h3>A new person</h3>
+<p><b class="menu">Holders / Exit</b> → <b>+ Propose</b> → fill in name, type (staff, correspondent, external), designation, department, district, phone. The Super Admin activates the person; until then they cannot receive equipment.</p>
+
+<h2>15. Find an item or serial</h2>
+<ul>
+  <li><b class="menu">Items &amp; Units</b>: search by item code, name, brand or model. Open an item to see every unit (serial), where it is and its history.</li>
+  <li><b>Looking for one serial number?</b> Open <b>Reports → RPT-06 Item movement</b> and type the serial in the <i>Item</i> box (it also matches serials), or open the item and find the serial in its unit list.</li>
+  <li>Click any serial number anywhere in the system to see that unit's full story: who had it, when, repairs, incidents.</li>
+</ul>
+
+<h2>16. Stock count</h2>
+<ol>
+  <li><b class="menu">Stock counts</b> → choose a category → <b>Start count</b>.</li>
+  <li><b>Print count sheet</b> and count the shelves.</li>
+  <li>Type the <b>Counted</b> numbers → <b>Save counts</b> (you can continue later).</li>
+  <li><b>Close count</b>: for every difference the system prepares an adjustment or missing-items draft. Adjustments need AGM approval.</li>
+</ol>
+
+<h2 class="page-break">17. Reports and Excel</h2>
+<figure><img src="images/18-reports.jpg" alt="Reports"><figcaption>Reports, grouped by Stock, Movements, People, Incidents and Audit</figcaption></figure>
+<p>Open a report, choose the filters (dates, person, item, department…) → <b>Show</b>. Then <b>Print / PDF</b> or <b>Export to Excel</b>. Most used:</p>
+<table>
+  <tr><th style="width:38%">Report</th><th>Replaces / shows</th></tr>
+  <tr><td>RPT-01 Daily Technical Store Summary</td><td>The Excel Daily Summary, for any date and time</td></tr>
+  <tr><td>RPT-04 Stock issued · RPT-05 Returns</td><td>The issue and return registers</td></tr>
+  <tr><td>RPT-08 Holdings by holder</td><td>Who holds what: staff, correspondents, out-station teams</td></tr>
+  <tr><td>RPT-10 Overdue returns</td><td>Late temporary and out-station issues</td></tr>
+  <tr><td>RPT-11 Maintenance report</td><td>Maintenance Report.xlsx</td></tr>
+  <tr><td>RPT-12 Missing &amp; damaged / write-offs</td><td>Lost &amp; Damage Equipment List</td></tr>
+  <tr><td>RPT-14 Daily Memory Card report</td><td>The SD Memory Card sheet</td></tr>
+  <tr><td>RPT-03 Stock received</td><td>Equipment's Received Register</td></tr>
+</table>
+<p><b>Old Excel history</b> (bottom of the Reports page) searches the old registers and daily sheets from before this system. Every export is recorded with your name.</p>
+
+<h2>18. Mistakes and corrections</h2>
+<table>
+  <tr><th style="width:35%">Situation</th><th>What to do</th></tr>
+  <tr><td>Still a <b>Draft</b></td><td>Fix it yourself: <i>Remove</i> a line, <i>Edit header</i>, or <b>Cancel draft</b>.</td></tr>
+  <tr><td>Already <b>Posted</b> and wrong</td><td>Ask the Super Admin (or a colleague given the correction right). They use <b>Correct a mistake</b> on the document: the system prepares the exact opposite document (a <i>reversal</i>), they review and post it, then you make the right document. Both stay in the history.</td></tr>
+  <tr><td>Wrong person, wrong quantity</td><td>Same as above: correct, then enter it again properly.</td></tr>
+  <tr><td>"Not enough stock"</td><td>The items are not where you think. Check the Daily Summary or the item's page: maybe still with someone, in Stock rather than In Hand, or in maintenance.</td></tr>
+</table>
+
+<h2>19. Status words</h2>
+<table>
+  <tr><th style="width:26%">Status</th><th>Meaning</th></tr>
+  <tr><td><b>In Hand</b></td><td>In the store, ready to use</td></tr>
+  <tr><td><b>Stock</b></td><td>In the store, kept aside (not in daily use)</td></tr>
+  <tr><td><b>Issue</b></td><td>With a staff member (permanent or temporary)</td></tr>
+  <tr><td><b>Correspondent</b></td><td>With a district correspondent</td></tr>
+  <tr><td><b>Out Station</b></td><td>With a team outside Dhaka (district shown)</td></tr>
+  <tr><td><b>MNT/Servicing</b></td><td>Away for repair or waiting for repair</td></tr>
+  <tr><td><b>Missing</b></td><td>Lost, reported with an incident</td></tr>
+  <tr><td><b>Damage</b></td><td>Broken / not usable</td></tr>
+</table>
+<p>Document status: <b>Draft</b> (being prepared) → <b>Waiting for approval</b> (AGM) → <b>Posted</b> (done, stock changed). Also <b>Rejected</b> and <b>Cancelled</b>.</p>
+
+<h2 class="page-break">20. Problems and what to do</h2>
+<table>
+  <tr><th style="width:38%">Problem</th><th>What to do</th></tr>
+  <tr><td>The page does not open ("can't reach this page")</td><td>The server PC may be off or restarting. Call the Super Admin. Meanwhile write movements on paper and enter them later.</td></tr>
+  <tr><td>Browser warns "not private" / certificate</td><td>Do not continue. Call IT to install the store certificate on your PC.</td></tr>
+  <tr><td>"Account locked"</td><td>Wait 15 minutes or ask the Super Admin for a temporary password.</td></tr>
+  <tr><td>Signed out by itself</td><td>30 minutes without activity. Sign in again; drafts are kept.</td></tr>
+  <tr><td>A person, item or vendor is missing from the list</td><td>Propose it (chapters 9 and 14); the Super Admin activates it.</td></tr>
+  <tr><td>A serial number is refused when receiving</td><td>It already exists in the system. Search it in Items &amp; Units: maybe it was received before.</td></tr>
+  <tr><td>A button I need is not there</td><td>Your account may not have that right (for example approvals, costs). Ask the Super Admin.</td></tr>
+  <tr><td>Daily Summary does not match the shelf</td><td>Check the item's history and the open drafts (a draft does not change stock until posted). If still different, tell the Super Admin; a stock count fixes it properly.</td></tr>
+</table>
+
+<h2>21. For the AGM: approvals</h2>
+<ol>
+  <li>When documents wait for you, the Dashboard tile <i>Pending approvals</i> and the <b>Approvals</b> menu show a number.</li>
+  <li>Open the document: check the items, the reason and any attachment.</li>
+  <li><b>Approve</b> (optionally with a comment) – it is posted at once; or <b>Reject</b> – a reason is required and the store sees it.</li>
+  <li>You cannot approve a document you created yourself.</li>
+</ol>
+
+<p class="small" style="margin-top:30px">Channel One Technical Store – Store Manager Manual v1.0. Questions or suggestions: tell the Super Admin, so the manual can be improved.</p>
+</body>
+</html>

@@ -10,6 +10,8 @@ audit and reports.
 > network over HTTPS from one office PC ([how](docs/office-network.md)); real use starts after the store
 > team's UAT, sign-off and the cut-over in [docs/go-live.md](docs/go-live.md).
 >
+> **Store staff:** the printable manual is [docs/manual/Store-Manager-Manual.pdf](docs/manual/Store-Manager-Manual.pdf).
+>
 > **Taking over this project?** Start with [docs/HANDOVER.md](docs/HANDOVER.md) and [AGENTS.md](AGENTS.md).
 
 ## What is in Phase 8
