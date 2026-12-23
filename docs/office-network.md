@@ -22,7 +22,7 @@ repository: they are in `E:\zsn\cstore-server\SETUP.md` on that PC. The files in
    `caddy.exe` in `caddy\`. Replace the example address and subnet with the PC's.
 2. Create `server.env` from `server.env.example` (new `SECRET_KEY`; database roles as
    in the project `.env`; database name of the copy to serve).
-3. Run `open-firewall.ps1` once as administrator.
+3. Run `open-firewall.ps1` and `install-autostart.ps1` once as administrator.
 4. `start-store.ps1`; export `caddy\data\caddy\pki\authorities\local\root.crt` for the
    staff PCs with `staff-pc-certificate.txt` (fill in its thumbprint).
 
@@ -39,9 +39,17 @@ powershell -ExecutionPolicy Bypass -File E:\zsn\cstore-server\stop-store.ps1
 Start runs `collectstatic` and Django's deploy checks first and refuses to start if
 they fail. Logs are in `E:\zsn\cstore-server\logs\`.
 
-**Limits:** it runs only while that PC is on and the system has been started (not a
-Windows service, no automatic start after a restart); if the PC's IP address changes,
-the Caddyfile, `server.env` and the staff certificate notes must change too.
+**Automatic start (added 23 Dec 2026):** `install-autostart.ps1`, run once as
+administrator, registers the scheduled task *Channel One Store - start*. It runs
+`start-store.ps1` as SYSTEM 90 seconds after every boot (retries 3 times, 5 minutes
+apart), so the system comes back after a restart without anyone signing in. To start
+it by hand, start that task (as administrator) rather than running `start-store.ps1`
+from an app: a process started from another program (for example an AI assistant's
+shell) stops when that program closes.
+
+**Limits:** it runs only while that PC is on; if the PC's IP address changes, the
+Caddyfile, `server.env` and the staff certificate notes must change too. There is no
+nightly backup task on this single-PC setup yet.
 
 ## Staff PCs
 

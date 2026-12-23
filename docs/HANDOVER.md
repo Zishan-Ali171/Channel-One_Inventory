@@ -103,7 +103,7 @@ Decisions already made by the project owner:
 **Technical:**
 
 * Where production runs: the office Windows Server (recommended, `docs/install-windows.md`)
-  or the current single PC, which is not yet a service and stops when the PC restarts.
+  or the current single PC (starts automatically at boot since 23 Dec 2026, but has no nightly backup task).
 * Production install and cut-over (`docs/go-live.md`): physical count → opening balance →
   Day 0 → Day +3 go/no-go review. Needs the signed UAT and written go-live approval.
 * Restore drill on a second PC (`docs/backup-restore.md`), printing check on the real printer.
