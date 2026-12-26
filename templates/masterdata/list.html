@@ -10,7 +10,7 @@
       <option value="all" {% if status == 'all' %}selected{% endif %}>All</option></select>{% endif %}
     <button class="btn">Filter</button>
   </form>
-  {% if can_add and k.key != 'categories' %}<a class="btn pri" href="{% url 'masterdata:create' k.key %}">+ {% if can_edit %}New{% else %}Propose{% endif %}</a>{% endif %}
+  {% if can_add_active or can_propose %}<a class="btn pri" href="{% url 'masterdata:create' k.key %}">+ {% if can_add_active %}New{% else %}Propose{% endif %}</a>{% endif %}
 </div>
 <table class="grid" data-sortable>
   <thead><tr>{% for h, a in k.columns %}<th>{{ h }}</th>{% endfor %}{% if has_active %}<th>Active</th>{% endif %}<th></th></tr></thead>

@@ -2,6 +2,8 @@
 
 Super Admin creates and edits. Store Managers may *propose* items, people and
 vendors: their records are saved inactive until a Super Admin activates them.
+Store Managers may also add categories, which are usable at once (owner's decision,
+Dec 2026); editing and deactivating them stays with the Super Admin.
 Nothing is ever deleted; every change is audited with before/after values.
 """
 
@@ -36,6 +38,7 @@ class Kind:
     search: tuple
     proposable: bool = False
     audit_fields: tuple = ()
+    staff_can_add: bool = False  # Store Managers create it active, without a proposal
 
     def snapshot(self, obj):
         fields = self.audit_fields or (*self.form._meta.fields, "is_active")
@@ -95,6 +98,7 @@ KINDS = {
         "Categories",
         (("Code", "code"), ("Name", "name"), ("Code prefix", "item_code_prefix"), ("Order", "sort_order")),
         ("name",),
+        staff_can_add=True,
     ),
 }
 
@@ -109,6 +113,10 @@ def _kind(key):
 
 def _can_edit(user, kind):
     return has_cap(user, "manage_masterdata")
+
+
+def _can_add_active(user, kind):
+    return _can_edit(user, kind) or (kind.staff_can_add and has_cap(user, "operate_inventory"))
 
 
 def _can_propose(user, kind):
@@ -148,7 +156,8 @@ def md_list(request, kind):
             "rows": rows,
             "q": q,
             "status": status,
-            "can_add": _can_edit(request.user, k) or _can_propose(request.user, k),
+            "can_add_active": _can_add_active(request.user, k),
+            "can_propose": _can_propose(request.user, k),
             "can_edit": _can_edit(request.user, k),
             "has_active": hasattr(k.model, "is_active"),
         },
@@ -162,17 +171,15 @@ def md_form(request, kind, pk=None):
     editing = obj is not None
     if editing and not _can_edit(request.user, k):
         raise PermissionDenied
-    if not editing and not (_can_edit(request.user, k) or _can_propose(request.user, k)):
+    if not editing and not (_can_add_active(request.user, k) or _can_propose(request.user, k)):
         raise PermissionDenied
-    if kind == "categories" and not editing:
-        raise PermissionDenied  # categories A–I are fixed by the Daily Summary layout
+    proposing = not editing and not _can_add_active(request.user, k)
     # Snapshot BEFORE binding: validating a ModelForm writes the new values onto the instance.
     before = k.snapshot(obj) if editing else None
     form = k.form(request.POST or None, instance=obj)
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
             new = form.save(commit=False)
-            proposing = not editing and not _can_edit(request.user, k)
             if proposing:
                 new.is_active = False
                 new.proposed_by = request.user
@@ -203,12 +210,12 @@ def md_form(request, kind, pk=None):
                     object_repr=str(new)[:200],
                     after=after,
                 )
-        if not editing and not _can_edit(request.user, k):
+        if proposing:
             messages.success(request, f"“{new}” proposed. A Super Administrator must activate it before use.")
         else:
             messages.success(request, f"“{new}” saved.")
         return redirect("masterdata:list", kind=kind)
-    return render(request, "masterdata/form.html", {"k": k, "form": form, "obj": obj})
+    return render(request, "masterdata/form.html", {"k": k, "form": form, "obj": obj, "proposing": proposing})
 
 
 @require_POST

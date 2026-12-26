@@ -1,4 +1,15 @@
+from string import ascii_uppercase
+
 from apps.core.models import next_value
+
+
+def next_category_code() -> str | None:
+    """First unused letter after the existing ones: J after A–I, then AA, AB… after Z."""
+    from .models import Category
+
+    used = {c.upper() for c in Category.objects.values_list("code", flat=True)}
+    codes = [*ascii_uppercase, *(a + b for a in ascii_uppercase for b in ascii_uppercase)]
+    return next((c for c in codes if c not in used), None)
 
 
 def generate_item_code(category) -> str:

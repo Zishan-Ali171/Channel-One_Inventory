@@ -60,7 +60,7 @@ See **[docs/operations.md](docs/operations.md)** for scheduling the nightly chec
 
 | Area | What it does |
 |---|---|
-| Master data | Items (automatic codes such as `CAM-0001`), serial units, people (staff, district correspondents, external), vendors, departments, the 64 districts and categories A–I as in the Excel sheet. Managers can *propose* new items, people and vendors; the Super Admin activates them. |
+| Master data | Items (automatic codes such as `CAM-0001`), serial units, people (staff, district correspondents, external), vendors, departments, the 64 districts and categories A–I as in the Excel sheet (Super Admin and Store Managers can add more). Managers can *propose* new items, people and vendors; the Super Admin activates them. |
 | Documents | Receipt, Issue (Permanent / Temporary / Correspondent / Out Station), Return, Status change, Maintenance out/in, Missing/Damaged incident, Recovery, Write-off, Adjustment, Opening balance. Each document is created as a draft, then reviewed, then posted. |
 | Ledger | Every movement is written to an append-only stock ledger that the database itself refuses to change or delete. Stock can never go below zero, and two people cannot issue the same last unit at the same time. |
 | Corrections | A posted document is never edited. A *reversal* creates the exact opposite document. |

@@ -153,7 +153,7 @@ class ItemSpec(Spec):
     columns = [
         Column("Item code", "item_code", help="Leave empty to generate one (e.g. CAM-0012)"),
         Column("Name", "name", True),
-        Column("Category", "category", True, "Letter A–I as in the Daily Summary"),
+        Column("Category", "category", True, "Category letter as in the Daily Summary (A, B, C…)"),
         Column("Brand", "brand"),
         Column("Model", "model"),
         Column("Unit", "uom", True, "PCS, SET, M, KG or ROLL"),
@@ -182,7 +182,7 @@ class ItemSpec(Spec):
             errors.append(f"Item code {c['item_code']} is already used")
         c["category"] = Category.objects.filter(code=text(v.get("category")).upper()).first()
         if c["category"] is None:
-            errors.append("Category must be a letter A–I")
+            errors.append("Category must be the letter of an existing category (A, B, C…)")
         c["uom"] = UnitOfMeasure.objects.filter(code=text(v.get("uom")).upper()).first()
         if c["uom"] is None:
             errors.append("Unit must be PCS, SET, M, KG or ROLL")

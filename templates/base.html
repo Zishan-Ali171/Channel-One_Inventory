@@ -26,6 +26,7 @@
     <div class="grp">Records</div>
     <a href="{% url 'masterdata:list' 'items' %}" class="{% if '/data/items' in request.path or '/inventory/items' in request.path or '/inventory/units' in request.path %}on{% endif %}">Items &amp; Units</a>
     <a href="{% url 'masterdata:list' 'people' %}" class="{% if '/data/people' in request.path or '/inventory/holders' in request.path %}on{% endif %}">Holders / Exit</a>
+    {% if 'operate_inventory' in caps %}<a href="{% url 'masterdata:list' 'categories' %}" class="{% if '/data/categories' in request.path %}on{% endif %}">Categories</a>{% endif %}
     <a href="{% url 'masterdata:list' 'vendors' %}" class="{% if '/data/vendors' in request.path %}on{% endif %}">Vendors</a>
     {% endif %}
     {% if 'view_inventory' in caps %}<a href="{% url 'reports:index' %}" class="{% if '/reports/' in request.path %}on{% endif %}">Reports</a>{% endif %}
@@ -37,7 +38,6 @@
     <a href="{% url 'accounts:user_list' %}" class="{% if '/accounts/users' in request.path %}on{% endif %}">Users</a>
     <a href="{% url 'masterdata:list' 'departments' %}" class="{% if '/data/departments' in request.path %}on{% endif %}">Departments</a>
     <a href="{% url 'masterdata:list' 'locations' %}" class="{% if '/data/locations' in request.path %}on{% endif %}">Districts &amp; locations</a>
-    <a href="{% url 'masterdata:list' 'categories' %}" class="{% if '/data/categories' in request.path %}on{% endif %}">Categories</a>
     <a href="{% url 'approvals:switches' %}" class="{% if '/approvals/switches' in request.path %}on{% endif %}">Approval rules</a>
     <a href="{% url 'backups:index' %}" class="{% if '/backups/' in request.path %}on{% endif %}">Backups</a>
     <a href="{% url 'core:health' %}" class="{% if '/system/health' in request.path %}on{% endif %}">System health</a>

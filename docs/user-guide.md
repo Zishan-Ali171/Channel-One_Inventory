@@ -125,6 +125,8 @@ approve a document you created.
 * *Users*: create accounts, set roles and rights, set a temporary password (this
   also unlocks a locked-out user), deactivate (with a reason). Accounts are never deleted.
 * *Holders / Exit*: activate people and vendors proposed by Store Managers; *Mark as left*.
+* *Categories*: edit or deactivate. Store Managers and the Super Admin can both add a new
+  category with *+ New*; it is usable at once and gets the next free letter.
 * *Approval rules*: which document types need AGM approval.
 * *Import from Excel*: templates with preview before saving (docs/migration.md).
 * *Audit log* and *User activity*: who did what, including after-hours activity.
