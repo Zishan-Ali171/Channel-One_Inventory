@@ -12,6 +12,8 @@ audit and reports.
 >
 > **Store staff:** the printable manual is [docs/manual/Store-Manager-Manual.pdf](docs/manual/Store-Manager-Manual.pdf).
 >
+> **The whole system in one document:** [docs/System-Documentation.pdf](docs/System-Documentation.pdf).
+>
 > **Taking over this project?** Start with [docs/HANDOVER.md](docs/HANDOVER.md) and [AGENTS.md](AGENTS.md).
 
 ## What is in Phase 8

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System Documentation – Channel One Technical Store</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1f2937; max-width: 820px; margin: 0 auto; padding: 0 12px; }
+  h1 { font-size: 24pt; margin: 0 0 4px; color: #0f172a; }
+  h2 { font-size: 15pt; color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 3px; margin-top: 30px; break-after: avoid; }
+  h3 { font-size: 12pt; color: #1e3a8a; margin: 18px 0 6px; break-after: avoid; }
+  p, li { margin: 4px 0; }
+  ol, ul { padding-left: 22px; }
+  .cover { text-align: center; padding-top: 200px; break-after: page; }
+  .cover .sub { font-size: 13pt; color: #475569; }
+  .note { background: #eff6ff; border-left: 5px solid #2563eb; padding: 10px 14px; margin: 12px 0; break-inside: avoid; }
+  .warn { background: #fff7ed; border-left: 5px solid #ea580c; padding: 10px 14px; margin: 12px 0; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.6pt; }
+  tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; }
+  td.c, th.c { text-align: center; }
+  code { font-family: Consolas, monospace; font-size: 9.3pt; background: #f1f5f9; padding: 0 3px; }
+  pre { font-family: Consolas, monospace; font-size: 8.8pt; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 8px 10px; white-space: pre-wrap; break-inside: avoid; }
+  figure { margin: 12px 0; break-inside: avoid; text-align: center; }
+  figure img { max-width: 92%; border: 1px solid #cbd5e1; }
+  figure svg { width: 100%; height: auto; }
+  figcaption { font-size: 9pt; color: #64748b; margin-top: 3px; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; fill: #1f2937; }
+  svg .t { font-weight: 600; } svg .s { font-size: 11px; fill: #475569; }
+  .toc ol { columns: 2; column-gap: 30px; }
+  .pb { break-before: page; }
+  .small { font-size: 9pt; color: #64748b; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>System Documentation</h1>
+  <p class="sub">Channel One – ONE Entertainment Limited<br>Technical Store &amp; Inventory System</p>
+  <p class="small">January 2027 · software version 0.8.0-dev</p>
+  <p class="small" style="margin-top:60px">Screens show invented demo names and items.</p>
+</section>
+
+<section class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li>What the system is</li>
+    <li>Current status</li>
+    <li>Users and rights</li>
+    <li>Menus and screens</li>
+    <li>How stock works</li>
+    <li>Documents</li>
+    <li>Approvals and corrections</li>
+    <li>Records: items, categories, people</li>
+    <li>Other store functions</li>
+    <li>Reports</li>
+    <li>Excel import and old data</li>
+    <li>Security and audit</li>
+    <li>Technical design</li>
+    <li>Installation and hosting</li>
+    <li>Daily operation</li>
+    <li>Backup and restore</li>
+    <li>Settings</li>
+    <li>Testing and changes</li>
+    <li>Open points and limits</li>
+    <li>Where to find more</li>
+  </ol>
+  <p><b>Who should read what.</b> Management: chapters 1–3, 7, 10 and 19. Super Admin: 1–12, 15 and 16. IT and developers: everything. Store staff should use the <i>Store Manager Manual</i>, which explains each task step by step.</p>
+</section>
+
+<h2 class="pb">1. What the system is</h2>
+<p>A web application that replaces the Technical Store's Excel workbooks. Staff open it in a browser on the office network; there is nothing to install apart from a security certificate. It answers three questions at any moment: <b>what do we have, where is it, and who has it</b>.</p>
+<table>
+  <tr><th style="width:42%">Before, in Excel</th><th>Now, in the system</th></tr>
+  <tr><td>Daily Summary sheet typed by hand</td><td>Calculated live from the recorded movements, for now or any past moment</td></tr>
+  <tr><td>Issue, return and receive registers</td><td>Numbered documents with a printable slip</td></tr>
+  <tr><td>Correspondent, bureau and out-station sheets</td><td>A page per holder, showing everything the person has</td></tr>
+  <tr><td>Maintenance report, lost and damage list</td><td>Maintenance and incident documents, with reports</td></tr>
+  <tr><td>SD memory card daily sheet</td><td>Memory Cards board with one-click issue and return</td></tr>
+  <tr><td>Anyone could change any cell</td><td>Personal accounts, rights, approvals and a permanent audit log</td></tr>
+</table>
+<p><b>Scope of Release 1:</b> Technical Store field equipment and satellite receivers. Office IT equipment and the L-17 fixed assets are planned for Release 2 and are not in the system.</p>
+<figure><img src="manual/images/02-dashboard.jpg" alt="Dashboard"><figcaption>The Dashboard, the start page after signing in</figcaption></figure>
+
+<h2>2. Current status</h2>
+<table>
+  <tr><th style="width:34%">Point</th><th>Status on 2 January 2027</th></tr>
+  <tr><td>Development</td><td>All 8 phases finished and approved by the project owner</td></tr>
+  <tr><td>Testing by the developer</td><td>All 12 acceptance scenarios pass on real Excel data, after 5 findings were fixed</td></tr>
+  <tr><td>Office access</td><td>Running over HTTPS from one office PC; starts with the PC</td></tr>
+  <tr><td>Data now being served</td><td>The <b>test (UAT) copy</b>. It holds the real catalogue and opening figures from Excel, but also test documents, placeholder holders and placeholder serial numbers</td></tr>
+  <tr><td>Store team's own acceptance test</td><td>Not signed yet</td></tr>
+  <tr><td>Production (real use)</td><td>Not started: needs the signed acceptance form, written approval and a physical count</td></tr>
+  <tr><td>Automatic nightly backup</td><td><b>Not set up</b> on the current office PC</td></tr>
+</table>
+<div class="warn"><b>Until go-live, treat the office system as a test copy.</b> Its figures are not the official stock, and real work entered there does not carry over to production automatically.</div>
+
+<h2>3. Users and rights</h2>
+<p>Each person has their own account. The Super Admin creates it, chooses one role and may add extra rights. The server checks rights on every page, so typing an address by hand does not get around them.</p>
+<table>
+  <thead><tr><th>Action</th><th class="c">Super Admin</th><th class="c">Store Manager</th><th class="c">Management</th></tr></thead>
+  <tr><td>View stock, documents, holders and reports; export to Excel</td><td class="c">Yes</td><td class="c">Yes</td><td class="c">Yes</td></tr>
+  <tr><td>Create and post documents, stock counts, memory cards</td><td class="c">Yes</td><td class="c">Yes</td><td class="c">No</td></tr>
+  <tr><td>Add a category</td><td class="c">Yes</td><td class="c">Yes</td><td class="c">No</td></tr>
+  <tr><td>Add items, people and vendors</td><td class="c">Yes</td><td class="c">Propose</td><td class="c">No</td></tr>
+  <tr><td>Edit, activate or deactivate records; mark a person as left</td><td class="c">Yes</td><td class="c">No</td><td class="c">No</td></tr>
+  <tr><td>Approve or reject (never one's own document)</td><td class="c">Yes</td><td class="c">No</td><td class="c">Extra right</td></tr>
+  <tr><td>Create a reversal</td><td class="c">Yes</td><td class="c">Extra right</td><td class="c">No</td></tr>
+  <tr><td>Import from Excel</td><td class="c">Yes</td><td class="c">Extra right</td><td class="c">No</td></tr>
+  <tr><td>See costs</td><td class="c">Yes</td><td class="c">Extra right</td><td class="c">Extra right</td></tr>
+  <tr><td>Audit log</td><td class="c">All</td><td class="c">Own entries</td><td class="c">All</td></tr>
+  <tr><td>Users, approval rules, backups, system health</td><td class="c">Yes</td><td class="c">No</td><td class="c">No</td></tr>
+</table>
+<p>The AGM has the <i>Management</i> role plus the extra right <i>Approver (AGM)</i>. Accounts are deactivated, never deleted, and the last Super Admin cannot be removed.</p>
+
+<h2>4. Menus and screens</h2>
+<table>
+  <thead><tr><th style="width:29%">Menu</th><th>Purpose</th></tr></thead>
+  <tr><td>Dashboard</td><td>Totals, warnings and quick buttons</td></tr>
+  <tr><td>Stock (Daily Summary)</td><td>The familiar Excel layout, by category. Filter, choose a past date and time, print or export</td></tr>
+  <tr><td>Documents</td><td>All stock documents; create new ones</td></tr>
+  <tr><td>Memory Cards</td><td>Issue and take back cards with one click</td></tr>
+  <tr><td>Overdue returns</td><td>Temporary and Out Station issues past their return time</td></tr>
+  <tr><td>Stock counts</td><td>Count sheets and differences</td></tr>
+  <tr><td>Approvals</td><td>Documents waiting for a decision (approvers only)</td></tr>
+  <tr><td>Items &amp; Units</td><td>Equipment list, serial numbers and history</td></tr>
+  <tr><td>Holders / Exit</td><td>People who hold equipment; exit clearance</td></tr>
+  <tr><td>Categories, Vendors</td><td>Equipment groups and suppliers</td></tr>
+  <tr><td>Reports</td><td>18 reports and the old Excel history</td></tr>
+  <tr><td>Import from Excel</td><td>Templates, upload, preview and confirm (import right)</td></tr>
+  <tr><td>Audit log, User activity</td><td>Who did what and when</td></tr>
+  <tr><td>Admin menu (Super Admin)</td><td>Users, Departments, Districts &amp; locations, Approval rules, Backups, System health</td></tr>
+</table>
+<figure><img src="manual/images/03-daily-summary.jpg" alt="Daily Summary"><figcaption>Daily Summary: one row per item, one column per status</figcaption></figure>
+
+<h2 class="pb">5. How stock works</h2>
+<p><b>Nobody types a stock figure.</b> Each movement is written in a stock ledger, a list that is only ever added to. Every figure on screen is the sum of that ledger, so any number can be traced to the documents behind it.</p>
+<h3>Where equipment can be (status)</h3>
+<table>
+  <thead><tr><th style="width:24%">Status</th><th>Meaning</th><th style="width:24%">Also records</th></tr></thead>
+  <tr><td>In Hand</td><td>In the store, ready to use</td><td>–</td></tr>
+  <tr><td>Stock</td><td>In the store, kept aside</td><td>–</td></tr>
+  <tr><td>Issue</td><td>With a staff member or other person</td><td>Holder</td></tr>
+  <tr><td>Correspondent</td><td>With a district correspondent</td><td>Holder</td></tr>
+  <tr><td>Out Station</td><td>With a team outside Dhaka</td><td>Holder and district</td></tr>
+  <tr><td>MNT/Servicing</td><td>Being repaired</td><td>–</td></tr>
+  <tr><td>Missing</td><td>Lost; not found yet</td><td>Last holder, if any</td></tr>
+  <tr><td>Damage</td><td>Damaged</td><td>–</td></tr>
+  <tr><td>Written off</td><td>Removed from stock for good</td><td>–</td></tr>
+</table>
+<p><b>Total Qty</b> is the sum of every status except <i>Written off</i>. A row is marked <b>below minimum</b> when In Hand + Stock is less than the item's minimum.</p>
+<h3>Two ways to track an item</h3>
+<ul>
+  <li><b>Serial:</b> each unit has its own serial number and history (cameras, laptops, memory cards).</li>
+  <li><b>Quantity:</b> only the number is kept (cables, small accessories).</li>
+</ul>
+<h3>Protections built in</h3>
+<ul>
+  <li>Stock can never go below zero, and two people cannot issue the same last unit at the same moment.</li>
+  <li>A serial number can exist only once per item, and a unit can only be moved from where it really is.</li>
+  <li>A document is posted completely or not at all.</li>
+  <li>The database itself refuses to change or delete ledger rows.</li>
+</ul>
+
+<h2>6. Documents</h2>
+<figure>
+<svg viewBox="0 0 760 190" role="img" aria-label="Document life cycle">
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker></defs>
+  <g fill="#eff6ff" stroke="#2563eb"><rect x="10" y="20" width="130" height="50" rx="6"/><rect x="290" y="110" width="160" height="50" rx="6"/></g>
+  <rect x="600" y="20" width="150" height="50" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+  <rect x="600" y="110" width="150" height="50" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+  <g text-anchor="middle"><text class="t" x="75" y="42">Draft</text><text class="s" x="75" y="59">can be edited</text>
+  <text class="t" x="370" y="132">Waiting for approval</text><text class="s" x="370" y="149">only some types</text>
+  <text class="t" x="675" y="42">Posted</text><text class="s" x="675" y="59">number given, stock moves</text>
+  <text class="t" x="675" y="132">Rejected</text><text class="s" x="675" y="149">with a reason</text>
+  <text class="s" x="370" y="37">no approval needed: review, then post</text><text class="s" x="175" y="122">submit</text><text class="s" x="505" y="85">approve</text><text class="s" x="525" y="128">reject</text></g>
+  <g stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M140,45 H598"/><path d="M75,70 V135 H288"/><path d="M450,120 L598,62"/><path d="M450,135 H598"/></g>
+</svg>
+<figcaption>The life of a document. A draft can also be cancelled. Stock changes only at “Posted”.</figcaption></figure>
+<p>A posted document gets the next number of its type and year, for example <code>ISS-2026-000123</code>, with no gaps. Scans or photos (PDF, JPG, PNG, up to 10 MB each) can be attached.</p>
+<table>
+  <thead><tr><th style="width:9%">Code</th><th style="width:25%">Document</th><th>What it does</th></tr></thead>
+  <tr><td>OPN</td><td>Opening balance</td><td>Enters the starting stock (Super Admin)</td></tr>
+  <tr><td>GRN</td><td>Receipt</td><td>New equipment in, with vendor and challan/invoice</td></tr>
+  <tr><td>ISS</td><td>Issue</td><td>Gives equipment to a holder (four kinds, below)</td></tr>
+  <tr><td>RET</td><td>Return</td><td>Takes it back to In Hand, Stock, Damage or MNT/Servicing</td></tr>
+  <tr><td>MOV</td><td>Status change</td><td>Moves between In Hand and Stock</td></tr>
+  <tr><td>MNO / MNI</td><td>Maintenance out / in</td><td>Sends to repair / brings back</td></tr>
+  <tr><td>INC</td><td>Incident</td><td>Records missing or damaged equipment: date and description, plus place, reporter and videographer</td></tr>
+  <tr><td>RCV</td><td>Recovery</td><td>A missing item was found</td></tr>
+  <tr><td>WOF</td><td>Write-off</td><td>Removes missing or damaged equipment from stock</td></tr>
+  <tr><td>ADJ</td><td>Adjustment</td><td>Adds or removes after a count or data error, with a reason</td></tr>
+  <tr><td>REV</td><td>Reversal</td><td>The exact opposite of a wrong posted document</td></tr>
+</table>
+<h3>Kinds of issue</h3>
+<table>
+  <thead><tr><th style="width:22%">Kind</th><th>Use</th><th>Must be filled in</th></tr></thead>
+  <tr><td>Permanent</td><td>Until the employee leaves</td><td>Holder</td></tr>
+  <tr><td>Temporary</td><td>Short loan, daily card</td><td>Holder, expected return time</td></tr>
+  <tr><td>Correspondent</td><td>Kit for a district correspondent</td><td>Holder registered as correspondent</td></tr>
+  <tr><td>Out Station</td><td>Team outside Dhaka</td><td>Holder, district, expected return time</td></tr>
+</table>
+<p>A document cannot be dated in the future. Dating it more than 7 days back needs a Super Admin.</p>
+
+<h2>7. Approvals and corrections</h2>
+<ul>
+  <li><b>Write-off</b> and <b>Adjustment</b> need approval at present. The Super Admin can change this for each document type under <i>Approval rules</i>; each change needs a reason and is recorded.</li>
+  <li>The approver sees the lines and attachments, then approves (the document posts at once) or rejects with a reason.</li>
+  <li><b>Nobody can approve their own document</b>, including the Super Admin. The database enforces this too.</li>
+  <li>A posted document is never edited or deleted. A mistake is corrected with a <b>reversal</b>; both documents stay visible. A reversal cannot itself be reversed.</li>
+</ul>
+
+<h2>8. Records: items, categories, people</h2>
+<table>
+  <thead><tr><th style="width:20%">Record</th><th>Main details</th><th>Rules</th></tr></thead>
+  <tr><td>Items</td><td>Code, name, category, brand, model, unit, tracking, minimum and maximum, warranty months, row order</td><td>The code is generated if left empty (<code>CAM-0007</code>). Two active items cannot share a name. Tracking is fixed once there is stock</td></tr>
+  <tr><td>Categories</td><td>Letter, name, item code prefix, order</td><td>A–I come from the Excel sheet. New ones take the next free letter and can be used at once. The letter cannot change later</td></tr>
+  <tr><td>Units</td><td>Serial, label, asset tag, warranty date</td><td>Created when a receipt or opening balance is posted</td></tr>
+  <tr><td>People (holders)</td><td>Name, employee ID, designation, department, type, district, phone</td><td>Not the same as user accounts: holders do not sign in. Correspondents need a district</td></tr>
+  <tr><td>Vendors, departments, locations</td><td>Name and a few details; the 64 districts are loaded</td><td>Duplicates are refused</td></tr>
+</table>
+<p>Items, people and vendors added by a Store Manager are <b>proposals</b>: they can be used once the Super Admin activates them. Nothing is deleted; old records are deactivated.</p>
+
+<h2>9. Other store functions</h2>
+<ul>
+  <li><b>Exit clearance.</b> A printable list of everything a person holds, with signature lines. The person cannot be marked as left while holding items unless the Super Admin overrides it with a reason.</li>
+  <li><b>Memory Cards.</b> Shows the cards in category G and who has each one.</li>
+  <li><b>Overdue returns.</b> Lists late items with the holder's phone number. The system does not send messages by itself.</li>
+  <li><b>Stock counts.</b> Takes a snapshot of one category, prints a count sheet, then turns differences into draft adjustment or incident documents. Nothing changes until those are posted.</li>
+</ul>
+<figure><img src="manual/images/14-memory-cards.jpg" alt="Memory Cards board"><figcaption>Memory Cards board</figcaption></figure>
+
+<h2 class="pb">10. Reports</h2>
+<p>Most reports have filters, and reports can be printed or exported to Excel. Every export is recorded. Cost columns appear only for users with the cost right.</p>
+<table>
+  <thead><tr><th style="width:12%">No.</th><th style="width:36%">Report</th><th>Shows</th></tr></thead>
+  <tr><td>RPT-01</td><td>Daily Technical Store Summary</td><td>The Daily Summary layout, now or at any past time</td></tr>
+  <tr><td>RPT-02</td><td>Current stock by status</td><td>Each item by status, holder and location</td></tr>
+  <tr><td>RPT-03</td><td>Stock received</td><td>Receipts, vendor, challan/invoice and cost</td></tr>
+  <tr><td>RPT-04</td><td>Stock issued</td><td>Issues by kind, holder and department</td></tr>
+  <tr><td>RPT-05</td><td>Returns</td><td>What came back, from whom and to which status</td></tr>
+  <tr><td>RPT-06</td><td>Item movement (ledger)</td><td>Full history of an item, serial or category</td></tr>
+  <tr><td>RPT-07</td><td>Low stock / out of stock</td><td>Items below minimum or with none in the store</td></tr>
+  <tr><td>RPT-08</td><td>Holdings by holder</td><td>Who has what</td></tr>
+  <tr><td>RPT-09</td><td>Exit Clearance</td><td>One person's holdings, for signature</td></tr>
+  <tr><td>RPT-10</td><td>Overdue returns</td><td>Late items and days late</td></tr>
+  <tr><td>RPT-11</td><td>Maintenance report</td><td>What went for repair and when it came back</td></tr>
+  <tr><td>RPT-12</td><td>Missing &amp; damaged / write-offs</td><td>Incidents, with a sign-off block</td></tr>
+  <tr><td>RPT-13</td><td>Adjustments and reversals</td><td>Every correction, who made and approved it</td></tr>
+  <tr><td>RPT-14</td><td>Daily Memory Card report</td><td>The Excel card sheet, for any date</td></tr>
+  <tr><td>RPT-15</td><td>User activity</td><td>Actions per user, including after hours</td></tr>
+  <tr><td>RPT-16</td><td>Audit log</td><td>Search and export</td></tr>
+  <tr><td>RPT-17</td><td>Department-wise usage</td><td>Quantities issued per department</td></tr>
+  <tr><td>RPT-18</td><td>Warranty expiring</td><td>Units whose warranty ends soon or has ended</td></tr>
+</table>
+
+<h2>11. Excel import and old data</h2>
+<p><b>Import.</b> Templates exist for items, unit details, people, vendors and opening balances. Upload a file, check the preview, where every problem is marked, then confirm all rows or only the valid ones. Nothing is saved before confirming. Opening balances arrive as draft documents to review and post.</p>
+<p><b>Old Excel files.</b> The originals were never changed. A read-only copy was archived with checksums. 2,226 old register rows and 530 daily sheets can be searched under <i>Reports → Old Excel history</i>. This history never affects stock.</p>
+<p><b>Accuracy.</b> In the test copy, 68 of 69 items matched the Excel Total Qty when loaded. The exception, <i>Multiplug</i>, has no total in the Excel sheet itself.</p>
+
+<h2>12. Security and audit</h2>
+<table>
+  <thead><tr><th style="width:26%">Area</th><th>Protection</th></tr></thead>
+  <tr><td>Sign-in</td><td>Passwords of at least 10 characters, stored only as Argon2 hashes. New password required at first sign-in. Locked for 15 minutes after 5 wrong attempts; a temporary password from the Super Admin also unlocks</td></tr>
+  <tr><td>Sessions</td><td>Signed out after 30 minutes without activity, and after 12 hours at most</td></tr>
+  <tr><td>Network</td><td>HTTPS only, with an internal certificate. Reachable from the office network, not from the internet</td></tr>
+  <tr><td>Files</td><td>Attachments are checked by content, stored outside the web folders and opened only after sign-in</td></tr>
+  <tr><td>Database</td><td>The application uses a limited database account that cannot change table structure, the ledger or the audit log</td></tr>
+  <tr><td>Browser</td><td>Strict security headers, protection against forged requests, and no cached copies of signed-in pages on shared PCs</td></tr>
+  <tr><td>Passwords and keys</td><td>Kept in settings files on the server, never in the source code</td></tr>
+</table>
+<h3>Audit log</h3>
+<p>Records sign-ins, failures, refused access, every document step, changes to records and users, exports, imports and backups: who, when, from which address, and the values before and after. Entries cannot be edited or deleted by anyone through the system. Each entry also carries a fingerprint of the one before it, so a change made directly in the database is detected by the integrity check.</p>
+
+<h2 class="pb">13. Technical design</h2>
+<figure>
+<svg viewBox="0 0 760 270" role="img" aria-label="System architecture">
+  <rect x="215" y="10" width="535" height="250" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4"/><text class="s" x="228" y="30">Server PC (Windows)</text>
+  <g fill="#eff6ff" stroke="#2563eb"><rect x="10" y="70" width="140" height="60" rx="6"/><rect x="235" y="70" width="140" height="60" rx="6"/><rect x="415" y="70" width="140" height="60" rx="6"/></g>
+  <g fill="#f0fdf4" stroke="#16a34a"><rect x="595" y="70" width="140" height="60" rx="6"/><rect x="415" y="180" width="140" height="60" rx="6"/><rect x="595" y="180" width="140" height="60" rx="6"/></g>
+  <g text-anchor="middle"><text class="t" x="80" y="96">Staff browser</text><text class="s" x="80" y="114">Chrome or Edge</text>
+  <text class="t" x="305" y="96">Caddy</text><text class="s" x="305" y="114">HTTPS, ports 80/443</text>
+  <text class="t" x="485" y="96">Waitress + Django</text><text class="s" x="485" y="114">app, port 8001</text>
+  <text class="t" x="665" y="96">PostgreSQL 17</text><text class="s" x="665" y="114">database</text>
+  <text class="t" x="485" y="206">Attachments</text><text class="s" x="485" y="224">private folder</text>
+  <text class="t" x="665" y="206">Backups</text><text class="s" x="665" y="224">other disk or NAS</text><text class="s" x="183" y="92">HTTPS</text></g>
+  <g stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M150,100 H233"/><path d="M375,100 H413"/><path d="M555,100 H593"/><path d="M485,130 V178"/><path d="M665,130 V178"/><path d="M555,210 H593"/></g>
+</svg>
+<figcaption>Only Caddy can be reached from other PCs. The app and the database are closed to them.</figcaption></figure>
+<table>
+  <thead><tr><th style="width:30%">Part</th><th>Used</th></tr></thead>
+  <tr><td>Language and framework</td><td>Python 3.13, Django 5.2</td></tr>
+  <tr><td>Database</td><td>PostgreSQL 17; <code>cstore_owner</code> (structure, backups, tests) and <code>cstore_app</code> (daily running)</td></tr>
+  <tr><td>Web server</td><td>Caddy 2 in front of Waitress 3</td></tr>
+  <tr><td>Pages</td><td>Server-made HTML, with the project's own CSS and JavaScript; no outside services</td></tr>
+  <tr><td>Excel</td><td>openpyxl</td></tr>
+  <tr><td>Time</td><td>Stored in UTC, shown in Dhaka time</td></tr>
+</table>
+<h3>Code modules</h3>
+<table>
+  <thead><tr><th style="width:24%">Folder</th><th>Responsibility</th></tr></thead>
+  <tr><td><code>apps/accounts</code></td><td>Users, roles and sign-in. All rights are defined in <code>permissions.py</code></td></tr>
+  <tr><td><code>apps/masterdata</code></td><td>Items, units, categories, people, vendors, departments, locations</td></tr>
+  <tr><td><code>apps/inventory</code></td><td>Documents, ledger, stock, counts. <code>posting.py</code> is the only code that changes stock; <code>rules.py</code> and <code>constants.py</code> hold the business rules</td></tr>
+  <tr><td><code>apps/approvals</code></td><td>Approval rules and decisions</td></tr>
+  <tr><td><code>apps/audit</code></td><td>Audit log and its verification</td></tr>
+  <tr><td><code>apps/reports</code></td><td>The 18 reports (<code>registry.py</code>)</td></tr>
+  <tr><td><code>apps/imports</code>, <code>apps/legacy</code></td><td>Excel import; old Excel history</td></tr>
+  <tr><td><code>apps/backups</code></td><td>Backup and restore</td></tr>
+  <tr><td><code>apps/core</code></td><td>Dashboard, session handling, integrity checks, system health</td></tr>
+  <tr><td><code>config</code>, <code>deploy</code>, <code>tests</code></td><td>Settings; server scripts; automated tests</td></tr>
+</table>
+<h3>Main database tables</h3>
+<table>
+  <thead><tr><th style="width:30%">Table</th><th>Holds</th></tr></thead>
+  <tr><td>StockDocument, DocumentLine</td><td>The document, its lines (from → to), and who created, approved and posted it</td></tr>
+  <tr><td>LedgerEntry</td><td>Every change in quantity, as plus and minus rows. Add-only; the source of truth</td></tr>
+  <tr><td>StockPosition</td><td>Current quantity per item, status, holder and location. Kept in step with the ledger and cannot be negative</td></tr>
+  <tr><td>Item, AssetUnit, Category, Person, Vendor, Department, Location</td><td>Master records</td></tr>
+  <tr><td>ApprovalSwitch, ApprovalDecision</td><td>Approval rules and decisions</td></tr>
+  <tr><td>AuditLog</td><td>Add-only audit entries, linked by hash</td></tr>
+  <tr><td>Attachment, StockCount, ImportBatch, BackupRun, SystemCheck</td><td>Supporting records</td></tr>
+  <tr><td>LegacyRecord, LegacySnapshot</td><td>Old Excel data, read-only</td></tr>
+</table>
+
+<h2>14. Installation and hosting</h2>
+<table>
+  <thead><tr><th style="width:22%">Setup</th><th>Use</th><th style="width:34%">Guide (in <code>docs/</code>)</th></tr></thead>
+  <tr><td>Development PC</td><td>Changing and testing the software</td><td><code>dev-setup.md</code></td></tr>
+  <tr><td>Single office PC</td><td>The present, interim setup</td><td><code>office-network.md</code></td></tr>
+  <tr><td>Windows Server</td><td>Recommended for production</td><td><code>install-windows.md</code></td></tr>
+</table>
+<p>Each staff PC needs the store's certificate installed once; otherwise the browser warns that the connection is not private. Staff must not click past that warning.</p>
+<p><b>Limits of the single-PC setup:</b> the system is available only while that PC is on and connected. If the PC's network address changes, the configuration and certificate notes must be updated too.</p>
+
+<h2>15. Daily operation</h2>
+<table>
+  <thead><tr><th style="width:20%">When</th><th>Task</th><th style="width:22%">Who</th></tr></thead>
+  <tr><td>Every day</td><td>Record all movements, check overdue returns, finish or cancel open drafts</td><td>Store Manager</td></tr>
+  <tr><td>Every day</td><td>Decide waiting documents</td><td>AGM</td></tr>
+  <tr><td>Every day</td><td>Look at the dashboard for backup or check warnings; activate proposals</td><td>Super Admin</td></tr>
+  <tr><td>Every night</td><td>Backup, then integrity checks (automatic once scheduled)</td><td>Server</td></tr>
+  <tr><td>Every week</td><td>Copy a backup to a disk kept outside the building</td><td>IT</td></tr>
+  <tr><td>Every quarter</td><td>Test-restore a backup on another PC</td><td>IT</td></tr>
+  <tr><td>When someone leaves</td><td>Exit clearance, mark as left, deactivate the user account</td><td>Store Manager, Super Admin</td></tr>
+</table>
+<h3>Starting and stopping (single office PC)</h3>
+<p>The scheduled task <i>Channel One Store - start</i> starts the system about 90 seconds after the PC starts. To start it by hand, run that task in Task Scheduler as administrator.</p>
+<h3>If something is wrong</h3>
+<table>
+  <thead><tr><th style="width:34%">Problem</th><th>What to do</th></tr></thead>
+  <tr><td>Nobody can open the page</td><td>Check that the server PC is on and connected, wait two minutes after a restart, then run the start task. Logs are in the server folder, under <code>logs</code></td></tr>
+  <tr><td>One PC shows a certificate warning</td><td>Install the store certificate on that PC</td></tr>
+  <tr><td>A user is locked out</td><td>Wait 15 minutes or set a temporary password under <i>Users</i></td></tr>
+  <tr><td>Stock reconciliation failed</td><td>Do not hide it with an adjustment. The ledger is the truth; call the developer</td></tr>
+  <tr><td>Audit chain check failed</td><td>The database was changed from outside the application. Change nothing, keep a copy and find out who had access</td></tr>
+</table>
+<p>Integrity checks can be run at any time under <i>System health → Run now</i>.</p>
+
+<h2>16. Backup and restore</h2>
+<p>A backup contains the whole database, all attachments and a list of checksums. It can be made with <i>Backups → Back up now</i> or <code>manage.py backup</code>. When scheduled, it is designed to run at 02:00 and to keep the newest 14 daily, 8 weekly and 12 monthly backups. Backups cannot be downloaded through the website.</p>
+<p><b>Restore</b> is done by IT from the command line. It always goes into a <b>new</b> database, never over the one in use, and is checked for matching checksums, an intact audit log and correct stock:</p>
+<pre>manage.py restore "&lt;backup folder&gt;" --into cstore_restored --confirm cstore_restored --media-to "&lt;new attachments folder&gt;"</pre>
+<div class="warn"><b>Needed before real use:</b> a nightly backup to a second disk or NAS. On the present office PC, backups are made only when someone presses <i>Back up now</i>; the last one is from 15 December 2026. If that PC's disk failed, everything entered since would be lost.</div>
+
+<h2>17. Settings</h2>
+<p>Settings are kept in a file on the server (<code>.env</code> or <code>server.env</code>), which also holds passwords and must never be shared. After a change, restart the system. The main ones:</p>
+<table>
+  <thead><tr><th style="width:42%">Setting</th><th>Meaning</th><th style="width:20%">Default</th></tr></thead>
+  <tr><td><code>SESSION_IDLE_MINUTES</code></td><td>Sign out after inactivity</td><td>30</td></tr>
+  <tr><td><code>SESSION_ABSOLUTE_HOURS</code></td><td>Longest session</td><td>12</td></tr>
+  <tr><td><code>LOGIN_MAX_FAILURES</code> / <code>LOGIN_LOCKOUT_MINUTES</code></td><td>Lockout rule</td><td>5 / 15</td></tr>
+  <tr><td><code>BACKDATE_MAX_DAYS</code></td><td>Back-dating allowed without a Super Admin</td><td>7</td></tr>
+  <tr><td><code>ATTACHMENT_MAX_MB</code></td><td>Largest attachment</td><td>10</td></tr>
+  <tr><td><code>MEMORY_CARD_CATEGORY</code></td><td>Category on the Memory Cards board</td><td>G</td></tr>
+  <tr><td><code>OFFICE_HOURS_START</code> / <code>_END</code></td><td>For the “after hours” audit filter; blocks nobody</td><td>09:00 / 18:00</td></tr>
+  <tr><td><code>OFFICE_DAYS_OFF</code></td><td>Weekly days off, for the same filter</td><td>none</td></tr>
+  <tr><td><code>BACKUP_DIR</code></td><td>Backup folder, outside the program folder</td><td>must be set</td></tr>
+</table>
+
+<h2>18. Testing and changes</h2>
+<p>The project has 236 automated tests, all passing on 2 January 2027. They cover stock calculations, simultaneous use, sign-in, imports, reports, backup and restore. One test opens every page as every role, so a page without a defined permission is caught.</p>
+<ol>
+  <li>Make the change on a development PC, never directly on the production server.</li>
+  <li>Add or update tests; run <code>scripts\windows\test.ps1</code> and <code>ruff check .</code></li>
+  <li>Update the documents, commit and push to GitHub. Automatic checks look for secrets and Excel files. The repository is public, so it must never contain passwords or real data.</li>
+  <li>Back up, update the server and check <i>System health</i>. On Windows Server, <code>deploy\windows\update.ps1</code> does the backup and update.</li>
+</ol>
+<p>Useful commands: <code>manage.py create_superadmin</code>, <code>nightly_checks</code>, <code>verify_audit_chain</code>, <code>reconcile_stock</code>, <code>backup</code>, <code>restore</code>.</p>
+
+<h2>19. Open points and limits</h2>
+<h3>Needed before go-live</h3>
+<ol>
+  <li>Store staff and the AGM try the system themselves and sign the acceptance form.</li>
+  <li>Decide where production runs: Windows Server (recommended) or the present PC.</li>
+  <li>Choose the backup location and set up the nightly backup and integrity checks.</li>
+  <li>Decide the go-live date, the documents that need approval, the weekly day off, and two named Super Admins.</li>
+  <li>Clean up the people list: similar names, employee IDs and phone numbers.</li>
+  <li>Do a physical count, post the real opening balance in a new production database, and have the store sign it.</li>
+  <li>Test a restore on a second PC, and printing on the real printer.</li>
+</ol>
+<h3>Not included in this release</h3>
+<ul>
+  <li>Office IT equipment and L-17 fixed assets</li>
+  <li>E-mail or SMS reminders</li>
+  <li>Access from outside the office network</li>
+  <li>A Bangla version; screens are in English</li>
+</ul>
+
+<h2>20. Where to find more</h2>
+<p>All of these are in the project's <code>docs</code> folder unless noted.</p>
+<table>
+  <thead><tr><th style="width:44%">Document</th><th>For</th></tr></thead>
+  <tr><td><code>manual/Store-Manager-Manual.pdf</code></td><td>Store staff: every task step by step</td></tr>
+  <tr><td><code>quick-reference.md</code></td><td>Store desk: one page</td></tr>
+  <tr><td><code>HANDOVER.md</code>, <code>AGENTS.md</code> (main folder)</td><td>Next developer: history, rules, how to continue</td></tr>
+  <tr><td><code>go-live.md</code></td><td>Decisions, checklist, cut-over and rollback</td></tr>
+  <tr><td><code>uat/</code></td><td>Acceptance test script, results and sign-off form</td></tr>
+  <tr><td><code>install-windows.md</code>, <code>office-network.md</code></td><td>IT: installation</td></tr>
+  <tr><td><code>operations.md</code>, <code>backup-restore.md</code></td><td>IT: running the system</td></tr>
+  <tr><td><code>database.md</code>, <code>roles.md</code>, <code>migration.md</code></td><td>Database design, roles, Excel migration</td></tr>
+</table>
+</body>
+</html>

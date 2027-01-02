@@ -18,7 +18,7 @@ approvals, audit log, reports with Excel export, backups.
 | Database | PostgreSQL 17 (two roles: `cstore_owner` owns tables and runs migrations/tests/backups; `cstore_app` is the limited role the web app uses) |
 | Server (planned) | Windows Server: Waitress (app) behind Caddy (HTTPS, internal certificate). Office network only, never the internet. |
 | Security | Individual accounts, Argon2 passwords, lockout after 5 failures, forced password change, 3 roles + extra rights checked on the server, append-only stock ledger and audit log protected by the database, hash-chained audit log, strict security headers |
-| Tests | 223 automated tests (`pytest`), lint with `ruff`, secret scan with `detect-secrets` on every commit |
+| Tests | 236 automated tests (`pytest`), lint with `ruff`, secret scan with `detect-secrets` on every commit |
 
 Users: **Super Admin** (IT/store in-charge), **Store Manager** (6 store staff),
 **Management** (AGM; read-only, plus the *Approver* right for write-offs and
@@ -113,6 +113,7 @@ Decisions already made by the project owner:
 
 | File | For |
 |---|---|
+| `docs/System-Documentation.pdf` | **The whole system in one document** (source: `system-documentation.html`; update both) |
 | `README.md` | Feature list per phase, quick start |
 | `AGENTS.md` | Rules and conventions for developers and AI assistants |
 | `docs/dev-setup.md` | Development PC setup |
